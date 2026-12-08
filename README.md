@@ -124,7 +124,7 @@ The prototype has three pages:
 
 | Page | Address | What it is |
 | :--- | :--- | :--- |
-| Room | `/#broadway/1322` | The room explorer: the 3D viewer stays pinned while you scroll through Size, Sunlight, Walk in, Reviews and Does this look right? |
+| Room | `/#broadway/1322` | The room explorer: the 3D viewer stays pinned while you scroll through Size, Sunlight, Reviews and Does this look right? |
 | Hall | `/hall.html` | The 600 W 113th (Nuss) hall page from the Figma mockup. Nuss isn't modeled, so its 3D floor plan buttons open the room explorer. |
 | Sunlight method | `/sunlight.html#broadway/1322` | How we estimate sunlight: what the score means and the four steps behind it. |
 

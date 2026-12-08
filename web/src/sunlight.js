@@ -1,5 +1,5 @@
 // Method page (114:194). The room in the address (#broadway/1322) fills the breadcrumb and the links back
-// to it; the step diagrams are a fixed Broadway Hall example. The rail follows the scroll.
+// to it; the step diagrams are a fixed Broadway Hall example.
 import { floorTitle } from './labels.js';
 import { esc } from './words.js';
 
@@ -50,38 +50,5 @@ async function render() {
   document.title = `How we estimate sunlight · Room ${r.room} · the Shaft`;
 }
 
-// ------------------------------------------------------------------ rail: "On this page" follows the scroll
-const links = [...document.querySelectorAll('#railLinks a')];
-const sections = links.map((a) => $(a.dataset.target)).filter((el) => el.closest('.method-article'));
-function spy() {
-  const line = innerHeight * 0.3;
-  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  let cur = sections[0];
-  if (atEnd) cur = sections.at(-1);
-  else for (const el of sections) if (el.getBoundingClientRect().top <= line) cur = el;
-  for (const a of links) {
-    if (a.dataset.target === cur.id) a.setAttribute('aria-current', 'true');
-    else a.removeAttribute('aria-current');
-  }
-}
-let queued = false;
-addEventListener('scroll', () => {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(() => { queued = false; spy(); });
-}, { passive: true });
-addEventListener('resize', spy);
-// The address names the room, so these links scroll instead of changing it.
-for (const a of links) {
-  a.onclick = (ev) => {
-    ev.preventDefault();
-    const el = $(a.dataset.target);
-    el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    el.setAttribute('tabindex', '-1');
-    el.focus({ preventScroll: true });
-  };
-}
-
 addEventListener('hashchange', () => { if (fromAddress()) render(); });
 fetch('/data/halls.json').then((res) => res.json()).then((j) => { halls = j.halls; render(); }).catch(() => {});
-spy();

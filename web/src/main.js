@@ -637,15 +637,14 @@ $('playBtn').onclick = () => {
 };
 
 // ------------------------------------------------------------------ viewer: views, padding, full screen
-function setView(view, again = false) {
-  if (view === state.view && !again) return;
+function setView(view) {
+  if (view === state.view) return;
   state.view = view;
   $('viewSeg').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
   scene.setView(view);
   renderHint();
 }
 $('viewSeg').querySelectorAll('button').forEach((b) => { b.onclick = () => setView(b.dataset.view); });
-$('doorBtn').onclick = () => setView('eye', true);
 
 // The room is framed in the part of the viewer the controls leave clear. They are sized in rem,
 // so they grow and shrink with the window: measure them.
@@ -674,7 +673,7 @@ for (const ev of ['fullscreenchange', 'webkitfullscreenchange']) {
 
 // ------------------------------------------------------------------ pinned viewer follows the sections (72:287)
 // The section that has crossed a line 30% down the window is the active one. Its view (plan for the size,
-// 3D for sun, eye level for walking in) is shown; a view chosen by hand lasts until the next section.
+// 3D for the sun) is shown; a view chosen by hand, eye level included, lasts until a section with its own view.
 const cards = [...document.querySelectorAll('.room-card')];
 let activeCard = null;
 function spy() {

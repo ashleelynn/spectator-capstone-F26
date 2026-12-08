@@ -207,10 +207,7 @@
 .residents-title { font-weight: 600; font-size: 2rem; color: var(--ink); }
 .residents-text { font-size: 2rem; color: var(--ink-2); }
 
-/* 03 · Walk in */
-.tool-row { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.6rem; }
-
-/* 04 · What do residents say? */
+/* 03 · What do residents say? */
 .ratings { width: 100%; display: flex; flex-direction: column; gap: 1.2rem; }
 .rating { display: flex; align-items: center; gap: 1.2rem; }
 .rating-label { flex: 1; font-size: 2.25rem; color: var(--ink-2); }
