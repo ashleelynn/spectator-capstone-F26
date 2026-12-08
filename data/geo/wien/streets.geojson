@@ -1,0 +1,1338 @@
+{
+ "type": "FeatureCollection",
+ "source": "https://data.cityofnewyork.us/resource/inkn-q76z.json",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.961054916452,
+       40.806829203736
+      ],
+      [
+       -73.963802663556,
+       40.807969868626
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 116 ST",
+    "full_street_name": "W  116 ST",
+    "streetwidth": null,
+    "rw_type": "6",
+    "physicalid": "73436"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.963802663556,
+       40.807969868626
+      ],
+      [
+       -73.962849078322,
+       40.809287687645
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2970"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962476227396,
+       40.804893639364
+      ],
+      [
+       -73.962009037431,
+       40.805517712717
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3833"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.961549873583,
+       40.80614404553
+      ],
+      [
+       -73.961307490441,
+       40.806479573074
+      ],
+      [
+       -73.961054916452,
+       40.806829203736
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "196709"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962923156917,
+       40.804266338053
+      ],
+      [
+       -73.962476227396,
+       40.804893639364
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3832"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.954950109856,
+       40.807601066486
+      ],
+      [
+       -73.956346226997,
+       40.808181614212
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 120 ST",
+    "full_street_name": "W  120 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "89816"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.959828091575,
+       40.805443113255
+      ],
+      [
+       -73.960642126269,
+       40.805774509521
+      ],
+      [
+       -73.961549873583,
+       40.80614404553
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 115 ST",
+    "full_street_name": "W  115 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "194897"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.960075975762,
+       40.804714282075
+      ],
+      [
+       -73.962009037431,
+       40.805517712717
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 114 ST",
+    "full_street_name": "W  114 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "90737"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.955412030534,
+       40.806974489757
+      ],
+      [
+       -73.956806729085,
+       40.807553969312
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 119 ST",
+    "full_street_name": "W  119 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "19577"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.959366166882,
+       40.806122789697
+      ],
+      [
+       -73.959125878605,
+       40.806449953913
+      ],
+      [
+       -73.958407917651,
+       40.807427470822
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "183540"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.960319567871,
+       40.803999775187
+      ],
+      [
+       -73.960075975762,
+       40.804714282075
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "82124"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.958407917651,
+       40.807427470822
+      ],
+      [
+       -73.960106981424,
+       40.808128352553
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 118 ST",
+    "full_street_name": "W  118 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "21824"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.95587050876,
+       40.806344767705
+      ],
+      [
+       -73.955412030534,
+       40.806974489757
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MANHATTAN AVE",
+    "full_street_name": "MANHATTAN AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23333"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.960075975762,
+       40.804714282075
+      ],
+      [
+       -73.9599533288,
+       40.805074891024
+      ],
+      [
+       -73.959828091575,
+       40.805443113255
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "181273"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957783066082,
+       40.803736487203
+      ],
+      [
+       -73.958204298623,
+       40.803902530265
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 114 ST",
+    "full_street_name": "W  114 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "19833"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.95587050876,
+       40.806344767705
+      ],
+      [
+       -73.957267105969,
+       40.80692443128
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 118 ST",
+    "full_street_name": "W  118 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "21776"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956327235446,
+       40.80571545706
+      ],
+      [
+       -73.95587050876,
+       40.806344767705
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MANHATTAN AVE",
+    "full_street_name": "MANHATTAN AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23332"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957318522125,
+       40.804364098692
+      ],
+      [
+       -73.956822913015,
+       40.805040990277
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MANHATTAN AVE",
+    "full_street_name": "MANHATTAN AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23330"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.958204298623,
+       40.803902530265
+      ],
+      [
+       -73.958236065084,
+       40.80440499131
+      ],
+      [
+       -73.958244015124,
+       40.80453074046
+      ],
+      [
+       -73.958256116416,
+       40.804722137868
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "181526"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962009037431,
+       40.805517712717
+      ],
+      [
+       -73.961549873583,
+       40.80614404553
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3834"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.961054916452,
+       40.806829203736
+      ],
+      [
+       -73.96050355077,
+       40.807584859616
+      ],
+      [
+       -73.960106981424,
+       40.808128352553
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3836"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957783066082,
+       40.803736487203
+      ],
+      [
+       -73.957318522125,
+       40.804364098692
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MANHATTAN AVE",
+    "full_street_name": "MANHATTAN AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23329"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.959366166882,
+       40.806122789697
+      ],
+      [
+       -73.960022092294,
+       40.806397172045
+      ],
+      [
+       -73.961054916452,
+       40.806829203736
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 116 ST",
+    "full_street_name": "W  116 ST",
+    "streetwidth": "50",
+    "rw_type": "1",
+    "physicalid": "190555"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.960319567871,
+       40.803999775187
+      ],
+      [
+       -73.962476227396,
+       40.804893639364
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 113 ST",
+    "full_street_name": "W  113 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "72753"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957318522125,
+       40.804364098692
+      ],
+      [
+       -73.957939958289,
+       40.804601407639
+      ],
+      [
+       -73.958256116416,
+       40.804722137868
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 115 ST",
+    "full_street_name": "W  115 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181524"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.959828091575,
+       40.805443113255
+      ],
+      [
+       -73.959605838225,
+       40.805767488465
+      ],
+      [
+       -73.959366166882,
+       40.806122789697
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "176507"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.955412030534,
+       40.806974489757
+      ],
+      [
+       -73.954950109856,
+       40.807601066486
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MANHATTAN AVE",
+    "full_street_name": "MANHATTAN AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23334"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.958256116416,
+       40.804722137868
+      ],
+      [
+       -73.958286883867,
+       40.80516720248
+      ]
+     ],
+     [
+      [
+       -73.958286883867,
+       40.80516720248
+      ],
+      [
+       -73.958292939297,
+       40.805243889988
+      ],
+      [
+       -73.958290075977,
+       40.805320684535
+      ],
+      [
+       -73.958278316193,
+       40.805396988387
+      ]
+     ],
+     [
+      [
+       -73.958278316193,
+       40.805396988387
+      ],
+      [
+       -73.958257750982,
+       40.805472207626
+      ],
+      [
+       -73.958228540884,
+       40.805545756752
+      ],
+      [
+       -73.958190913258,
+       40.805617063296
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "191913"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956822913015,
+       40.805040990277
+      ],
+      [
+       -73.958190913258,
+       40.805617063296
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 116 ST",
+    "full_street_name": "W  116 ST",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "91087"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957267105969,
+       40.80692443128
+      ],
+      [
+       -73.956806729085,
+       40.807553969312
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "19554"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956822913015,
+       40.805040990277
+      ],
+      [
+       -73.956327235446,
+       40.80571545706
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MANHATTAN AVE",
+    "full_street_name": "MANHATTAN AVE",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23331"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.958190913258,
+       40.805617063296
+      ],
+      [
+       -73.957723050693,
+       40.806299248382
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "19556"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.958407917651,
+       40.807427470822
+      ],
+      [
+       -73.957949916387,
+       40.80806165164
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "82128"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956327235446,
+       40.80571545706
+      ],
+      [
+       -73.957723050693,
+       40.806299248382
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 117 ST",
+    "full_street_name": "W  117 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "88869"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956480988274,
+       40.807997941014
+      ],
+      [
+       -73.956490335146,
+       40.808043559166
+      ],
+      [
+       -73.956409359242,
+       40.808158606639
+      ],
+      [
+       -73.956346226997,
+       40.808181614212
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "197338"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956806729085,
+       40.807553969312
+      ],
+      [
+       -73.956480988274,
+       40.807997941014
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "197337"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956480988274,
+       40.807997941014
+      ],
+      [
+       -73.956420741314,
+       40.808015656943
+      ],
+      [
+       -73.956341648537,
+       40.808127846104
+      ],
+      [
+       -73.956346226997,
+       40.808181614212
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "197340"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957723050693,
+       40.806299248382
+      ],
+      [
+       -73.957735889498,
+       40.806343252285
+      ],
+      [
+       -73.957331036329,
+       40.806904913704
+      ],
+      [
+       -73.957267105969,
+       40.80692443128
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "197351"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957723050693,
+       40.806299248382
+      ],
+      [
+       -73.957655003754,
+       40.806323208594
+      ],
+      [
+       -73.957248276287,
+       40.806873433464
+      ],
+      [
+       -73.957267105969,
+       40.80692443128
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "197350"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957949916387,
+       40.80806165164
+      ],
+      [
+       -73.958622695417,
+       40.808338934288
+      ],
+      [
+       -73.959018834851,
+       40.80850219806
+      ],
+      [
+       -73.959649595655,
+       40.80876215328
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 119 ST",
+    "full_street_name": "W  119 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181334"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.959649595655,
+       40.80876215328
+      ],
+      [
+       -73.959218753778,
+       40.809348568299
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3838"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.960106981424,
+       40.808128352553
+      ],
+      [
+       -73.959649595655,
+       40.80876215328
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3837"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957246569666,
+       40.809412428397
+      ],
+      [
+       -73.957874436877,
+       40.809669467908
+      ],
+      [
+       -73.958234391163,
+       40.809816825369
+      ],
+      [
+       -73.958723262993,
+       40.810017875678
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 121 ST",
+    "full_street_name": "W  121 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "183545"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957949916387,
+       40.80806165164
+      ],
+      [
+       -73.957617683977,
+       40.808679605042
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "82129"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.959218753778,
+       40.809348568299
+      ],
+      [
+       -73.958723262993,
+       40.810017875678
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3839"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957617683977,
+       40.808679605042
+      ],
+      [
+       -73.957246569666,
+       40.809412428397
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE DR",
+    "full_street_name": "MORNINGSIDE DR",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "82130"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.957617683977,
+       40.808679605042
+      ],
+      [
+       -73.958433966313,
+       40.809020671151
+      ],
+      [
+       -73.958689935462,
+       40.809127620755
+      ],
+      [
+       -73.959218753778,
+       40.809348568299
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 120 ST",
+    "full_street_name": "W  120 ST",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "191249"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.956346226997,
+       40.808181614212
+      ],
+      [
+       -73.955885466252,
+       40.808810508857
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "MORNINGSIDE AVE",
+    "full_street_name": "MORNINGSIDE AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "19552"
+   }
+  }
+ ]
+}

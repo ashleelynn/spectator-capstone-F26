@@ -1,6 +1,8 @@
 {
  "plan_north": "left",
  "grid_bearing": 29.0,
+ "storeys": 14.0,
+ "floor_to_floor_ft_est": 11.0,
  "floors": {
   "03": {
    "theta_rad": -2.0777777596608464,

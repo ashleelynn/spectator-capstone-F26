@@ -1,0 +1,86 @@
+{
+ "plan_north": "up",
+ "grid_bearing": 29.0,
+ "storeys": 7.0,
+ "floor_to_floor_ft_est": 11.405,
+ "floors": {
+  "01": {
+   "theta_rad": -0.5000915648007717,
+   "scale": 0.8569256507866024,
+   "t_ft": [
+    993644.6967812958,
+    233861.53451756915
+   ],
+   "rotation_vs_north_arrow_deg": 0.35,
+   "scale_vs_square_footage": 0.8569,
+   "share_of_outline_on_footprint_edges": 0.745,
+   "median_distance_to_footprint_edge_ft": 1.33,
+   "placed_by": "lined up with the same rooms on the floors with this layout"
+  },
+  "02": {
+   "theta_rad": -0.5073154535783901,
+   "scale": 0.8407452732102981,
+   "t_ft": [
+    993651.3256951466,
+    233854.20411206016
+   ],
+   "cost": 1.403,
+   "rotation_vs_north_arrow_deg": -0.07,
+   "scale_vs_square_footage": 0.8407,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.75
+  },
+  "03": {
+   "theta_rad": -0.49672603083697314,
+   "scale": 0.8428701668842867,
+   "t_ft": [
+    993650.1843695791,
+    233852.21985452276
+   ],
+   "cost": 1.531,
+   "rotation_vs_north_arrow_deg": 0.54,
+   "scale_vs_square_footage": 0.8429,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.87
+  },
+  "04": {
+   "theta_rad": -0.5080386510469546,
+   "scale": 0.8530926117396602,
+   "t_ft": [
+    993651.0437653827,
+    233852.29156351974
+   ],
+   "cost": 1.373,
+   "rotation_vs_north_arrow_deg": -0.11,
+   "scale_vs_square_footage": 0.8531,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.71
+  },
+  "05": {
+   "theta_rad": -0.5078464604624704,
+   "scale": 0.864024171357663,
+   "t_ft": [
+    993651.5311076142,
+    233851.699637226
+   ],
+   "cost": 1.342,
+   "rotation_vs_north_arrow_deg": -0.1,
+   "scale_vs_square_footage": 0.864,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.78
+  },
+  "06": {
+   "theta_rad": -0.5087892890407796,
+   "scale": 0.8585385114333428,
+   "t_ft": [
+    993651.5834605731,
+    233853.2522011973
+   ],
+   "cost": 1.334,
+   "rotation_vs_north_arrow_deg": -0.15,
+   "scale_vs_square_footage": 0.8585,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.7
+  }
+ }
+}

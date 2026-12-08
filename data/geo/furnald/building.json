@@ -1,0 +1,123 @@
+{
+ "hall": "furnald",
+ "bin": "1082163",
+ "fetched_at": "2026-12-08T05:02:48+00:00",
+ "footprint": {
+  "name": "Furnald",
+  "bin": "1082163",
+  "doitt_id": "614968",
+  "shape_area": 1621.25,
+  "base_bbl": "1018860001",
+  "objectid": "1065137",
+  "construction_year": "1912",
+  "feature_code": "2100",
+  "geom_source": "Other (Manual)",
+  "ground_elevation": 127.0,
+  "height_roof": 107.0,
+  "last_edited_date": "2017-08-22T18:49:56.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018860001",
+  "shape_length": 185.13111375473517
+ },
+ "centroid_lonlat": [
+  -73.96388643332052,
+  40.80742776427633
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      994313.8878463061,
+      233502.9449373304
+     ],
+     [
+      994300.9000094762,
+      233479.43874585486
+     ],
+     [
+      994302.2566343085,
+      233478.58179190292
+     ],
+     [
+      994290.6720102637,
+      233457.84987353696
+     ],
+     [
+      994283.6500418062,
+      233445.28296686892
+     ],
+     [
+      994280.4912545242,
+      233447.04838343704
+     ],
+     [
+      994251.2915058155,
+      233394.7915870486
+     ],
+     [
+      994253.9434038511,
+      233393.30996252515
+     ],
+     [
+      994235.2892389526,
+      233359.9255079504
+     ],
+     [
+      994226.8716030688,
+      233364.62891115266
+     ],
+     [
+      994180.9199137604,
+      233390.30504447556
+     ],
+     [
+      994233.5969812553,
+      233484.57882647254
+     ],
+     [
+      994247.279698488,
+      233509.06598724652
+     ],
+     [
+      994246.6215631453,
+      233509.42950377308
+     ],
+     [
+      994259.6097281169,
+      233532.93536712407
+     ],
+     [
+      994295.6142568695,
+      233513.04170335698
+     ],
+     [
+      994313.8878463061,
+      233502.9449373304
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018860001",
+ "pluto": {
+  "address": "1100 AMSTERDAM AVENUE",
+  "ownername": "TRUSTEES OF COLUMBIA UNV",
+  "numfloors": "14.0000000",
+  "numbldgs": "9",
+  "yearbuilt": "1912",
+  "yearalter1": "1997",
+  "yearalter2": "0",
+  "bldgclass": "W6",
+  "landuse": "8",
+  "lotarea": "398094",
+  "bldgarea": "1670868",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}

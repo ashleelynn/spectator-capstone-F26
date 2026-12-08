@@ -1,6 +1,9 @@
 # Scraped source files (Columbia's floor plan images). The manifest in data/ is tracked.
 data/raw/
 
+# Text read from the plan images (rebuilt on demand)
+data/cache/
+
 # Python
 __pycache__/
 *.pyc
@@ -12,3 +15,8 @@ __pycache__/
 # Web prototype
 web/node_modules/
 web/dist/
+
+# Secrets (OpenAI key for Agent Shaft lives in web/.env.local)
+.env
+.env.*
+!.env.example

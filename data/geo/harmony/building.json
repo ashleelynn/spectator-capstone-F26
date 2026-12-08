@@ -1,0 +1,123 @@
+{
+ "hall": "harmony",
+ "bin": "1056718",
+ "fetched_at": "2026-12-08T05:03:46+00:00",
+ "footprint": {
+  "name": "Harmony",
+  "bin": "1056718",
+  "doitt_id": "355096",
+  "shape_area": 372.09375,
+  "base_bbl": "1018810054",
+  "objectid": "994151",
+  "construction_year": "1929",
+  "feature_code": "2100",
+  "geom_source": "Photogrammetric",
+  "ground_elevation": 108.0,
+  "height_roof": 95.41,
+  "last_edited_date": "2017-08-22T17:52:05.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018810054",
+  "shape_length": 96.00833115875666
+ },
+ "centroid_lonlat": [
+  -73.96589007535218,
+  40.80359719681462
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      993727.4775298273,
+      232061.19292638553
+     ],
+     [
+      993720.701951822,
+      232049.01676692054
+     ],
+     [
+      993717.0887693303,
+      232042.52399658787
+     ],
+     [
+      993710.6327442164,
+      232046.11650959944
+     ],
+     [
+      993709.6439009281,
+      232046.66670540447
+     ],
+     [
+      993709.0904243104,
+      232045.6722846976
+     ],
+     [
+      993701.0313840441,
+      232031.1896988377
+     ],
+     [
+      993708.4759244653,
+      232027.04666190702
+     ],
+     [
+      993702.1143879672,
+      232015.6145958901
+     ],
+     [
+      993675.5773617598,
+      232030.3819566519
+     ],
+     [
+      993658.7857250263,
+      232039.72609946565
+     ],
+     [
+      993665.3309884309,
+      232051.48788954204
+     ],
+     [
+      993673.1121425721,
+      232047.15751686879
+     ],
+     [
+      993680.9172463268,
+      232061.1834106409
+     ],
+     [
+      993673.135764028,
+      232065.51345499617
+     ],
+     [
+      993684.1491951802,
+      232085.30443004798
+     ],
+     [
+      993727.4775298273,
+      232061.19292638553
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018810054",
+ "pluto": {
+  "address": "548 CATHEDRAL PARKWAY",
+  "ownername": "COLUMBIA UNIV IN NYCTR",
+  "numfloors": "8.0000000",
+  "numbldgs": "1",
+  "yearbuilt": "1929",
+  "yearalter1": "1987",
+  "yearalter2": "0",
+  "bldgclass": "H8",
+  "landuse": "8",
+  "lotarea": "3546",
+  "bldgarea": "29206",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}
