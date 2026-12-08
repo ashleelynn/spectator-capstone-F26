@@ -1806,11 +1806,11 @@
    "ratio": 0.335
   },
   "solid": {
-   "threshold_ft": 1.647,
-   "low_ft": 1.174,
-   "high_ft": 2.329,
-   "low_share": 0.266,
-   "ratio": 0.504
+   "threshold_ft": 2.08,
+   "low_ft": 1.728,
+   "high_ft": 2.533,
+   "low_share": 0.449,
+   "ratio": 0.682
   }
  },
  "params": {

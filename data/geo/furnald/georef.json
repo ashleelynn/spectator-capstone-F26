@@ -5,11 +5,11 @@
  "floor_to_floor_ft_est": 10.7,
  "floors": {
   "02": {
-   "theta_rad": -0.5133829080268797,
-   "scale": 0.8581495100493638,
+   "theta_rad": -0.5133832746973399,
+   "scale": 0.8581297679872041,
    "t_ft": [
-    994248.4507396033,
-    233559.73689026333
+    994248.4507648046,
+    233559.73693670635
    ],
    "cost": 1.681,
    "rotation_vs_north_arrow_deg": -0.41,
@@ -18,11 +18,11 @@
    "median_distance_to_footprint_edge_ft": 0.69
   },
   "03": {
-   "theta_rad": -0.5096831343671908,
-   "scale": 0.9442381132728752,
+   "theta_rad": -0.5096829804942439,
+   "scale": 0.9442381650488846,
    "t_ft": [
-    994245.6550848015,
-    233558.39825967644
+    994245.6550574871,
+    233558.39826259416
    ],
    "rotation_vs_north_arrow_deg": -0.2,
    "scale_vs_square_footage": 0.9442,
@@ -31,28 +31,28 @@
    "placed_by": "lined up with the same rooms on the floors with this layout"
   },
   "04": {
-   "theta_rad": -0.5084636713252279,
-   "scale": 0.8854131074814072,
+   "theta_rad": -0.508475912730006,
+   "scale": 0.8865968205524648,
    "t_ft": [
-    994245.0198130962,
-    233557.03767499176
+    994245.0219121717,
+    233557.0366735754
    ],
    "cost": 2.284,
    "rotation_vs_north_arrow_deg": -0.13,
-   "scale_vs_square_footage": 0.8854,
-   "share_of_outline_on_footprint_edges": 0.665,
+   "scale_vs_square_footage": 0.8866,
+   "share_of_outline_on_footprint_edges": 0.664,
    "median_distance_to_footprint_edge_ft": 0.6
   },
   "05": {
-   "theta_rad": -0.5050056054424936,
-   "scale": 0.8794149605282958,
+   "theta_rad": -0.5048169661953058,
+   "scale": 0.8771740322471607,
    "t_ft": [
-    994244.9993172153,
-    233556.30041808943
+    994244.9943332109,
+    233556.28796024458
    ],
-   "cost": 2.263,
-   "rotation_vs_north_arrow_deg": 0.07,
-   "scale_vs_square_footage": 0.8794,
+   "cost": 2.264,
+   "rotation_vs_north_arrow_deg": 0.08,
+   "scale_vs_square_footage": 0.8772,
    "share_of_outline_on_footprint_edges": 0.658,
    "median_distance_to_footprint_edge_ft": 0.4
   },
@@ -83,43 +83,43 @@
    "median_distance_to_footprint_edge_ft": 0.4
   },
   "08": {
-   "theta_rad": -0.5047845197095874,
-   "scale": 0.8734169000529801,
+   "theta_rad": -0.5047855389030014,
+   "scale": 0.8768545011697465,
    "t_ft": [
-    994244.8849153997,
-    233556.78496500396
+    994244.8846407062,
+    233556.78547297552
    ],
-   "cost": 2.258,
+   "cost": 2.26,
    "rotation_vs_north_arrow_deg": 0.08,
-   "scale_vs_square_footage": 0.8734,
-   "share_of_outline_on_footprint_edges": 0.66,
+   "scale_vs_square_footage": 0.8769,
+   "share_of_outline_on_footprint_edges": 0.658,
    "median_distance_to_footprint_edge_ft": 0.38
   },
   "09": {
-   "theta_rad": -0.505513003761781,
-   "scale": 0.8918139697684008,
+   "theta_rad": -0.5055125840250594,
+   "scale": 0.8915207650823016,
    "t_ft": [
-    994244.0213665112,
-    233557.00432051913
+    994244.0213015988,
+    233557.0043364229
    ],
    "cost": 2.228,
    "rotation_vs_north_arrow_deg": 0.04,
-   "scale_vs_square_footage": 0.8918,
+   "scale_vs_square_footage": 0.8915,
    "share_of_outline_on_footprint_edges": 0.669,
    "median_distance_to_footprint_edge_ft": 0.4
   },
   "10": {
-   "theta_rad": -0.5029725099663391,
-   "scale": 0.8924239985252181,
+   "theta_rad": -0.502970223483282,
+   "scale": 0.8924239703906128,
    "t_ft": [
-    994243.811238945,
-    233560.54624449555
+    994243.7506104917,
+    233560.65406763897
    ],
-   "cost": 2.36,
+   "cost": 2.325,
    "rotation_vs_north_arrow_deg": 0.18,
    "scale_vs_square_footage": 0.8924,
-   "share_of_outline_on_footprint_edges": 0.653,
-   "median_distance_to_footprint_edge_ft": 0.57
+   "share_of_outline_on_footprint_edges": 0.654,
+   "median_distance_to_footprint_edge_ft": 0.41
   }
  }
 }

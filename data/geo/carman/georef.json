@@ -5,11 +5,11 @@
  "floor_to_floor_ft_est": 10.976,
  "floors": {
   "02": {
-   "theta_rad": -2.0853749503322785,
-   "scale": 0.9308184490978915,
+   "theta_rad": -2.085381052237019,
+   "scale": 0.9308170836352565,
    "t_ft": [
-    994300.4791343088,
-    233150.7152789961
+    994300.4793295866,
+    233150.71500446042
    ],
    "cost": 1.918,
    "rotation_vs_north_arrow_deg": -0.48,
@@ -18,11 +18,11 @@
    "median_distance_to_footprint_edge_ft": 0.85
   },
   "03": {
-   "theta_rad": -2.0775409296114145,
-   "scale": 0.9322891986993432,
+   "theta_rad": -2.077540730504122,
+   "scale": 0.9322890169704018,
    "t_ft": [
-    994301.6214710546,
-    233153.9572476249
+    994301.6197737862,
+    233153.95816745257
    ],
    "cost": 1.255,
    "rotation_vs_north_arrow_deg": -0.03,
@@ -31,50 +31,50 @@
    "median_distance_to_footprint_edge_ft": 0.65
   },
   "04": {
-   "theta_rad": -2.0769709751368803,
-   "scale": 0.9317372763233247,
+   "theta_rad": -2.0769712844553183,
+   "scale": 0.9305596388953576,
    "t_ft": [
-    994300.5780494472,
-    233152.60088938568
+    994300.5780426576,
+    233152.60084520336
    ],
    "cost": 1.215,
    "rotation_vs_north_arrow_deg": -0.0,
-   "scale_vs_square_footage": 0.9317,
+   "scale_vs_square_footage": 0.9306,
    "share_of_outline_on_footprint_edges": 0.89,
    "median_distance_to_footprint_edge_ft": 0.52
   },
   "05": {
-   "theta_rad": -2.076866492270153,
-   "scale": 0.93363347364638,
+   "theta_rad": -2.076864503816333,
+   "scale": 0.9327045942555451,
    "t_ft": [
-    994301.0563536726,
-    233154.2198229242
+    994301.0561384055,
+    233154.21990052552
    ],
    "cost": 1.25,
    "rotation_vs_north_arrow_deg": 0.0,
-   "scale_vs_square_footage": 0.9336,
+   "scale_vs_square_footage": 0.9327,
    "share_of_outline_on_footprint_edges": 0.892,
    "median_distance_to_footprint_edge_ft": 0.64
   },
   "06": {
-   "theta_rad": -2.0834753985522045,
-   "scale": 0.8944320007973331,
+   "theta_rad": -2.08416469380422,
+   "scale": 0.8935680016933816,
    "t_ft": [
-    994315.4892154702,
-    233161.31576220604
+    994314.8363691755,
+    233161.35904517968
    ],
-   "cost": 2.145,
-   "rotation_vs_north_arrow_deg": -0.37,
-   "scale_vs_square_footage": 0.8944,
-   "share_of_outline_on_footprint_edges": 0.898,
-   "median_distance_to_footprint_edge_ft": 0.74
+   "cost": 2.076,
+   "rotation_vs_north_arrow_deg": -0.41,
+   "scale_vs_square_footage": 0.8936,
+   "share_of_outline_on_footprint_edges": 0.9,
+   "median_distance_to_footprint_edge_ft": 0.75
   },
   "07": {
-   "theta_rad": -2.0763236924619353,
-   "scale": 0.90643708258888,
+   "theta_rad": -2.0763079240520903,
+   "scale": 0.9064425660603407,
    "t_ft": [
-    994312.8407969445,
-    233165.31432361278
+    994312.8430451268,
+    233165.31796901076
    ],
    "rotation_vs_north_arrow_deg": 0.04,
    "scale_vs_square_footage": 0.9064,
@@ -83,11 +83,11 @@
    "placed_by": "lined up with the same rooms on the floors with this layout"
   },
   "08": {
-   "theta_rad": -2.076284097980765,
-   "scale": 0.9031932827078113,
+   "theta_rad": -2.076276304215467,
+   "scale": 0.9031839476507999,
    "t_ft": [
-    994314.2762408799,
-    233164.46470797306
+    994314.2755009454,
+    233164.46525730353
    ],
    "cost": 1.544,
    "rotation_vs_north_arrow_deg": 0.04,
@@ -96,24 +96,24 @@
    "median_distance_to_footprint_edge_ft": 0.73
   },
   "09": {
-   "theta_rad": -2.0763628953789133,
-   "scale": 0.9032402501839873,
+   "theta_rad": -2.076276204044743,
+   "scale": 0.9031382649865548,
    "t_ft": [
-    994314.2835543865,
-    233164.459120855
+    994314.2754652121,
+    233164.4652506109
    ],
    "cost": 1.544,
-   "rotation_vs_north_arrow_deg": 0.03,
-   "scale_vs_square_footage": 0.9032,
+   "rotation_vs_north_arrow_deg": 0.04,
+   "scale_vs_square_footage": 0.9031,
    "share_of_outline_on_footprint_edges": 0.821,
-   "median_distance_to_footprint_edge_ft": 0.74
+   "median_distance_to_footprint_edge_ft": 0.73
   },
   "10": {
-   "theta_rad": -2.0762767175692085,
-   "scale": 0.9025187298668528,
+   "theta_rad": -2.0762763632231045,
+   "scale": 0.9025183987333106,
    "t_ft": [
-    994314.2755241084,
-    233164.46519682975
+    994314.2754953128,
+    233164.46524320557
    ],
    "cost": 1.544,
    "rotation_vs_north_arrow_deg": 0.04,
@@ -122,11 +122,11 @@
    "median_distance_to_footprint_edge_ft": 0.73
   },
   "11": {
-   "theta_rad": -2.07627635540444,
-   "scale": 0.9022466396264155,
+   "theta_rad": -2.076276592337093,
+   "scale": 0.902246783721268,
    "t_ft": [
-    994314.2755087826,
-    233164.46528261757
+    994314.2755419157,
+    233164.46525139996
    ],
    "cost": 1.544,
    "rotation_vs_north_arrow_deg": 0.04,
@@ -135,11 +135,11 @@
    "median_distance_to_footprint_edge_ft": 0.73
   },
   "12": {
-   "theta_rad": -2.0779160100544063,
-   "scale": 0.8989732325086013,
+   "theta_rad": -2.077915736116669,
+   "scale": 0.8989726446090502,
    "t_ft": [
-    994312.305315794,
-    233166.25857281376
+    994312.305170029,
+    233166.2586226717
    ],
    "cost": 1.532,
    "rotation_vs_north_arrow_deg": -0.06,
@@ -148,11 +148,11 @@
    "median_distance_to_footprint_edge_ft": 0.83
   },
   "13": {
-   "theta_rad": -2.0762451663575043,
-   "scale": 0.9011179290169721,
+   "theta_rad": -2.0762447876495393,
+   "scale": 0.9011165023967764,
    "t_ft": [
-    994311.2900282916,
-    233165.4402430848
+    994311.2899238747,
+    233165.44017673045
    ],
    "cost": 1.549,
    "rotation_vs_north_arrow_deg": 0.04,
@@ -161,17 +161,17 @@
    "median_distance_to_footprint_edge_ft": 0.79
   },
   "M": {
-   "theta_rad": -2.043850716073009,
-   "scale": 0.9689676688969654,
+   "theta_rad": -2.0435981731123514,
+   "scale": 0.9680319965511052,
    "t_ft": [
-    994177.1724630187,
-    233200.67606221524
+    994177.0591361143,
+    233200.67012681498
    ],
-   "cost": 2.881,
-   "rotation_vs_north_arrow_deg": 1.9,
-   "scale_vs_square_footage": 0.969,
+   "cost": 2.886,
+   "rotation_vs_north_arrow_deg": 1.91,
+   "scale_vs_square_footage": 0.968,
    "share_of_outline_on_footprint_edges": 0.56,
-   "median_distance_to_footprint_edge_ft": 0.59
+   "median_distance_to_footprint_edge_ft": 0.6
   }
  }
 }

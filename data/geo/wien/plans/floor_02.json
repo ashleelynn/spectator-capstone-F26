@@ -1480,11 +1480,11 @@
  "rooms": [
   {
    "room": "201",
-   "type": null,
+   "type": "DBL",
    "label_sf": 192,
    "label_center_pt": [
-    573.67,
-    1159.34
+    573.89,
+    1167.11
    ],
    "measured_sf": 182.6,
    "area_error_pct": -4.9,
@@ -3274,7 +3274,7 @@
   },
   "solid": {
    "threshold_ft": 1.711,
-   "low_ft": 1.084,
+   "low_ft": 1.085,
    "high_ft": 2.42,
    "low_share": 0.424,
    "ratio": 0.448

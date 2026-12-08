@@ -878,11 +878,11 @@
   },
   {
    "room": "1604C",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 135,
    "label_center_pt": [
-    671.25,
-    1155.0
+    672.78,
+    1157.95
    ],
    "measured_sf": 138.4,
    "area_error_pct": 2.5,

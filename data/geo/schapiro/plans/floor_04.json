@@ -547,11 +547,11 @@
  "rooms": [
   {
    "room": "407A/B",
-   "type": null,
+   "type": "WTD",
    "label_sf": 114,
    "label_center_pt": [
-    759.0,
-    569.51
+    761.22,
+    575.66
    ],
    "measured_sf": 111.5,
    "area_error_pct": -2.2,
@@ -1539,11 +1539,11 @@
   },
   {
    "room": "412",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 108,
    "label_center_pt": [
-    532.92,
-    819.16
+    533.89,
+    822.77
    ],
    "measured_sf": 102.4,
    "area_error_pct": -5.2,
@@ -9050,11 +9050,11 @@
    "ratio": 0.075
   },
   "solid": {
-   "threshold_ft": 1.095,
-   "low_ft": 0.549,
+   "threshold_ft": 1.042,
+   "low_ft": 0.466,
    "high_ft": 1.671,
-   "low_share": 0.689,
-   "ratio": 0.329
+   "low_share": 0.443,
+   "ratio": 0.279
   }
  },
  "params": {

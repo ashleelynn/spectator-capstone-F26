@@ -5993,11 +5993,11 @@
    "ratio": 0.272
   },
   "solid": {
-   "threshold_ft": 2.245,
-   "low_ft": 1.291,
-   "high_ft": 3.217,
-   "low_share": 0.557,
-   "ratio": 0.401
+   "threshold_ft": 2.071,
+   "low_ft": 1.633,
+   "high_ft": 3.236,
+   "low_share": 0.328,
+   "ratio": 0.505
   }
  },
  "params": {

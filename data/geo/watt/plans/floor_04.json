@@ -3152,11 +3152,11 @@
   },
   {
    "room": "4C",
-   "type": null,
+   "type": "1BR DBL",
    "label_sf": 204,
    "label_center_pt": [
-    764.17,
-    439.67
+    764.11,
+    440.78
    ],
    "measured_sf": 201.3,
    "area_error_pct": -1.3,
@@ -4725,10 +4725,10 @@
   },
   "solid": {
    "threshold_ft": 1.432,
-   "low_ft": 1.199,
-   "high_ft": 1.715,
-   "low_share": 0.17,
-   "ratio": 0.699
+   "low_ft": 1.207,
+   "high_ft": 1.714,
+   "low_share": 0.139,
+   "ratio": 0.704
   }
  },
  "params": {

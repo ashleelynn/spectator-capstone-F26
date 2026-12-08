@@ -45,14 +45,24 @@ PLAN_ROOT = REPO / "data" / "raw" / "floorplans" / "Floor Plans"
 HALLS = {
     "broadway": {"name": "Broadway Hall", "plans": "Broadway/*", "bin": "1057018", "plan_north": "left"},
     "johnjay": {"name": "John Jay Hall", "bin": "1083301", "floors": 15, "plans": "John Jay/JJH_FL_*.jpg", "style": "lines", "plan_north": "left"},
+    # Carman's plans draw no window openings: the outside wall is one thin double line from pier to
+    # pier, under the suite's coloured border. Read as glazing it made every wall one long window
+    # on some floors and scraps of window on others, depending on the border's colour.
     "carman": {"name": "Carman Hall", "bin": "1082692", "floors": 13, "plans": "Carman/CAR_FL_*.jpg", "style": "lines", "plan_north": "left",
+               "windows": "none",
                "room_no": r"M?\d{2,4}[A-Z]?", "levels": {"Mz": ("M", 1)}, "opaque_bands": True},
     # Furnald's NORTH arrow points left, but the page has Broadway on the left and the building runs
     # along Broadway, so north is up.
-    "furnald": {"name": "Furnald Hall", "bin": "1082163", "floors": 10, "plans": "Furnald Hall/FUR_FL_*.jpg", "style": "lines", "plan_north": "up"},
+    # A Furnald window is a band of lines about 1 ft deep in a 2 ft wall drawn hollow: half as thick,
+    # which is right at the limit the extractor allows itself, so the measure is named here.
+    "furnald": {"name": "Furnald Hall", "bin": "1082163", "floors": 10, "plans": "Furnald Hall/FUR_FL_*.jpg", "style": "lines", "plan_north": "up",
+                "windows": "solid"},
     "wallach": {"name": "Wallach Hall", "bin": "1082160", "floors": 10, "plans": "Wallach Hall/WAL_FL_*.jpg", "style": "lines", "plan_north": "up",
                 "furniture": ["09"]},
-    "wien": {"name": "Wien Hall", "bin": "1083610", "floors": 12, "room_no": r"\d{3}[AB]?", "plans": "Wien/WIN_FL_*.jpg", "style": "lines", "plan_north": "up"},
+    # Wien draws a window as light lines in a gap of the wall. Its piers are hollow boxes, and on
+    # floor 4 their thickness happened to split more cleanly than the ink, which is the wrong measure.
+    "wien": {"name": "Wien Hall", "bin": "1083610", "floors": 12, "room_no": r"\d{3}[AB]?", "plans": "Wien/WIN_FL_*.jpg", "style": "lines", "plan_north": "up",
+             "windows": "ink"},
     "mcbain": {"name": "McBain Hall", "bin": "1057014", "windows": "solid", "plans": "McBain/McB_FL_*.jpg", "style": "lines", "plan_north": "up"},
     "schapiro": {"name": "Schapiro Hall", "bin": "1084328", "also_bins": ["1084327"], "plans": "Schapiro Hall/SHP_FL_*.jpg", "style": "lines", "plan_north": "right",
                  "room_no": r"\d{3,4}[A-Z]?(/[A-Z])?"},
@@ -61,7 +71,10 @@ HALLS = {
                 "room_no": r"\d{3,4}[A-Z]?|1M\d{2}(-\d)?", "levels": {"Mz": ("M", 1.5)}},
     "hogan": {"name": "Hogan Hall", "bin": "1057049", "floors": 7, "plans": "Hogan/HOG_FL_*.jpg", "style": "lines", "plan_north": "up",
               "room_no": r"\d[A-Z]\d"},
-    "ruggles": {"name": "Ruggles Hall", "bin": "1057033", "plans": "Ruggles Hall/RUG_FL_*.jpg", "style": "lines", "plan_north": "up"},
+    # Ruggles draws its piers as hollow boxes and its windows as light grey lines across the full depth
+    # of the wall: only the ink tells them apart.
+    "ruggles": {"name": "Ruggles Hall", "bin": "1057033", "plans": "Ruggles Hall/RUG_FL_*.jpg", "style": "lines", "plan_north": "up",
+                "windows": "ink"},
     "claremont": {"name": "47 Claremont", "bin": "1059824", "plans": "47 Claremont/47C_FL_*.jpg", "style": "lines", "plan_north": "right",
                   "room_no": r"\d ?\d[A-Z]", "room_no_on": {"01": r"\d[A-Z]"}, "windows": "none"},
     "watt": {"name": "Watt Hall", "bin": "1057021", "plans": "Watt/WTT_FL_*.jpg", "style": "lines", "plan_north": "up",

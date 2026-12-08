@@ -9799,11 +9799,11 @@
    "ratio": 0.211
   },
   "solid": {
-   "threshold_ft": 1.334,
-   "low_ft": 0.941,
-   "high_ft": 1.877,
-   "low_share": 0.341,
-   "ratio": 0.501
+   "threshold_ft": 1.421,
+   "low_ft": 0.945,
+   "high_ft": 1.911,
+   "low_share": 0.331,
+   "ratio": 0.494
   }
  },
  "params": {

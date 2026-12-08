@@ -5416,11 +5416,11 @@
    "ratio": 0.111
   },
   "solid": {
-   "threshold_ft": 0.943,
-   "low_ft": 0.465,
-   "high_ft": 1.382,
-   "low_share": 0.709,
-   "ratio": 0.336
+   "threshold_ft": 0.941,
+   "low_ft": 0.42,
+   "high_ft": 1.638,
+   "low_share": 0.562,
+   "ratio": 0.257
   }
  },
  "params": {

@@ -5,37 +5,37 @@
  "floor_to_floor_ft_est": 11.331,
  "floors": {
   "01": {
-   "theta_rad": -0.4955760144281494,
-   "scale": 0.8991137861360758,
+   "theta_rad": -0.49556643725197064,
+   "scale": 0.899102362966675,
    "t_ft": [
-    994096.5480247305,
-    232993.91112707977
+    994096.5504249085,
+    232993.9108549314
    ],
    "rotation_vs_north_arrow_deg": 0.61,
    "scale_vs_square_footage": 0.8991,
    "share_of_outline_on_footprint_edges": 0.815,
-   "median_distance_to_footprint_edge_ft": 1.41,
+   "median_distance_to_footprint_edge_ft": 1.4,
    "placed_by": "lined up with the same rooms on the floors with this layout"
   },
   "02": {
-   "theta_rad": -0.5077945198063183,
-   "scale": 0.9062350542361787,
+   "theta_rad": -0.507786889704956,
+   "scale": 0.8998364476924038,
    "t_ft": [
-    994099.0511195756,
-    232996.06023985415
+    994099.053122764,
+    232996.05820692756
    ],
-   "cost": 0.452,
+   "cost": 0.451,
    "rotation_vs_north_arrow_deg": -0.09,
-   "scale_vs_square_footage": 0.9062,
+   "scale_vs_square_footage": 0.8998,
    "share_of_outline_on_footprint_edges": 1.0,
    "median_distance_to_footprint_edge_ft": 0.0
   },
   "03": {
-   "theta_rad": -0.5067250785591602,
-   "scale": 0.9037423223915919,
+   "theta_rad": -0.5067251659696772,
+   "scale": 0.9037294340772156,
    "t_ft": [
-    994098.5027016636,
-    232997.28327965748
+    994098.5024057473,
+    232997.28149292548
    ],
    "cost": 0.484,
    "rotation_vs_north_arrow_deg": -0.03,
@@ -57,24 +57,24 @@
    "median_distance_to_footprint_edge_ft": 0.04
   },
   "05": {
-   "theta_rad": -0.5068339561327679,
-   "scale": 0.9039406256676042,
+   "theta_rad": -0.5067447467895603,
+   "scale": 0.9039457418952059,
    "t_ft": [
-    994097.9122879689,
-    232996.635205338
+    994097.9076292923,
+    232996.63444989253
    ],
    "cost": 0.481,
-   "rotation_vs_north_arrow_deg": -0.04,
+   "rotation_vs_north_arrow_deg": -0.03,
    "scale_vs_square_footage": 0.9039,
    "share_of_outline_on_footprint_edges": 1.0,
    "median_distance_to_footprint_edge_ft": 0.03
   },
   "06": {
-   "theta_rad": -0.5077893489653836,
-   "scale": 0.8980314643916936,
+   "theta_rad": -0.5077870584504229,
+   "scale": 0.8980286217751948,
    "t_ft": [
-    994098.2185568108,
-    232997.11425444076
+    994098.2181242479,
+    232997.11390308657
    ],
    "cost": 0.459,
    "rotation_vs_north_arrow_deg": -0.09,
