@@ -3,11 +3,11 @@ import * as L from './layout.js';
 import { fmtFtIn, toIn } from './geometry.js';
 import { compass, dayTimeline, fmtClock, localToUtcMs, roomSun, sunPosition } from './sun.js';
 import { initAgent } from './agent.js';
+import { floorShort, floorTitle, typeName } from './labels.js';
 
-const HALL = 'broadway';
-const HALL_NAME = 'Broadway Hall';
-const DEFAULT_ROOM = '1322';
-const STORE = `rx:v2:${HALL}`;
+const START = { hall: 'broadway', room: '1322' }; // shown when the address names no room
+const PREFS = 'rx:v2:prefs';                      // settings, shared by every hall
+const storeKey = (hall) => `rx:v2:${hall}`;       // furniture layouts, kept per hall
 const SCORE_RAMP = ['#84b9f3', '#519ced', '#257de0', '#1b64be', '#0e3d7e'];
 const SCORE_TEXT = {
   5: '4 h or more of direct sun on the March equinox',
@@ -16,7 +16,6 @@ const SCORE_TEXT = {
   2: 'Under 1.5 h of direct sun on the March equinox',
   1: 'No direct sun on the March equinox',
 };
-const TYPE_NAME = { SNGL: 'Single', DBL: 'Double', TRPL: 'Triple', QUAD: 'Quad' };
 const BADGE = {
   plan: ['Plan', "Printed on Columbia's official floor plan"],
   drawn: ['Drawn', "Measured from the official floor plan drawing"],
@@ -34,9 +33,14 @@ const fmtH = (h) => {
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
 };
 
-const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+const read = (key) => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; } };
+function write(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked: the page still works */ }
+}
+const saved = localStorage.getItem(PREFS) ? read(PREFS) : read(storeKey(START.hall)); // before v2 prefs lived with Broadway's layouts
 const state = {
-  data: null, roomId: null, ctx: null, items: [], selectedId: null,
+  halls: [], hall: null, data: null, roomId: null, ctx: null, items: [], selectedId: null,
+  auto: null, // the untouched auto-arranged layout as JSON; a layout equal to it is not worth saving
   grid: saved.grid || 0.5, view: '3d',
   assume: { ceiling: 9, sill: 2.5, head: 7.5, ...(saved.assume || {}) },
   showWalk: saved.showWalk ?? true, showDims: saved.showDims ?? true,
@@ -60,7 +64,7 @@ function agentContext() {
   const { ctx, items, status } = state;
   const floor = L.openFloor(ctx, items);
   return {
-    hall: HALL, hallName: HALL_NAME, room: state.roomId, roomData: state.data.rooms[state.roomId],
+    hall: state.hall, hallName: state.data.hall_name, room: state.roomId, roomData: state.data.rooms[state.roomId],
     assume: state.assume,
     layout: {
       furniture: items.map((it) => {
@@ -83,33 +87,109 @@ const agent = initAgent({ getContext: agentContext });
 
 // ------------------------------------------------------------------ persistence
 function persist() {
-  const all = JSON.parse(localStorage.getItem(STORE) || '{}');
-  all.grid = state.grid; all.assume = state.assume; all.showWalk = state.showWalk; all.showDims = state.showDims;
+  write(PREFS, { grid: state.grid, assume: state.assume, showWalk: state.showWalk, showDims: state.showDims });
+  const all = read(storeKey(state.hall));
   all.layouts = all.layouts || {};
-  all.layouts[state.roomId] = state.items;
-  localStorage.setItem(STORE, JSON.stringify(all));
+  // only layouts the student changed are kept; an untouched room is arranged afresh next time
+  if (JSON.stringify(state.items) === state.auto) delete all.layouts[state.roomId];
+  else all.layouts[state.roomId] = state.items;
+  all.last = state.roomId;
+  write(storeKey(state.hall), { last: all.last, layouts: all.layouts });
 }
-const savedLayout = (id) => JSON.parse(localStorage.getItem(STORE) || '{}').layouts?.[id];
+const savedLayout = (id) => read(storeKey(state.hall)).layouts?.[id];
+
+// ------------------------------------------------------------------ halls
+const hallData = new Map(); // hall id -> promise of its rooms.json
+function fetchHall(hall) {
+  if (!hallData.has(hall)) {
+    hallData.set(hall, fetch(`/data/${hall}/rooms.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .catch((err) => { hallData.delete(hall); throw err; }));
+  }
+  return hallData.get(hall);
+}
+
+// "#johnjay/1012" names a hall and a room, "#johnjay" a hall. A bare room number such as
+// "#1322" is a Broadway room, as in links from when Broadway was the only hall.
+function fromAddress() {
+  const dec = (s) => { try { return decodeURIComponent(s); } catch { return s; } };
+  const raw = location.hash.slice(1);
+  if (!raw) return null;
+  const cut = raw.indexOf('/');
+  const head = dec(cut < 0 ? raw : raw.slice(0, cut));
+  if (state.halls.some((h) => h.hall === head)) return { hall: head, room: cut < 0 ? null : dec(raw.slice(cut + 1)) };
+  return { hall: START.hall, room: dec(raw) };
+}
+
+async function boot() {
+  try {
+    state.halls = (await fetch('/data/halls.json').then((res) => res.json())).halls;
+  } catch {
+    $('hint').textContent = 'Could not load the list of halls. Reload the page to try again.';
+    return;
+  }
+  $('hallSel').innerHTML = state.halls.map((h) => `<option value="${esc(h.hall)}">${esc(h.name)}</option>`).join('');
+  $('hallSel').onchange = () => openHall($('hallSel').value);
+  $('floorSel').onchange = () => loadRoom(roomsOn($('floorSel').value)[0].room);
+  $('roomSel').onchange = () => loadRoom($('roomSel').value);
+  window.addEventListener('hashchange', () => {
+    const want = fromAddress();
+    if (want && (want.hall !== state.hall || (want.room && want.room !== state.roomId))) openHall(want.hall, want.room);
+  });
+  const want = fromAddress() || START;
+  await openHall(want.hall, want.room);
+}
+
+let opening = 0;
+async function openHall(hall, roomId) {
+  const turn = ++opening;
+  $('hallSel').value = hall;
+  $('hallSel').disabled = $('floorSel').disabled = $('roomSel').disabled = true;
+  let data = null;
+  try { data = await fetchHall(hall); } catch { /* reported below */ }
+  if (turn !== opening) return; // another hall was picked while this one loaded
+  $('hallSel').disabled = $('floorSel').disabled = $('roomSel').disabled = false;
+  if (!data) {
+    const name = state.halls.find((h) => h.hall === hall)?.name || hall;
+    $('hint').textContent = `Could not load ${name}. Pick it again to retry.`;
+    if (state.hall) $('hallSel').value = state.hall;
+    return;
+  }
+  if (state.playing) $('playBtn').click();
+  state.hall = hall;
+  state.data = data;
+  $('floorSel').innerHTML = floorsOf(data).map((f) => `<option value="${esc(f)}">${esc(floorShort(f))}</option>`).join('');
+  state.date = state.date || data.key_dates.march_equinox;
+  const known = [roomId, read(storeKey(hall)).last, hall === START.hall ? START.room : null].find((id) => id && data.rooms[id]);
+  loadRoom(known || firstRoom(data));
+}
 
 // ------------------------------------------------------------------ rooms
-async function boot() {
-  const res = await fetch(`/data/${HALL}/rooms.json`);
-  state.data = await res.json();
-  const floors = [...new Set(Object.values(state.data.rooms).map((r) => r.floor))].sort((a, b) => a - b);
-  $('floorSel').innerHTML = floors.map((f) => `<option value="${f}">${f}</option>`).join('');
-  $('floorSel').onchange = () => {
-    const first = roomsOn(+$('floorSel').value)[0];
-    loadRoom(first.room);
-  };
-  $('roomSel').onchange = () => loadRoom($('roomSel').value);
-  const want = decodeURIComponent(location.hash.slice(1));
-  state.date = state.data.key_dates.march_equinox;
-  loadRoom(state.data.rooms[want] ? want : DEFAULT_ROOM);
+// A room's floor is the label on its plan ("07", "M", "LT1"); `floor` is its storey, used for order.
+const floorOf = (r) => r.floor_label ?? String(r.floor);
+const byNumber = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+
+function floorsOf(data) {
+  const storey = new Map();
+  for (const r of Object.values(data.rooms)) if (!storey.has(floorOf(r))) storey.set(floorOf(r), r.floor);
+  return [...storey.keys()].sort((a, b) => storey.get(a) - storey.get(b) || byNumber(a, b));
 }
 
 function roomsOn(floor) {
-  return Object.values(state.data.rooms).filter((r) => r.floor === floor)
-    .sort((a, b) => a.room.localeCompare(b.room, undefined, { numeric: true }));
+  return Object.values(state.data.rooms).filter((r) => floorOf(r) === floor).sort((a, b) => byNumber(a.room, b.room));
+}
+
+// The room a hall opens on: the first whose type, outline, door and windows all came off the plan.
+function firstRoom(data) {
+  const complete = (r) => Boolean(r.type) + (!r.status || r.status === 'ok')
+    + r.edges.some((e) => e.doors.some((d) => d.kind === 'door')) + r.edges.some((e) => e.windows.some((w) => !w.assumed));
+  let best = null;
+  for (const f of floorsOf(data)) {
+    for (const r of Object.values(data.rooms).filter((x) => floorOf(x) === f).sort((a, b) => byNumber(a.room, b.room))) {
+      if (!best || complete(r) > complete(best)) best = r;
+    }
+  }
+  return best.room;
 }
 
 function loadRoom(id) {
@@ -117,14 +197,20 @@ function loadRoom(id) {
   state.roomId = id;
   state.ctx = L.roomContext(room);
   state.selectedId = null;
-  $('floorSel').value = room.floor;
-  $('roomSel').innerHTML = roomsOn(room.floor).map((r) =>
-    `<option value="${r.room}">${r.room} · ${TYPE_NAME[r.type] || r.type || '?'}</option>`).join('');
+  $('floorSel').value = floorOf(room);
+  $('roomSel').innerHTML = roomsOn(floorOf(room)).map((r) =>
+    `<option value="${esc(r.room)}">${esc(r.room)}${r.type ? ` · ${esc(typeName(r.type))}` : ''}</option>`).join('');
   $('roomSel').value = id;
-  history.replaceState(null, '', `#${id}`);
+  history.replaceState(null, '', `#${state.hall}/${encodeURIComponent(id)}`);
+  document.title = `${id} · ${state.data.hall_name} · Room Explorer`;
 
   const prior = savedLayout(id)?.filter((i) => L.CATALOG[i.type]);
-  state.items = prior && prior.length ? prior : L.autoArrange(L.defaultItems(room.type), state.ctx, state.grid).items;
+  state.auto = null;
+  if (prior && prior.length) state.items = prior;
+  else {
+    state.items = L.autoArrange(L.defaultItems(room), state.ctx, state.grid).items;
+    state.auto = JSON.stringify(state.items);
+  }
 
   scene.showDims = state.showDims;
   scene.setRoom(state.ctx, state.assume, state.grid);
@@ -136,7 +222,7 @@ function loadRoom(id) {
   renderRight();
   renderSunbar();
   update();
-  agent.setRoom(id);
+  agent.setRoom();
 }
 
 const windows = () => state.ctx.windows;
@@ -148,7 +234,8 @@ function update({ editor = true } = {}) {
   state.status = new Map(items.map((it) => {
     const st = L.checkItem(it, items, ctx);
     st.warnings.push(...L.windowWarnings(it, ctx, state.assume.sill));
-    if (st.ok && !state.walk.itemReach.get(it.id)) st.warnings.push('Can’t walk up to it from the door');
+    // with no door on the plan there is no walkway to judge by (renderChecks says so once)
+    if (ctx.entry && st.ok && !state.walk.itemReach.get(it.id)) st.warnings.push('Can’t walk up to it from the door');
     return [it.id, st];
   }));
   scene.setItems(items, state.status, state.selectedId);
@@ -240,7 +327,7 @@ function nudge(dx, dz) {
 function renderChecks() {
   const { items, status, walk, ctx } = state;
   const bad = items.filter((i) => !status.get(i.id).ok);
-  const unreach = items.filter((i) => status.get(i.id).ok && !walk.itemReach.get(i.id));
+  const unreach = ctx.entry ? items.filter((i) => status.get(i.id).ok && !walk.itemReach.get(i.id)) : [];
   const floor = L.openFloor(ctx, items);
   const rows = [];
   rows.push(bad.length
@@ -337,23 +424,28 @@ function renderRight() {
   const facing = [...new Set(wins.map((w) => w.facing).filter(Boolean))];
   const title = (t) => t.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()).replace(/\b(\d+)(St|Ave)\b/g, '$1 $2');
   const streets = [...new Set(wins.map((w) => w.faces_street).filter(Boolean).map(title))];
+  const guessed = wins.length > 0 && wins.every((w) => w.assumed); // the plan shows no window for this room
   const winText = wins.length
-    ? `${wins.length} · faces ${facing.join(', ')} · ${wins.map((w) => fmtFtIn(w.to_ft - w.from_ft)).join(' + ')} wide`
+    ? `${wins.length} · ${guessed ? 'taken to face' : 'faces'} ${facing.join(', ')} · ${wins.map((w) => fmtFtIn(w.to_ft - w.from_ft)).join(' + ')} wide`
     : 'None found on the plan';
-  const flag = r.status && r.status !== 'ok' ? `<div class="flag">Outline ${esc(r.status)}. Treat this room’s shape with care.</div>` : '';
+  const sunNote = guessed
+    ? 'This room’s windows are not on its plan. One is assumed in the middle of its longest outside wall, so these hours are a rough guide. '
+    : wins.length ? '' : 'No window was found on this room’s plan, so no sun could be worked out for it. ';
+  const flag = (r.status && r.status !== 'ok' ? `<div class="flag">Outline ${esc(r.status)}. Treat this room’s shape with care.</div>` : '')
+    + (r.type ? '' : '<div class="flag">The plan gives this room a number but no type. It may be a shared space, such as a lounge or a suite’s common room, and not a bedroom.</div>');
   $('right').innerHTML = `
     <div class="room-head">
-      <div class="eyebrow">${HALL_NAME} · Floor ${r.floor}</div>
-      <h1>${esc(r.room)} <span>${esc(TYPE_NAME[r.type] || r.type || '')}</span></h1>
+      <div class="eyebrow">${esc(state.data.hall_name)} · ${esc(floorTitle(floorOf(r)))}</div>
+      <h1>${esc(r.room)} <span>${esc(typeName(r.type))}</span></h1>
       ${flag}
     </div>
     <div class="card">
       <h2>The room</h2>
       <dl class="facts">
-        <dt>Floor area</dt><dd>${r.label_sf ?? '—'} sf</dd><dd>${badge('plan')}</dd>
+        <dt>Floor area</dt><dd>${r.label_sf ? `${r.label_sf} sf` : 'Not printed on the plan'}</dd><dd>${badge('plan')}</dd>
         <dt>Traced area</dt><dd>${r.measured_sf ?? '—'} sf</dd><dd>${badge('drawn')}</dd>
         <dt>Overall size</dt><dd>${fmtFtIn(box.maxX - box.minX)} × ${fmtFtIn(box.maxZ - box.minZ)}</dd><dd>${badge('drawn')}</dd>
-        <dt>Windows</dt><dd>${esc(winText)}</dd><dd>${badge('drawn')}</dd>
+        <dt>Windows</dt><dd>${esc(winText)}</dd><dd>${badge(guessed ? 'assumed' : 'drawn')}</dd>
         ${streets.length ? `<dt>Looks onto</dt><dd>${esc(streets.join(', '))}</dd><dd>${badge('est')}</dd>` : ''}
         <dt>Door</dt><dd>${door ? `${fmtFtIn(door.width)} wide, opens ${door.swingIn ? 'into the room' : 'outward'}` : 'Not found'}</dd><dd>${badge('drawn')}</dd>
         <dt>Closets</dt><dd>${closets || 'None found'}</dd><dd>${badge('drawn')}</dd>
@@ -378,7 +470,7 @@ function renderRight() {
         <span>Average day, all year</span><span>${fmtH(s.sun_hours_daily_avg_year_est)}</span>
       </div>
       <div class="chart" id="monthChart"></div>
-      <p class="sources" style="margin-top:8px">Clear sky assumed. Uses the window's direction and the heights of buildings within 600 ft (NYC Open Data). Trees, weather and blinds are not included.</p>
+      <p class="sources" style="margin-top:8px">${sunNote}Clear sky assumed. Uses the window's direction and the heights of buildings within 600 ft (NYC Open Data). Trees, weather and blinds are not included.</p>
     </div>
     <details class="card">
       <summary>Assumptions you can change</summary>
@@ -576,7 +668,8 @@ $('autoBtn').onclick = () => {
   update();
 };
 $('resetBtn').onclick = () => {
-  state.items = L.autoArrange(L.defaultItems(state.ctx.room.type), state.ctx, state.grid).items;
+  state.items = L.autoArrange(L.defaultItems(state.ctx.room), state.ctx, state.grid).items;
+  state.auto = JSON.stringify(state.items);
   state.selectedId = null;
   update();
 };
@@ -603,3 +696,6 @@ window.addEventListener('keydown', (ev) => {
 });
 
 boot();
+
+// For checking every room from the browser console while developing; not in the built site.
+if (import.meta.env.DEV) window.__rx = { state, scene, openHall, loadRoom };

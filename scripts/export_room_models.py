@@ -10,7 +10,8 @@ Reads, from data/geo/<hall>/:
   georef.json           how each plan is turned on the map (gives true north)
   building.json         location (for the sun position)
 and re-reads each plan drawing to find door openings and closets, which the room
-extractor closes over. Writes web/public/data/<hall>/rooms.json.
+extractor closes over. Writes web/public/data/<hall>/rooms.json, and
+web/public/data/halls.json, the list of halls the viewer offers.
 
 Coordinates are feet in the plan's own frame: x to the right of the page, z down
 the page, so a top view looks like the official plan. Each room's origin is the
@@ -23,6 +24,11 @@ Doors and closets
   through wall cavities under 6 in wide are cut): an area under CLOSET_MAX_SF is a
   closet, anything else is a doorway. The hinge side and swing direction are the quarter circle
   (of the four possible) that holds the most door-swing linework.
+
+Assumed windows
+  Where a plan shows no windows for a room, georeference_rooms.py assumes one and the sun
+  estimate uses it. It is put on the room's wall here too, marked "assumed": true, so the
+  3D room shows the window its sun figures are for.
 """
 from __future__ import annotations
 
@@ -37,7 +43,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_rooms import load_image, load_line_image, load_pdf, split_swings  # noqa: E402
-from georeference_rooms import level_of  # noqa: E402
+from georeference_rooms import TO_FT, Placement, level_of, plan_to_ft  # noqa: E402
 from halls import HALLS  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -47,6 +53,7 @@ MAX_DOOR_FT = 6.0     # longer ones are open plan, not doors
 CLOSET_MAX_SF = 30.0  # enclosed areas behind an opening smaller than this are closets
 SEARCH_FT = 8.0       # half-size of the flood-fill window around an opening
 SWING_MIN_PX = 12     # fewer swing pixels than this: swing direction unknown
+ASSUMED_MATCH_FT = 1.0  # an assumed window belongs to the room edge within this of its middle (map feet)
 
 
 def r2(v) -> float:
@@ -131,7 +138,40 @@ def swing(p_s, p_e, nrm, thin, ppf):
     return best if best_n >= SWING_MIN_PX else (None, None)
 
 
-def room_model(room, plan, raster, north_page, sun, wins):
+def window_record(w, t0, t1) -> dict:
+    return {
+        "from_ft": r2(t0), "to_ft": r2(t1),
+        "bearing_deg": w and w["bearing_deg"], "facing": w and w["facing"],
+        "faces_street": w and w.get("faces_street"),
+        "horizon_profile_deg": w and w.get("horizon_profile_deg"),
+        "horizon_obstacle": w and w.get("horizon_obstacle"),
+        "sun_hours_march_equinox_est": w and w.get("sun_hours_march_equinox_est"),
+    }
+
+
+def edge_under(line_lonlat, room, plan, pl):
+    """(edge index, start_ft, end_ft) of the room edge a window drawn on the map lies on, or None."""
+    p, q = np.column_stack(TO_FT.transform(*np.array(line_lonlat, float).T))
+    mid = (p + q) / 2
+    best = None
+    for i, e in enumerate(room["edges"]):
+        a, b = pl.apply(plan_to_ft([e["a_pt"], e["b_pt"]], plan["pt_per_ft"]))
+        length = float(np.hypot(*(b - a)))
+        if length < 1e-6:
+            continue
+        u = (b - a) / length
+        t = float(np.clip((mid - a) @ u, 0, length))
+        d = float(np.hypot(*(mid - (a + u * t))))
+        if best is None or d < best[0]:
+            best = (d, i, t / pl.scale)
+    if best is None or best[0] > ASSUMED_MATCH_FT:
+        return None
+    _, i, t = best
+    half = float(np.hypot(*(q - p))) / pl.scale / 2
+    return i, max(0.0, t - half), min(room["edges"][i]["length_ft"], t + half)
+
+
+def room_model(room, plan, raster, north_page, sun, wins, pl):
     R = raster["raster"]
     ppu = plan["pt_per_ft"]          # plan units per foot
     ppf = ppu * R                     # raster px per foot
@@ -141,22 +181,14 @@ def room_model(room, plan, raster, north_page, sun, wins):
     to_ft = lambda p: [r2((p[0] - origin[0]) / ppu), r2((p[1] - origin[1]) / ppu)]
     poly_px = poly_u * R
 
-    edges, closets, win_iter = [], [], iter(wins)
+    edges, closets, win_iter = [], [], iter(w for w in wins if not w.get("assumed"))
     for e in room["edges"]:
         a_u, b_u = np.array(e["a_pt"]), np.array(e["b_pt"])
         nrm = np.array(e["outward_normal_plan"], float)
         rec = {"a": to_ft(a_u), "b": to_ft(b_u), "length_ft": e["length_ft"], "exterior": e["exterior"],
                "windows": [], "doors": []}
         for t0, t1 in e["windows_ft"]:
-            w = next(win_iter, None)
-            rec["windows"].append({
-                "from_ft": r2(t0), "to_ft": r2(min(t1, e["length_ft"])),
-                "bearing_deg": w and w["bearing_deg"], "facing": w and w["facing"],
-                "faces_street": w and w.get("faces_street"),
-                "horizon_profile_deg": w and w.get("horizon_profile_deg"),
-                "horizon_obstacle": w and w.get("horizon_obstacle"),
-                "sun_hours_march_equinox_est": w and w.get("sun_hours_march_equinox_est"),
-            })
+            rec["windows"].append(window_record(next(win_iter, None), t0, min(t1, e["length_ft"])))
         if not e["exterior"] and e["length_ft"] >= MIN_DOOR_FT and np.hypot(*nrm) > 0.5:
             a, b = a_u * R, b_u * R
             u = (b - a) / np.hypot(*(b - a))
@@ -170,6 +202,16 @@ def room_model(room, plan, raster, north_page, sun, wins):
                 if kind == "closet" and cpoly is not None:
                     closets.append({"polygon_ft": [to_ft(p / R) for p in cpoly], "area_sf": r2(area)})
         edges.append(rec)
+
+    unplaced = 0
+    for w in wins:
+        if not w.get("assumed"):
+            continue
+        at = edge_under(w["line_lonlat"], room, plan, pl)
+        if at is None:
+            unplaced += 1
+            continue
+        edges[at[0]]["windows"].append({**window_record(w, at[1], at[2]), "assumed": True})
 
     return {
         "room": room["room"], "type": room["type"], "floor": level_of(plan), "floor_label": plan["floor"],
@@ -186,7 +228,19 @@ def room_model(room, plan, raster, north_page, sun, wins):
             "sun_hours_december_solstice_est", "sun_hours_daily_avg_year_est",
             "sun_hours_daily_avg_by_month_est", "sun_times_march_equinox_est")},
         "source_file": plan["source_file"],
-    }
+    }, unplaced
+
+
+def write_index(data_dir: Path) -> list[dict]:
+    """List every exported hall in data_dir/halls.json, for the viewer's hall picker."""
+    halls = []
+    for f in sorted(data_dir.glob("*/rooms.json")):
+        d = json.loads(f.read_text())
+        halls.append({"hall": d["hall"], "name": d.get("hall_name") or d["hall"], "rooms": len(d["rooms"]),
+                      "floors": len({r.get("floor_label", r["floor"]) for r in d["rooms"].values()})})
+    halls.sort(key=lambda h: h["name"].lstrip("0123456789 ").lower())
+    (data_dir / "halls.json").write_text(json.dumps({"halls": halls}, indent=1) + "\n")
+    return halls
 
 
 def main() -> int:
@@ -209,9 +263,10 @@ def main() -> int:
     for f in windows_sun["features"]:
         p = f["properties"]
         if p.get("room"):
-            wins_by_room.setdefault((p["floor"], p["room"]), []).append(p)
+            wins_by_room.setdefault((p["floor"], p["room"]), []).append(
+                {**p, "line_lonlat": f["geometry"]["coordinates"]})
 
-    models, n_doors, n_closets, mismatched = {}, 0, 0, []
+    models, n_doors, n_closets, mismatched, n_assumed, lost = {}, 0, 0, [], 0, []
     for path in sorted((base / "plans").glob("floor_*.json")):
         plan = json.loads(path.read_text())
         src = REPO / plan["source_file"]
@@ -223,7 +278,9 @@ def main() -> int:
             raster.update(thick=walls, thin=swings | raster["thin"])
         else:
             raster = load_image(src)
-        theta = georef["floors"][plan["floor"]]["theta_rad"]
+        fit = georef["floors"][plan["floor"]]
+        theta = fit["theta_rad"]
+        pl = Placement(theta, fit["scale"], fit["t_ft"])
         north_page = (np.sin(theta), -np.cos(theta))  # map north as a page direction (x right, y down)
         n = level_of(plan)
         for room in plan["rooms"]:
@@ -231,9 +288,13 @@ def main() -> int:
                 continue
             key = (n, room["room"])
             wins = wins_by_room.get(key, [])
-            if len(wins) != sum(len(e["windows_ft"]) for e in room["edges"] if e["exterior"]):
+            found = [w for w in wins if not w.get("assumed")]
+            if len(found) != sum(len(e["windows_ft"]) for e in room["edges"] if e["exterior"]):
                 mismatched.append(room["room"])
-            m = room_model(room, plan, raster, north_page, sun_by_room.get(key, {}), wins)
+            m, unplaced = room_model(room, plan, raster, north_page, sun_by_room.get(key, {}), wins, pl)
+            n_assumed += len(wins) - len(found) - unplaced
+            if unplaced:
+                lost.append(room["room"])
             n_doors += sum(d["kind"] == "door" for e in m["edges"] for d in e["doors"])
             n_closets += len(m["closets"])
             models[room["room"]] = m
@@ -254,7 +315,8 @@ def main() -> int:
         "units": "feet; x right on the plan page, z down the page; origin at each room's top-left corner",
         "provenance": {
             "outline": "traced from Columbia's official floor plan, scaled so areas match the labelled square footage",
-            "windows": "detected from the plan drawing (position and width only)",
+            "windows": "detected from the plan drawing (position and width only); a window marked assumed "
+                       "is not on the plan: it is put in the middle of the room's longest outside wall",
             "doors_closets": "detected from gaps in the plan's walls and the drawn door swings",
             "north": "from fitting the plan onto the NYC building footprint",
             "heights": "estimate: NYC roof height divided by the number of floors",
@@ -262,8 +324,13 @@ def main() -> int:
         },
         "rooms": models,
     }, separators=(",", ":")) + "\n")
-    print(f"\n{len(models)} rooms, {n_doors} doors, {n_closets} closets -> {out.relative_to(REPO)} "
-          f"({out.stat().st_size / 1e3:.0f} kB)")
+    print(f"\n{len(models)} rooms, {n_doors} doors, {n_closets} closets, {n_assumed} assumed windows "
+          f"-> {out.relative_to(REPO)} ({out.stat().st_size / 1e3:.0f} kB)")
+    if lost:
+        print(f"assumed window not matched to a wall ({len(lost)}): {' '.join(lost)}")
+    if not args.out:
+        index = write_index(out.parent.parent)
+        print(f"{len(index)} halls -> {(out.parent.parent / 'halls.json').relative_to(REPO)}")
     if no_door:
         print(f"no entry door found ({len(no_door)}): {' '.join(no_door)}")
     if mismatched:

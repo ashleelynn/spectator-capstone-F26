@@ -10,7 +10,7 @@ Room Explorer turns Columbia Housing's official floor plans into 3D rooms you ca
 
 ## What you can do
 
-- **Pick any room** in Broadway Hall by floor and number. Walls, windows, the door and closets come from the official plan.
+- **Pick any room** in 16 halls by hall, floor and number. Walls, windows, the door and closets come from the official plan.
 - **Check that your furniture fits.** Each resident gets a bed, desk and chair at typical sizes. Change the sizes, add items, drag them on a 3″, 6″ or 1′ grid, or press Auto-arrange. The app checks that there's an 18″ walkway from the door to every piece.
 - **Watch the sun move.** Choose a date and time, or press play, to see where direct sun lands in the room.
 - **See where each number comes from.** Every fact has a tag: **Plan** (printed on Columbia's plan), **Drawn** (measured from the drawing), **Estimate** (calculated from public data) or **Assumed** (yours to change).
@@ -66,7 +66,7 @@ The scripts in [`scripts/`](scripts) turn Columbia's floor plans into the `rooms
 
 ### 4. Export for the web
 
-[`export_room_models.py`](scripts/export_room_models.py) finds door openings, door swings and closets. It writes one `web/public/data/<hall>/rooms.json` per hall.
+[`export_room_models.py`](scripts/export_room_models.py) finds door openings, door swings and closets. It writes one `web/public/data/<hall>/rooms.json` per hall, and `web/public/data/halls.json`, the list of halls the app offers.
 
 ### The full pipeline
 
@@ -83,7 +83,14 @@ flowchart LR
 
 ## Halls covered
 
-Room data has been built for 16 undergraduate halls, 3,795 rooms in all. **The web app shows Broadway Hall for now.** The data for the other halls is in [`web/public/data/`](web/public/data).
+Room data has been built for 16 undergraduate halls, 3,795 rooms in all, and the web app shows every one of them: pick the hall from the Hall menu. The data is in [`web/public/data/`](web/public/data).
+
+Broadway's plans are vector PDFs. The other 15 halls have low-resolution line drawings, so their rooms are rougher:
+
+- **Windows.** Where a plan shows no windows for a room (532 rooms, including all of Watt and 47 Claremont), one window is assumed in the middle of the room's longest outside wall. The app draws it, tags it **Assumed**, and bases the sun estimate on it. 78 rooms have no window at all in the data.
+- **Doors.** No entry door was found on the plan for about 1,100 rooms. The app says so and skips the walkway check there.
+- **Outlines.** About 630 rooms are flagged because their traced area differs from the printed area by more than 10%, or because the outline ran into a neighbouring room. The app shows the flag above the room's facts.
+- **Room types.** About 320 numbered rooms have no type on the plan. Some are shared spaces such as lounges.
 
 | Hall | Rooms | Hall | Rooms |
 | --- | ---: | --- | ---: |
@@ -112,7 +119,7 @@ npm --prefix web install
 npm --prefix web run dev
 ```
 
-Then open http://localhost:5173/#1322. Any Broadway room number works after the `#`.
+Then open http://localhost:5173. It starts on Broadway Hall room 1322. The address names the hall and the room, for example `#johnjay/503` or `#eastcampus/H206A`, so a link opens the same room again.
 
 ### Agent Shaft (optional)
 
@@ -176,6 +183,7 @@ scripts/                      the data pipeline (Python)
 web/
   src/                        the three.js app: scene, layout checks, sun, chat
   server/agent.js             the /api/agent route for Agent Shaft
+  public/data/halls.json      the halls the app offers
   public/data/<hall>/         rooms.json for each hall
 ```
 

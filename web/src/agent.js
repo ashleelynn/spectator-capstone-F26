@@ -35,8 +35,10 @@ export function initAgent({ getContext }) {
   const sendBtn = $('agentSend');
   const toggle = $('agentToggle');
   const status = $('agentStatus');
-  const threads = new Map(); // room id -> [{role, content}]
-  let roomId = null;
+  const threads = new Map(); // "hall/room" -> [{role, content}]
+  let roomId = null;         // room number, for the greeting
+  let roomKey = null;
+  const keyOf = (ctx) => `${ctx.hall}/${ctx.room}`;
   let busy = false;
 
   const thread = (id) => {
@@ -73,20 +75,20 @@ export function initAgent({ getContext }) {
     }
     hello.append(dl);
     log.append(hello);
-    for (const m of thread(roomId)) {
+    for (const m of thread(roomKey)) {
       log.append(el('div', `msg ${m.role === 'user' ? 'me' : m.role === 'error' ? 'err' : 'bot'}`, m.content));
     }
     if (busy) log.append(el('div', 'msg bot typing', 'Thinking'));
     input.disabled = busy;
     sendBtn.disabled = busy;
-    log.scrollTop = thread(roomId).length || busy ? log.scrollHeight : 0;
+    log.scrollTop = thread(roomKey).length || busy ? log.scrollHeight : 0;
   }
 
   async function ask(question) {
     const q = question.trim();
     if (!q || busy) return;
     const ctx = getContext();
-    const list = thread(ctx.room);
+    const list = thread(keyOf(ctx));
     list.push({ role: 'user', content: q });
     busy = true;
     input.value = '';
@@ -112,7 +114,7 @@ export function initAgent({ getContext }) {
     }
     busy = false;
     render();
-    if (ctx.room === roomId) input.focus();
+    if (keyOf(ctx) === roomKey) input.focus();
   }
 
   form.onsubmit = (e) => { e.preventDefault(); ask(input.value); };
@@ -131,8 +133,10 @@ export function initAgent({ getContext }) {
     });
 
   return {
-    setRoom(id) {
-      roomId = id;
+    setRoom() { // the page moved to another room; getContext() says which
+      const ctx = getContext();
+      roomId = ctx.room;
+      roomKey = keyOf(ctx);
       render();
     },
   };
