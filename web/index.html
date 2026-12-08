@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Room Explorer · prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500&display=swap" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
@@ -16,11 +19,6 @@
         <label>Hall <select id="hallSel" disabled><option>Broadway Hall</option></select></label>
         <label>Floor <select id="floorSel"></select></label>
         <label>Room <select id="roomSel"></select></label>
-      </div>
-      <div class="seg" id="viewSeg" role="tablist" aria-label="View">
-        <button role="tab" data-view="3d" aria-selected="true">3D</button>
-        <button role="tab" data-view="plan" aria-selected="false">Plan</button>
-        <button role="tab" data-view="eye" aria-selected="false">Eye level</button>
       </div>
     </header>
 
@@ -54,6 +52,11 @@
       </aside>
 
       <section class="stage">
+        <div class="plan-bar" id="viewSeg" role="group" aria-label="Floor plan view">
+          <button type="button" class="plan-btn" data-view="plan" aria-pressed="false">2D floor plan</button>
+          <button type="button" class="plan-btn" data-view="3d" aria-pressed="true">3D floor plan (beta)</button>
+          <button type="button" class="plan-btn" data-view="eye" aria-pressed="false">Eye level</button>
+        </div>
         <div class="view">
           <div id="viewport"></div>
           <div class="compass" title="True north">

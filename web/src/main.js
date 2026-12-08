@@ -622,7 +622,7 @@ $('playBtn').onclick = () => {
 $('viewSeg').querySelectorAll('button').forEach((b) => {
   b.onclick = () => {
     state.view = b.dataset.view;
-    $('viewSeg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    $('viewSeg').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     scene.setView(state.view);
     renderHint();
   };
