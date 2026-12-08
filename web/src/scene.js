@@ -3,6 +3,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { add, fmtFtIn, len, mul, norm, sub } from './geometry.js';
 import { CATALOG, bedUnderside, rectOf } from './layout.js';
 
@@ -11,12 +15,37 @@ const DOOR_H = 80 / 12;      // standard 6′8″ door
 const EYE_H = 5.25;          // standing eye height
 const PAD_TOP = 56, PAD_BOTTOM = 130; // px covered by the hint and the sun bar
 const EXT_T = 1.0, INT_T = 0.45; // drawn wall thickness (visual only)
+// Sunlight colour by sun height: deep amber near the horizon, golden higher up.
+const SUN_STOPS = [[0, '#ff8424'], [6, '#ff9e33'], [15, '#ffb443'], [30, '#ffc65a'], [55, '#ffd472']];
+function sunColor(el) {
+  const c = new THREE.Color();
+  for (let i = 1; i < SUN_STOPS.length; i++) {
+    const [e0, c0] = SUN_STOPS[i - 1], [e1, c1] = SUN_STOPS[i];
+    if (el <= e1 || i === SUN_STOPS.length - 1) {
+      return c.lerpColors(new THREE.Color(c0), new THREE.Color(c1), Math.min(1, Math.max(0, (el - e0) / (e1 - e0))));
+    }
+  }
+  return c;
+}
+
+// Light shaft through a sunlit window: additive, fading away from the glass.
+const BEAM_MAT = new THREE.ShaderMaterial({
+  uniforms: { color: { value: new THREE.Color('#ffc65a') }, strength: { value: 0.16 } },
+  vertexShader: 'attribute float fade; varying float vFade; void main() { vFade = fade; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform vec3 color; uniform float strength; varying float vFade; void main() { gl_FragColor = vec4(color * strength * vFade * vFade, 1.0); }',
+  blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+});
+
 const CASTER_LAYER = 1;      // full-height shadow casters, seen only by the sun's shadow camera
 
 const M = {
   wall: new THREE.MeshStandardMaterial({ color: '#f3f1ec', roughness: 0.95 }),
-  poche: new THREE.MeshStandardMaterial({ color: '#3a3d43', roughness: 1 }),
+  // outside face of a wall: unlit, so the sun only shows where it really lands inside
+  wallOut: new THREE.MeshBasicMaterial({ color: '#cfccc5' }),
+  poche: new THREE.MeshBasicMaterial({ color: '#3a3d43' }), // cut wall tops, drawn flat like a plan
   caster: new THREE.MeshBasicMaterial({ color: '#000' }),
+  // The slab's shadow depth comes from its top face, so nothing just under the ceiling leaks sun.
+  ceilCaster: new THREE.MeshBasicMaterial({ color: '#000', shadowSide: THREE.FrontSide }),
   glass: new THREE.MeshStandardMaterial({ color: '#a9c9e8', transparent: true, opacity: 0.2, roughness: 0.05, depthWrite: false }),
   frame: new THREE.MeshStandardMaterial({ color: '#7b8088', roughness: 0.6 }),
   door: new THREE.MeshStandardMaterial({ color: '#cdb796', roughness: 0.75 }),
@@ -119,14 +148,26 @@ export class RoomScene {
     this.fill = new THREE.DirectionalLight('#ffffff', 0.55);
     this.fill.position.set(-30, 60, -20);
     this.scene.add(this.fill);
-    this.sun = new THREE.DirectionalLight('#fff0d4', 0);
+    this.sun = new THREE.DirectionalLight('#ffc65a', 0);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     this.sun.shadow.bias = -0.0004;
     this.sun.shadow.normalBias = 0.03;
-    this.sun.shadow.radius = 2;
+    this.sun.shadow.radius = 1.5;
     this.sun.shadow.camera.layers.enable(CASTER_LAYER);
     this.scene.add(this.sun, this.sun.target);
+
+    // Bloom: sunlit surfaces glow the way bright daylight does to the eye.
+    this.composer = new EffectComposer(r);
+    this.renderPass = new RenderPass(this.scene, this.persp);
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.55, 0.6, 1.15);
+    this.bloom.enabled = false;
+    this.composer.addPass(this.renderPass);
+    this.composer.addPass(this.bloom);
+    this.composer.addPass(new OutputPass());
+
+    this.beams = new THREE.Group();
+    this.scene.add(this.beams);
 
     this.roomGroup = new THREE.Group();
     this.furnGroup = new THREE.Group();
@@ -154,6 +195,8 @@ export class RoomScene {
     const w = this.el.clientWidth, h = this.el.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h);
+    this.composer.setPixelRatio(this.renderer.getPixelRatio());
+    this.composer.setSize(w, h);
     this.labels.setSize(w, h);
     this.persp.aspect = w / h;
     this.applyOffset();
@@ -219,6 +262,12 @@ export class RoomScene {
         for (const [y0, y1] of spans) {
           if (y1 - y0 < 0.01) continue;
           const vis = boxAlong(e.a, e.u, e.n, s0, s1, t, y0, y1, WALL_MATS);
+          const th = vis.rotation.y; // box local +z in world: (sin th, cos th)
+          const mats = [...WALL_MATS];
+          mats[Math.sin(th) * e.n[0] + Math.cos(th) * e.n[1] > 0 ? 4 : 5] = M.wallOut;
+          if (s0 <= -e0 + 1e-6) mats[1] = M.wallOut;       // wall ends at the room's corners face outside;
+          if (s1 >= e.L + e1 - 1e-6) mats[0] = M.wallOut;  // ends at a window or door (jambs) stay lit
+          vis.material = mats;
           vis.receiveShadow = true;
           this.roomGroup.add(vis);
           this.pieces.push({ mesh: vis, y0, y1, n: e.n });
@@ -243,7 +292,7 @@ export class RoomScene {
 
     // Ceiling caster: the floor slab above stops sun coming in over the walls.
     const pad = EXT_T + 0.2;
-    const ceil = new THREE.Mesh(new THREE.BoxGeometry(box.maxX - box.minX + 2 * pad, 0.5, box.maxZ - box.minZ + 2 * pad), M.caster);
+    const ceil = new THREE.Mesh(new THREE.BoxGeometry(box.maxX - box.minX + 2 * pad, 0.5, box.maxZ - box.minZ + 2 * pad), M.ceilCaster);
     ceil.position.set((box.minX + box.maxX) / 2, H + 0.25, (box.minZ + box.maxZ) / 2);
     ceil.castShadow = true;
     ceil.layers.set(CASTER_LAYER);
@@ -255,6 +304,7 @@ export class RoomScene {
     sc.near = 1; sc.far = 200;
     sc.updateProjectionMatrix();
     this.fitOrtho();
+    if (this.lastSun) this.setSun(...this.lastSun);
   }
 
   addWindow(e, s0, s1, t, assume) {
@@ -449,12 +499,59 @@ export class RoomScene {
   }
 
   // ---------------------------------------------------------------- sun
-  setSun(dir, lit) {
+  // dir points from the room toward the sun; winLit says which windows the sun reaches.
+  setSun(dir, lit, winLit = []) {
+    this.lastSun = [dir, lit, winLit];
     const c = this.ctx.center;
+    const el = (Math.asin(Math.max(-1, Math.min(1, dir.y))) * 180) / Math.PI;
+    const gold = sunColor(el);
     this.sun.target.position.set(c[0], 0, c[1]);
     this.sun.position.set(c[0] + dir.x * 60, dir.y * 60, c[1] + dir.z * 60);
-    this.sun.intensity = lit ? 3.4 : 0;
-    this.hemi.intensity = lit ? 1.25 : 1.6;
+    this.sun.color.copy(gold);
+    // Direct sun is many times brighter than indoor light; low sun passes through more air.
+    this.sun.intensity = lit ? 3 + 7 * (1 - Math.exp(-Math.max(el, 0) / 10)) : 0;
+    // With sun in the room the eye adapts: the rest of the room reads dimmer, and the
+    // sunlit floor bounces warm light back up.
+    this.hemi.intensity = lit ? 1.0 : 1.6;
+    this.hemi.groundColor.set(lit ? '#e2b77a' : '#cfc6b8');
+    this.fill.intensity = lit ? 0.3 : 0.55;
+    this.bloom.enabled = lit;
+    M.glass.emissive.copy(gold);
+    M.glass.emissiveIntensity = lit ? 0.6 : 0;
+    BEAM_MAT.uniforms.color.value.copy(gold);
+    this.updateBeams(dir, lit ? winLit : []);
+  }
+
+  updateBeams(dir, winLit) {
+    for (const b of [...this.beams.children]) { this.beams.remove(b); b.geometry.dispose(); }
+    if (!this.ctx || dir.y <= 0.02) return;
+    const { box } = this.ctx;
+    const L = new THREE.Vector3(-dir.x, -dir.y, -dir.z); // direction the light travels
+    const exitT = (o) => { // how far a ray from o runs before it leaves the room's box or hits the floor
+      let t = o.y / dir.y;
+      if (L.x > 1e-6) t = Math.min(t, (box.maxX - o.x) / L.x); else if (L.x < -1e-6) t = Math.min(t, (box.minX - o.x) / L.x);
+      if (L.z > 1e-6) t = Math.min(t, (box.maxZ - o.z) / L.z); else if (L.z < -1e-6) t = Math.min(t, (box.minZ - o.z) / L.z);
+      return Math.max(0, Math.min(t, 40));
+    };
+    this.ctx.windows.forEach((w, i) => {
+      if (!winLit[i]) return;
+      const { sill, head } = this.assume;
+      const near = [[w.p, sill], [w.q, sill], [w.q, head], [w.p, head]].map(([[x, z], y]) => new THREE.Vector3(x, y, z));
+      const far = near.map((v) => v.clone().addScaledVector(L, exitT(v)));
+      const pos = [], fade = [], idx = [];
+      [...near, ...far].forEach((v, k) => { pos.push(v.x, v.y, v.z); fade.push(k < 4 ? 1 : 0); });
+      for (let k = 0; k < 4; k++) {
+        const a = k, b = (k + 1) % 4;
+        idx.push(a, b, b + 4, a, b + 4, a + 4);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('fade', new THREE.Float32BufferAttribute(fade, 1));
+      g.setIndex(idx);
+      const beam = new THREE.Mesh(g, BEAM_MAT);
+      beam.renderOrder = 3;
+      this.beams.add(beam);
+    });
   }
 
   // ---------------------------------------------------------------- views
@@ -618,7 +715,13 @@ export class RoomScene {
       const b = new THREE.Vector3(cx + n[0] * 3, 0, cz + n[1] * 3).project(cam);
       this.cb.onCompass?.(Math.atan2(b.x - a.x, b.y - a.y) * (180 / Math.PI));
     }
-    this.renderer.render(this.scene, this.camera);
+    this.beams.visible = this.view !== 'plan';
+    if (this.bloom.enabled) {
+      this.renderPass.camera = this.camera;
+      this.composer.render();
+    } else {
+      this.renderer.render(this.scene, this.camera);
+    }
     this.labels.render(this.scene, this.camera);
   }
 
