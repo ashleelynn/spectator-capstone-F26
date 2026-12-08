@@ -565,12 +565,12 @@
      ],
      "windows_ft": [
       [
-       3.55,
+       4.3,
        6.3
       ],
       [
        8.05,
-       9.8
+       10.55
       ]
      ]
     },
@@ -632,8 +632,8 @@
    "type": "DBL",
    "label_sf": 200,
    "label_center_pt": [
-    144.17,
-    840.78
+    142.67,
+    843.66
    ],
    "measured_sf": 201.3,
    "area_error_pct": 0.7,
@@ -1167,11 +1167,11 @@
   },
   {
    "room": "704",
-   "type": null,
+   "type": "DBL",
    "label_sf": 180,
    "label_center_pt": [
-    872.06,
-    949.0
+    871.97,
+    952.11
    ],
    "measured_sf": 179.2,
    "area_error_pct": -0.4,
@@ -1501,12 +1501,7 @@
       -1.0,
       0.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       2.8
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -2028,8 +2023,8 @@
    "type": "DBL",
    "label_sf": 180,
    "label_center_pt": [
-    142.39,
-    433.67
+    140.83,
+    434.17
    ],
    "measured_sf": 184.3,
    "area_error_pct": 2.4,
@@ -2526,12 +2521,7 @@
       -0.0,
       1.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       16.05
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -3386,11 +3376,11 @@
   },
   {
    "room": "720",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 178,
    "label_center_pt": [
-    139.18,
-    552.96
+    138.0,
+    547.67
    ],
    "measured_sf": 169.3,
    "area_error_pct": -4.9,
@@ -3694,8 +3684,8 @@
      ],
      "windows_ft": [
       [
-       0.3,
-       7.55
+       4.3,
+       7.8
       ]
      ]
     },
@@ -3816,12 +3806,7 @@
       -0.0,
       -1.0
      ],
-     "windows_ft": [
-      [
-       1.8,
-       3.8
-      ]
-     ]
+     "windows_ft": []
     }
    ]
   },
@@ -4007,11 +3992,11 @@
      ],
      "windows_ft": [
       [
-       0.8,
+       1.05,
        3.55
       ],
       [
-       10.3,
+       10.55,
        13.05
       ]
      ]
@@ -4912,7 +4897,7 @@
      ],
      "windows_ft": [
       [
-       0.55,
+       0.8,
        2.8
       ],
       [
@@ -5150,7 +5135,7 @@
      "windows_ft": [
       [
        6.05,
-       11.3
+       9.3
       ]
      ]
     }
@@ -6035,11 +6020,11 @@
   },
   {
    "room": "731",
-   "type": null,
+   "type": "DBL",
    "label_sf": 182,
    "label_center_pt": [
-    315.33,
-    1055.83
+    315.11,
+    1057.67
    ],
    "measured_sf": 177.0,
    "area_error_pct": -2.8,
@@ -6511,13 +6496,6 @@
      1005.5
     ]
    ]
-  },
-  {
-   "name": "SNGLI",
-   "label_center_pt": [
-    140.34,
-    555.05
-   ]
   }
  ],
  "windows_from": {
@@ -6532,11 +6510,11 @@
    "ratio": 0.567
   },
   "solid": {
-   "threshold_ft": 1.187,
-   "low_ft": 0.815,
-   "high_ft": 1.604,
-   "low_share": 0.444,
-   "ratio": 0.508
+   "threshold_ft": 1.254,
+   "low_ft": 0.924,
+   "high_ft": 1.666,
+   "low_share": 0.329,
+   "ratio": 0.555
   }
  },
  "params": {

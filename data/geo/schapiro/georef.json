@@ -148,53 +148,53 @@
    "median_distance_to_footprint_edge_ft": 0.34
   },
   "13": {
-   "theta_rad": 1.0560560465129525,
-   "scale": 0.9671976600460529,
+   "theta_rad": 1.0560378560573238,
+   "scale": 0.9671347797366654,
    "t_ft": [
-    993798.003019878,
-    233607.92191293158
+    993798.0107983012,
+    233607.9244831241
    ],
    "rotation_vs_north_arrow_deg": -0.49,
-   "scale_vs_square_footage": 0.9672,
+   "scale_vs_square_footage": 0.9671,
    "share_of_outline_on_footprint_edges": 0.366,
    "median_distance_to_footprint_edge_ft": 0.45,
    "placed_by": "lined up with the same rooms on the floors with this layout"
   },
   "14": {
-   "theta_rad": 1.0575556754456397,
-   "scale": 0.9557477908208706,
+   "theta_rad": 1.0575550961670195,
+   "scale": 0.955590296987651,
    "t_ft": [
-    993794.4963919243,
-    233604.48020513362
+    993794.4971229099,
+    233604.48270391108
    ],
    "cost": 3.059,
    "rotation_vs_north_arrow_deg": -0.41,
-   "scale_vs_square_footage": 0.9557,
+   "scale_vs_square_footage": 0.9556,
    "share_of_outline_on_footprint_edges": 0.55,
    "median_distance_to_footprint_edge_ft": 0.41
   },
   "15": {
-   "theta_rad": 1.0576661949185109,
-   "scale": 0.9588339814061878,
+   "theta_rad": 1.0576486017331763,
+   "scale": 0.9592447601437845,
    "t_ft": [
-    993795.1309271136,
-    233604.41153486018
+    993795.1340309443,
+    233604.41434724838
    ],
    "rotation_vs_north_arrow_deg": -0.4,
-   "scale_vs_square_footage": 0.9588,
+   "scale_vs_square_footage": 0.9592,
    "share_of_outline_on_footprint_edges": 0.547,
    "median_distance_to_footprint_edge_ft": 0.43,
    "placed_by": "lined up with the same rooms on the floors with this layout"
   },
   "16": {
-   "theta_rad": 1.0555876204027652,
-   "scale": 0.9658739315306936,
+   "theta_rad": 1.0555722112057924,
+   "scale": 0.965813680926088,
    "t_ft": [
-    993800.1135320573,
-    233609.56863112398
+    993800.1207677553,
+    233609.57086639415
    ],
    "rotation_vs_north_arrow_deg": -0.52,
-   "scale_vs_square_footage": 0.9659,
+   "scale_vs_square_footage": 0.9658,
    "share_of_outline_on_footprint_edges": 0.429,
    "median_distance_to_footprint_edge_ft": 0.44,
    "placed_by": "lined up with the same rooms on the floors with this layout"

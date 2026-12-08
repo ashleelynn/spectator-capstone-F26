@@ -3470,8 +3470,8 @@
    "type": "STUDIO DBL",
    "label_sf": 239,
    "label_center_pt": [
-    862.37,
-    816.0
+    862.19,
+    811.89
    ],
    "measured_sf": 238.2,
    "area_error_pct": -0.3,
@@ -5042,11 +5042,11 @@
    "ratio": 0.653
   },
   "solid": {
-   "threshold_ft": 1.239,
-   "low_ft": 1.106,
-   "high_ft": 1.668,
-   "low_share": 0.154,
-   "ratio": 0.663
+   "threshold_ft": 1.411,
+   "low_ft": 1.16,
+   "high_ft": 1.674,
+   "low_share": 0.13,
+   "ratio": 0.693
   }
  },
  "params": {

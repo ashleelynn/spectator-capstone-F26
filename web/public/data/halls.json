@@ -21,7 +21,7 @@
   {
    "hall": "eastcampus",
    "name": "East Campus",
-   "rooms": 658,
+   "rooms": 659,
    "floors": 23
   },
   {
@@ -63,7 +63,7 @@
   {
    "hall": "ruggles",
    "name": "Ruggles Hall",
-   "rooms": 134,
+   "rooms": 135,
    "floors": 8
   },
   {

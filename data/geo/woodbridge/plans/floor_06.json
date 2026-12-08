@@ -7,8 +7,8 @@
   1035,
   1600
  ],
- "pt_per_ft": 7.9641,
- "scale_from": "median of 19 rooms' labelled square footage",
+ "pt_per_ft": 7.7973,
+ "scale_from": "median of 23 rooms' labelled square footage",
  "outline_pt": [
   [
    226.5,
@@ -121,6 +121,10 @@
   [
    177.5,
    503.5
+  ],
+  [
+   173.5,
+   523.0
   ],
   [
    169.5,
@@ -864,6 +868,10 @@
   ],
   [
    733.0,
+   341.0
+  ],
+  [
+   733.0,
    334.5
   ],
   [
@@ -1108,8 +1116,8 @@
     356.5,
     942.61
    ],
-   "measured_sf": 100.2,
-   "area_error_pct": -7.2,
+   "measured_sf": 103.8,
+   "area_error_pct": -3.9,
    "status": "ok",
    "polygon_pt": [
     [
@@ -1122,22 +1130,26 @@
     ],
     [
      341.5,
-     991.0
+     987.0
     ],
     [
-     403.0,
-     991.0
+     341.5,
+     990.5
     ],
     [
-     403.0,
-     947.5
+     402.5,
+     990.5
     ],
     [
-     381.5,
+     402.5,
+     947.0
+    ],
+    [
+     381.0,
      931.0
     ],
     [
-     381.5,
+     381.0,
      903.5
     ]
    ],
@@ -1151,7 +1163,7 @@
       320.5,
       967.5
      ],
-     "length_ft": 8.29,
+     "length_ft": 8.47,
      "exterior": false,
      "outward_normal_plan": [
       -0.9999,
@@ -1166,26 +1178,43 @@
      ],
      "b_pt": [
       341.5,
-      991.0
+      987.0
      ],
-     "length_ft": 3.96,
+     "length_ft": 3.68,
      "exterior": false,
      "outward_normal_plan": [
-      -0.7457,
-      0.6663
+      -0.6805,
+      0.7328
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       341.5,
-      991.0
+      987.0
      ],
      "b_pt": [
-      403.0,
-      991.0
+      341.5,
+      990.5
      ],
-     "length_ft": 7.72,
+     "length_ft": 0.45,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      341.5,
+      990.5
+     ],
+     "b_pt": [
+      402.5,
+      990.5
+     ],
+     "length_ft": 7.82,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -1195,14 +1224,14 @@
     },
     {
      "a_pt": [
-      403.0,
-      991.0
+      402.5,
+      990.5
      ],
      "b_pt": [
-      403.0,
-      947.5
+      402.5,
+      947.0
      ],
-     "length_ft": 5.46,
+     "length_ft": 5.58,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -1212,31 +1241,31 @@
     },
     {
      "a_pt": [
-      403.0,
-      947.5
+      402.5,
+      947.0
      ],
      "b_pt": [
-      381.5,
+      381.0,
       931.0
      ],
-     "length_ft": 3.4,
+     "length_ft": 3.44,
      "exterior": false,
      "outward_normal_plan": [
-      0.6088,
-      -0.7933
+      0.597,
+      -0.8022
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      381.5,
+      381.0,
       931.0
      ],
      "b_pt": [
-      381.5,
+      381.0,
       903.5
      ],
-     "length_ft": 3.45,
+     "length_ft": 3.53,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -1246,17 +1275,17 @@
     },
     {
      "a_pt": [
-      381.5,
+      381.0,
       903.5
      ],
      "b_pt": [
       321.5,
       901.5
      ],
-     "length_ft": 7.54,
+     "length_ft": 7.64,
      "exterior": false,
      "outward_normal_plan": [
-      0.0333,
+      0.0336,
       -0.9994
      ],
      "windows_ft": []
@@ -1264,15 +1293,16 @@
    ]
   },
   {
-   "room": "6D-1",
-   "type": null,
-   "label_sf": null,
+   "room": "6D-BR",
+   "type": "BR",
+   "label_sf": 111,
    "label_center_pt": [
     498.67,
-    616.33
+    631.0
    ],
-   "measured_sf": 78.1,
-   "status": "ok",
+   "measured_sf": 80.5,
+   "area_error_pct": -27.4,
+   "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
      463.5,
@@ -1280,22 +1310,22 @@
     ],
     [
      463.5,
+     628.5
+    ],
+    [
+     499.5,
      629.0
     ],
     [
-     499.5,
-     629.5
+     499.0,
+     680.5
     ],
     [
-     499.5,
-     681.0
+     543.5,
+     680.5
     ],
     [
-     544.0,
-     681.0
-    ],
-    [
-     544.0,
+     543.5,
      616.5
     ],
     [
@@ -1311,9 +1341,9 @@
      ],
      "b_pt": [
       463.5,
-      629.0
+      628.5
      ],
-     "length_ft": 4.46,
+     "length_ft": 4.49,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -1324,13 +1354,13 @@
     {
      "a_pt": [
       463.5,
-      629.0
+      628.5
      ],
      "b_pt": [
       499.5,
-      629.5
+      629.0
      ],
-     "length_ft": 4.52,
+     "length_ft": 4.62,
      "exterior": false,
      "outward_normal_plan": [
       -0.0139,
@@ -1341,30 +1371,30 @@
     {
      "a_pt": [
       499.5,
-      629.5
+      629.0
      ],
      "b_pt": [
-      499.5,
-      681.0
+      499.0,
+      680.5
      ],
-     "length_ft": 6.47,
+     "length_ft": 6.61,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
-      0.0
+      -0.0097
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      499.5,
-      681.0
+      499.0,
+      680.5
      ],
      "b_pt": [
-      544.0,
-      681.0
+      543.5,
+      680.5
      ],
-     "length_ft": 5.59,
+     "length_ft": 5.71,
      "exterior": true,
      "outward_normal_plan": [
       -0.0,
@@ -1374,14 +1404,14 @@
     },
     {
      "a_pt": [
-      544.0,
-      681.0
+      543.5,
+      680.5
      ],
      "b_pt": [
-      544.0,
+      543.5,
       616.5
      ],
-     "length_ft": 8.1,
+     "length_ft": 8.21,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -1391,18 +1421,18 @@
     },
     {
      "a_pt": [
-      544.0,
+      543.5,
       616.5
      ],
      "b_pt": [
       520.5,
       593.5
      ],
-     "length_ft": 4.13,
+     "length_ft": 4.17,
      "exterior": false,
      "outward_normal_plan": [
-      0.6995,
-      -0.7147
+      0.7071,
+      -0.7071
      ],
      "windows_ft": []
     },
@@ -1415,7 +1445,7 @@
       463.5,
       593.5
      ],
-     "length_ft": 7.16,
+     "length_ft": 7.31,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -1426,73 +1456,115 @@
    ]
   },
   {
-   "room": "6H-1",
-   "type": null,
+   "room": "6H-BR",
+   "type": "BR",
    "label_sf": 159,
    "label_center_pt": [
-    153.17,
-    942.83
+    153.67,
+    945.11
    ],
-   "measured_sf": 159.0,
-   "area_error_pct": 0.0,
+   "measured_sf": 164.4,
+   "area_error_pct": 3.4,
    "status": "ok",
    "polygon_pt": [
     [
-     87.5,
-     986.0
-    ],
-    [
-     196.5,
-     986.0
-    ],
-    [
-     208.5,
-     970.5
-    ],
-    [
-     204.5,
-     945.0
-    ],
-    [
-     197.5,
-     939.5
-    ],
-    [
-     197.5,
-     934.5
-    ],
-    [
-     214.5,
-     934.0
-    ],
-    [
-     215.5,
-     923.0
-    ],
-    [
-     231.0,
-     923.0
-    ],
-    [
-     231.0,
-     900.5
+     230.5,
+     900.0
     ],
     [
      103.5,
      901.5
+    ],
+    [
+     87.5,
+     985.5
+    ],
+    [
+     196.0,
+     985.5
+    ],
+    [
+     208.0,
+     970.0
+    ],
+    [
+     208.0,
+     960.5
+    ],
+    [
+     203.0,
+     956.0
+    ],
+    [
+     203.0,
+     944.0
+    ],
+    [
+     195.5,
+     938.0
+    ],
+    [
+     195.5,
+     934.0
+    ],
+    [
+     214.0,
+     933.5
+    ],
+    [
+     215.5,
+     922.5
+    ],
+    [
+     230.5,
+     922.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      87.5,
-      986.0
+      230.5,
+      900.0
      ],
      "b_pt": [
-      196.5,
-      986.0
+      103.5,
+      901.5
      ],
-     "length_ft": 13.69,
+     "length_ft": 16.29,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.0118,
+      -0.9999
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      103.5,
+      901.5
+     ],
+     "b_pt": [
+      87.5,
+      985.5
+     ],
+     "length_ft": 10.97,
+     "exterior": true,
+     "outward_normal_plan": [
+      -0.9823,
+      -0.1871
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      87.5,
+      985.5
+     ],
+     "b_pt": [
+      196.0,
+      985.5
+     ],
+     "length_ft": 13.91,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -1502,14 +1574,14 @@
     },
     {
      "a_pt": [
-      196.5,
-      986.0
+      196.0,
+      985.5
      ],
      "b_pt": [
-      208.5,
-      970.5
+      208.0,
+      970.0
      ],
-     "length_ft": 2.46,
+     "length_ft": 2.51,
      "exterior": false,
      "outward_normal_plan": [
       0.7907,
@@ -1519,116 +1591,14 @@
     },
     {
      "a_pt": [
-      208.5,
-      970.5
+      208.0,
+      970.0
      ],
      "b_pt": [
-      204.5,
-      945.0
+      208.0,
+      960.5
      ],
-     "length_ft": 3.24,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.9879,
-      -0.155
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      204.5,
-      945.0
-     ],
-     "b_pt": [
-      197.5,
-      939.5
-     ],
-     "length_ft": 1.12,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.6178,
-      -0.7863
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      197.5,
-      939.5
-     ],
-     "b_pt": [
-      197.5,
-      934.5
-     ],
-     "length_ft": 0.63,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      197.5,
-      934.5
-     ],
-     "b_pt": [
-      214.5,
-      934.0
-     ],
-     "length_ft": 2.14,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0294,
-      0.9996
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      214.5,
-      934.0
-     ],
-     "b_pt": [
-      215.5,
-      923.0
-     ],
-     "length_ft": 1.39,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.9959,
-      0.0905
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      215.5,
-      923.0
-     ],
-     "b_pt": [
-      231.0,
-      923.0
-     ],
-     "length_ft": 1.95,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0,
-      1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      231.0,
-      923.0
-     ],
-     "b_pt": [
-      231.0,
-      900.5
-     ],
-     "length_ft": 2.83,
+     "length_ft": 1.22,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -1638,35 +1608,137 @@
     },
     {
      "a_pt": [
-      231.0,
-      900.5
+      208.0,
+      960.5
      ],
      "b_pt": [
-      103.5,
-      901.5
+      203.0,
+      956.0
      ],
-     "length_ft": 16.01,
+     "length_ft": 0.86,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0078,
-      -1.0
+      0.0,
+      0.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      103.5,
-      901.5
+      203.0,
+      956.0
      ],
      "b_pt": [
-      87.5,
-      986.0
+      203.0,
+      944.0
      ],
-     "length_ft": 10.8,
-     "exterior": true,
+     "length_ft": 1.54,
+     "exterior": false,
      "outward_normal_plan": [
-      -0.9825,
-      -0.186
+      1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      203.0,
+      944.0
+     ],
+     "b_pt": [
+      195.5,
+      938.0
+     ],
+     "length_ft": 1.23,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.6247,
+      -0.7809
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      195.5,
+      938.0
+     ],
+     "b_pt": [
+      195.5,
+      934.0
+     ],
+     "length_ft": 0.51,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      195.5,
+      934.0
+     ],
+     "b_pt": [
+      214.0,
+      933.5
+     ],
+     "length_ft": 2.37,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.027,
+      0.9996
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      214.0,
+      933.5
+     ],
+     "b_pt": [
+      215.5,
+      922.5
+     ],
+     "length_ft": 1.42,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.9908,
+      0.1351
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      215.5,
+      922.5
+     ],
+     "b_pt": [
+      230.5,
+      922.5
+     ],
+     "length_ft": 1.92,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.0,
+      1.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      230.5,
+      922.5
+     ],
+     "b_pt": [
+      230.5,
+      900.0
+     ],
+     "length_ft": 2.89,
+     "exterior": false,
+     "outward_normal_plan": [
+      1.0,
+      0.0
      ],
      "windows_ft": []
     }
@@ -1680,8 +1752,8 @@
     471.67,
     942.44
    ],
-   "measured_sf": 215.1,
-   "area_error_pct": 12.6,
+   "measured_sf": 222.7,
+   "area_error_pct": 16.6,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
@@ -1690,30 +1762,30 @@
     ],
     [
      409.5,
-     991.0
+     990.5
     ],
     [
-     559.0,
-     991.0
+     558.5,
+     990.5
     ],
     [
      561.5,
-     980.5
+     980.0
     ],
     [
-     584.0,
-     980.5
+     583.5,
+     980.0
     ],
     [
-     584.0,
-     947.5
-    ],
-    [
-     551.0,
+     583.5,
      947.0
     ],
     [
-     551.0,
+     550.5,
+     946.5
+    ],
+    [
+     550.5,
      903.5
     ],
     [
@@ -1721,7 +1793,7 @@
      903.5
     ],
     [
-     417.0,
+     416.5,
      909.5
     ]
    ],
@@ -1733,9 +1805,9 @@
      ],
      "b_pt": [
       409.5,
-      991.0
+      990.5
      ],
-     "length_ft": 10.23,
+     "length_ft": 10.39,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -1746,13 +1818,13 @@
     {
      "a_pt": [
       409.5,
-      991.0
+      990.5
      ],
      "b_pt": [
-      559.0,
-      991.0
+      558.5,
+      990.5
      ],
-     "length_ft": 18.77,
+     "length_ft": 19.11,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -1762,31 +1834,31 @@
     },
     {
      "a_pt": [
-      559.0,
-      991.0
+      558.5,
+      990.5
      ],
      "b_pt": [
       561.5,
-      980.5
+      980.0
      ],
-     "length_ft": 1.36,
+     "length_ft": 1.4,
      "exterior": false,
      "outward_normal_plan": [
-      0.9728,
-      0.2316
+      0.9615,
+      0.2747
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       561.5,
-      980.5
+      980.0
      ],
      "b_pt": [
-      584.0,
-      980.5
+      583.5,
+      980.0
      ],
-     "length_ft": 2.83,
+     "length_ft": 2.82,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -1796,14 +1868,14 @@
     },
     {
      "a_pt": [
-      584.0,
-      980.5
+      583.5,
+      980.0
      ],
      "b_pt": [
-      584.0,
-      947.5
+      583.5,
+      947.0
      ],
-     "length_ft": 4.14,
+     "length_ft": 4.23,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -1813,14 +1885,14 @@
     },
     {
      "a_pt": [
-      584.0,
-      947.5
-     ],
-     "b_pt": [
-      551.0,
+      583.5,
       947.0
      ],
-     "length_ft": 4.14,
+     "b_pt": [
+      550.5,
+      946.5
+     ],
+     "length_ft": 4.23,
      "exterior": false,
      "outward_normal_plan": [
       0.0151,
@@ -1830,14 +1902,14 @@
     },
     {
      "a_pt": [
-      551.0,
-      947.0
+      550.5,
+      946.5
      ],
      "b_pt": [
-      551.0,
+      550.5,
       903.5
      ],
-     "length_ft": 5.46,
+     "length_ft": 5.51,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -1847,14 +1919,14 @@
     },
     {
      "a_pt": [
-      551.0,
+      550.5,
       903.5
      ],
      "b_pt": [
       418.5,
       903.5
      ],
-     "length_ft": 16.64,
+     "length_ft": 16.93,
      "exterior": true,
      "outward_normal_plan": [
       -0.0,
@@ -1868,10 +1940,10 @@
       903.5
      ],
      "b_pt": [
-      417.0,
+      416.5,
       909.5
      ],
-     "length_ft": 0.78,
+     "length_ft": 0.81,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -1881,14 +1953,14 @@
     },
     {
      "a_pt": [
-      417.0,
+      416.5,
       909.5
      ],
      "b_pt": [
       409.5,
       909.5
      ],
-     "length_ft": 0.94,
+     "length_ft": 0.9,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -1906,8 +1978,8 @@
     873.23,
     622.78
    ],
-   "measured_sf": 275.5,
-   "area_error_pct": 15.8,
+   "measured_sf": 284.8,
+   "area_error_pct": 19.7,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
@@ -1916,15 +1988,15 @@
     ],
     [
      842.5,
-     580.0
+     579.5
+    ],
+    [
+     821.0,
+     594.5
     ],
     [
      821.5,
-     595.0
-    ],
-    [
-     821.5,
-     609.0
+     608.5
     ],
     [
      812.5,
@@ -1935,67 +2007,79 @@
      676.0
     ],
     [
-     789.5,
+     789.0,
      676.5
     ],
     [
+     789.0,
+     698.5
+    ],
+    [
+     794.0,
+     699.0
+    ],
+    [
      789.5,
-     715.0
+     705.5
     ],
     [
-     836.0,
-     715.0
+     789.5,
+     714.5
     ],
     [
-     836.5,
+     835.5,
+     714.5
+    ],
+    [
+     837.5,
+     692.5
+    ],
+    [
+     843.5,
      694.0
     ],
     [
      843.5,
-     694.5
+     713.5
     ],
     [
-     843.5,
-     714.0
+     938.5,
+     712.5
     ],
     [
-     939.0,
-     713.0
-    ],
-    [
-     940.0,
+     939.5,
      679.5
     ],
     [
-     926.5,
+     926.0,
      679.5
     ],
     [
-     925.0,
-     672.5
-    ],
-    [
-     863.5,
+     924.5,
      672.5
     ],
     [
      863.0,
+     672.5
+    ],
+    [
+     862.5,
      665.5
     ],
     [
-     925.0,
-     665.0
+     924.5,
+     664.5
     ],
     [
-     926.0,
+     925.5,
      648.5
     ],
     [
-     938.0,
-     648.0
+     937.5,
+     647.5
     ],
     [
-     945.0,
+     944.5,
      572.5
     ]
    ],
@@ -2007,245 +2091,7 @@
      ],
      "b_pt": [
       842.5,
-      580.0
-     ],
-     "length_ft": 0.94,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      842.5,
-      580.0
-     ],
-     "b_pt": [
-      821.5,
-      595.0
-     ],
-     "length_ft": 3.24,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.5812,
-      -0.8137
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      821.5,
-      595.0
-     ],
-     "b_pt": [
-      821.5,
-      609.0
-     ],
-     "length_ft": 1.76,
-     "exterior": false,
-     "outward_normal_plan": [
-      -1.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      821.5,
-      609.0
-     ],
-     "b_pt": [
-      812.5,
-      609.5
-     ],
-     "length_ft": 1.13,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0555,
-      -0.9985
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      812.5,
-      609.5
-     ],
-     "b_pt": [
-      812.5,
-      676.0
-     ],
-     "length_ft": 8.35,
-     "exterior": false,
-     "outward_normal_plan": [
-      -1.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      812.5,
-      676.0
-     ],
-     "b_pt": [
-      789.5,
-      676.5
-     ],
-     "length_ft": 2.89,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0217,
-      -0.9998
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      789.5,
-      676.5
-     ],
-     "b_pt": [
-      789.5,
-      715.0
-     ],
-     "length_ft": 4.83,
-     "exterior": false,
-     "outward_normal_plan": [
-      -1.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      789.5,
-      715.0
-     ],
-     "b_pt": [
-      836.0,
-      715.0
-     ],
-     "length_ft": 5.84,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0,
-      1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      836.0,
-      715.0
-     ],
-     "b_pt": [
-      836.5,
-      694.0
-     ],
-     "length_ft": 2.64,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.9997,
-      0.0238
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      836.5,
-      694.0
-     ],
-     "b_pt": [
-      843.5,
-      694.5
-     ],
-     "length_ft": 0.88,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      843.5,
-      694.5
-     ],
-     "b_pt": [
-      843.5,
-      714.0
-     ],
-     "length_ft": 2.45,
-     "exterior": false,
-     "outward_normal_plan": [
-      -1.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      843.5,
-      714.0
-     ],
-     "b_pt": [
-      939.0,
-      713.0
-     ],
-     "length_ft": 11.99,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0105,
-      0.9999
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      939.0,
-      713.0
-     ],
-     "b_pt": [
-      940.0,
-      679.5
-     ],
-     "length_ft": 4.21,
-     "exterior": true,
-     "outward_normal_plan": [
-      0.9996,
-      0.0298
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      940.0,
-      679.5
-     ],
-     "b_pt": [
-      926.5,
-      679.5
-     ],
-     "length_ft": 1.7,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0,
-      -1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      926.5,
-      679.5
-     ],
-     "b_pt": [
-      925.0,
-      672.5
+      579.5
      ],
      "length_ft": 0.9,
      "exterior": false,
@@ -2257,31 +2103,116 @@
     },
     {
      "a_pt": [
-      925.0,
-      672.5
+      842.5,
+      579.5
      ],
      "b_pt": [
-      863.5,
-      672.5
+      821.0,
+      594.5
      ],
-     "length_ft": 7.72,
+     "length_ft": 3.36,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0,
-      -1.0
+      -0.5722,
+      -0.8201
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      863.5,
-      672.5
+      821.0,
+      594.5
      ],
      "b_pt": [
-      863.0,
-      665.5
+      821.5,
+      608.5
      ],
-     "length_ft": 0.88,
+     "length_ft": 1.8,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.9994,
+      0.0357
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      821.5,
+      608.5
+     ],
+     "b_pt": [
+      812.5,
+      609.5
+     ],
+     "length_ft": 1.16,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.1104,
+      -0.9939
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      812.5,
+      609.5
+     ],
+     "b_pt": [
+      812.5,
+      676.0
+     ],
+     "length_ft": 8.53,
+     "exterior": false,
+     "outward_normal_plan": [
+      -1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      812.5,
+      676.0
+     ],
+     "b_pt": [
+      789.0,
+      676.5
+     ],
+     "length_ft": 3.01,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.0213,
+      -0.9998
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      789.0,
+      676.5
+     ],
+     "b_pt": [
+      789.0,
+      698.5
+     ],
+     "length_ft": 2.82,
+     "exterior": false,
+     "outward_normal_plan": [
+      -1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      789.0,
+      698.5
+     ],
+     "b_pt": [
+      794.0,
+      699.0
+     ],
+     "length_ft": 0.64,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -2291,82 +2222,286 @@
     },
     {
      "a_pt": [
-      863.0,
-      665.5
+      794.0,
+      699.0
      ],
      "b_pt": [
-      925.0,
-      665.0
+      789.5,
+      705.5
      ],
-     "length_ft": 7.79,
+     "length_ft": 1.01,
      "exterior": false,
      "outward_normal_plan": [
-      0.0081,
+      -0.8222,
+      -0.5692
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      789.5,
+      705.5
+     ],
+     "b_pt": [
+      789.5,
+      714.5
+     ],
+     "length_ft": 1.15,
+     "exterior": false,
+     "outward_normal_plan": [
+      -1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      789.5,
+      714.5
+     ],
+     "b_pt": [
+      835.5,
+      714.5
+     ],
+     "length_ft": 5.9,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.0,
       1.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      925.0,
-      665.0
+      835.5,
+      714.5
+     ],
+     "b_pt": [
+      837.5,
+      692.5
+     ],
+     "length_ft": 2.83,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.9959,
+      0.0905
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      837.5,
+      692.5
+     ],
+     "b_pt": [
+      843.5,
+      694.0
+     ],
+     "length_ft": 0.79,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      843.5,
+      694.0
+     ],
+     "b_pt": [
+      843.5,
+      713.5
+     ],
+     "length_ft": 2.5,
+     "exterior": false,
+     "outward_normal_plan": [
+      -1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      843.5,
+      713.5
+     ],
+     "b_pt": [
+      938.5,
+      712.5
+     ],
+     "length_ft": 12.18,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0105,
+      0.9999
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      938.5,
+      712.5
+     ],
+     "b_pt": [
+      939.5,
+      679.5
+     ],
+     "length_ft": 4.23,
+     "exterior": true,
+     "outward_normal_plan": [
+      0.9995,
+      0.0303
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      939.5,
+      679.5
      ],
      "b_pt": [
       926.0,
-      648.5
+      679.5
      ],
-     "length_ft": 2.08,
+     "length_ft": 1.73,
      "exterior": false,
      "outward_normal_plan": [
-      0.9982,
-      0.0605
+      -0.0,
+      -1.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       926.0,
-      648.5
+      679.5
      ],
      "b_pt": [
-      938.0,
-      648.0
+      924.5,
+      672.5
      ],
-     "length_ft": 1.51,
+     "length_ft": 0.92,
      "exterior": false,
      "outward_normal_plan": [
-      0.0416,
-      0.9991
+      0.0,
+      0.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      938.0,
-      648.0
+      924.5,
+      672.5
      ],
      "b_pt": [
-      945.0,
+      863.0,
+      672.5
+     ],
+     "length_ft": 7.89,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.0,
+      -1.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      863.0,
+      672.5
+     ],
+     "b_pt": [
+      862.5,
+      665.5
+     ],
+     "length_ft": 0.9,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      862.5,
+      665.5
+     ],
+     "b_pt": [
+      924.5,
+      664.5
+     ],
+     "length_ft": 7.95,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0161,
+      0.9999
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      924.5,
+      664.5
+     ],
+     "b_pt": [
+      925.5,
+      648.5
+     ],
+     "length_ft": 2.06,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.9981,
+      0.0624
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      925.5,
+      648.5
+     ],
+     "b_pt": [
+      937.5,
+      647.5
+     ],
+     "length_ft": 1.54,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.083,
+      0.9965
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      937.5,
+      647.5
+     ],
+     "b_pt": [
+      944.5,
       572.5
      ],
-     "length_ft": 9.52,
+     "length_ft": 9.66,
      "exterior": true,
      "outward_normal_plan": [
       0.9957,
-      0.0923
+      0.0929
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      945.0,
+      944.5,
       572.5
      ],
      "b_pt": [
       842.5,
       572.5
      ],
-     "length_ft": 12.87,
+     "length_ft": 13.08,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2379,72 +2514,77 @@
   {
    "room": "6F-DBL",
    "type": "DBL",
-   "label_sf": null,
+   "label_sf": 265,
    "label_center_pt": [
-    189.5,
-    690.66
+    189.67,
+    695.11
    ],
-   "measured_sf": 239.0,
+   "measured_sf": 247.8,
+   "area_error_pct": -6.5,
    "status": "ok",
    "polygon_pt": [
     [
-     143.0,
-     650.5
+     142.0,
+     651.0
     ],
     [
-     132.5,
-     690.5
+     138.0,
+     676.5
     ],
     [
-     132.5,
-     708.0
+     132.0,
+     690.0
+    ],
+    [
+     132.0,
+     707.5
     ],
     [
      125.0,
-     722.5
+     716.0
     ],
     [
      125.0,
      730.0
     ],
     [
-     139.5,
-     744.5
+     139.0,
+     744.0
     ],
     [
-     139.5,
-     751.0
+     139.0,
+     750.5
     ],
     [
      241.0,
-     751.0
+     750.5
     ],
     [
      242.5,
+     760.5
+    ],
+    [
+     264.0,
      761.0
     ],
     [
-     263.5,
-     761.5
+     262.0,
+     776.5
     ],
     [
-     262.5,
-     777.0
+     284.5,
+     776.5
     ],
     [
-     285.0,
-     777.0
-    ],
-    [
-     285.0,
+     284.5,
      728.5
     ],
     [
-     267.0,
+     266.5,
      727.0
     ],
     [
-     267.0,
+     266.5,
      646.5
     ],
     [
@@ -2455,31 +2595,48 @@
    "edges": [
     {
      "a_pt": [
-      143.0,
-      650.5
+      142.0,
+      651.0
      ],
      "b_pt": [
-      132.5,
-      690.5
+      138.0,
+      676.5
      ],
-     "length_ft": 5.19,
+     "length_ft": 3.31,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9672,
-      -0.2539
+      -0.9879,
+      -0.155
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      132.5,
-      690.5
+      138.0,
+      676.5
      ],
      "b_pt": [
-      132.5,
-      708.0
+      132.0,
+      690.0
      ],
-     "length_ft": 2.2,
+     "length_ft": 1.89,
+     "exterior": true,
+     "outward_normal_plan": [
+      -0.9138,
+      -0.4061
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      132.0,
+      690.0
+     ],
+     "b_pt": [
+      132.0,
+      707.5
+     ],
+     "length_ft": 2.24,
      "exterior": true,
      "outward_normal_plan": [
       -1.0,
@@ -2489,34 +2646,34 @@
     },
     {
      "a_pt": [
-      132.5,
-      708.0
+      132.0,
+      707.5
      ],
      "b_pt": [
       125.0,
-      722.5
+      716.0
      ],
-     "length_ft": 2.05,
+     "length_ft": 1.41,
      "exterior": true,
      "outward_normal_plan": [
-      -0.8882,
-      -0.4594
+      -0.7719,
+      -0.6357
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       125.0,
-      722.5
+      716.0
      ],
      "b_pt": [
       125.0,
       730.0
      ],
-     "length_ft": 0.94,
-     "exterior": false,
+     "length_ft": 1.8,
+     "exterior": true,
      "outward_normal_plan": [
-      0.0,
+      -1.0,
       0.0
      ],
      "windows_ft": []
@@ -2527,10 +2684,10 @@
       730.0
      ],
      "b_pt": [
-      139.5,
-      744.5
+      139.0,
+      744.0
      ],
-     "length_ft": 2.57,
+     "length_ft": 2.54,
      "exterior": true,
      "outward_normal_plan": [
       -0.7071,
@@ -2540,14 +2697,14 @@
     },
     {
      "a_pt": [
-      139.5,
-      744.5
+      139.0,
+      744.0
      ],
      "b_pt": [
-      139.5,
-      751.0
+      139.0,
+      750.5
      ],
-     "length_ft": 0.82,
+     "length_ft": 0.83,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -2557,14 +2714,14 @@
     },
     {
      "a_pt": [
-      139.5,
-      751.0
+      139.0,
+      750.5
      ],
      "b_pt": [
       241.0,
-      751.0
+      750.5
      ],
-     "length_ft": 12.74,
+     "length_ft": 13.08,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2575,13 +2732,13 @@
     {
      "a_pt": [
       241.0,
-      751.0
+      750.5
      ],
      "b_pt": [
       242.5,
-      761.0
+      760.5
      ],
-     "length_ft": 1.27,
+     "length_ft": 1.3,
      "exterior": false,
      "outward_normal_plan": [
       -0.9889,
@@ -2592,47 +2749,47 @@
     {
      "a_pt": [
       242.5,
-      761.0
+      760.5
      ],
      "b_pt": [
-      263.5,
-      761.5
+      264.0,
+      761.0
      ],
-     "length_ft": 2.64,
+     "length_ft": 2.76,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0238,
+      -0.0232,
       0.9997
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      263.5,
-      761.5
+      264.0,
+      761.0
      ],
      "b_pt": [
-      262.5,
-      777.0
+      262.0,
+      776.5
      ],
-     "length_ft": 1.95,
+     "length_ft": 2.0,
      "exterior": false,
      "outward_normal_plan": [
-      -0.9979,
-      -0.0644
+      -0.9918,
+      -0.128
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      262.5,
-      777.0
+      262.0,
+      776.5
      ],
      "b_pt": [
-      285.0,
-      777.0
+      284.5,
+      776.5
      ],
-     "length_ft": 2.83,
+     "length_ft": 2.89,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2642,14 +2799,14 @@
     },
     {
      "a_pt": [
-      285.0,
-      777.0
+      284.5,
+      776.5
      ],
      "b_pt": [
-      285.0,
+      284.5,
       728.5
      ],
-     "length_ft": 6.09,
+     "length_ft": 6.16,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -2659,14 +2816,14 @@
     },
     {
      "a_pt": [
-      285.0,
+      284.5,
       728.5
      ],
      "b_pt": [
-      267.0,
+      266.5,
       727.0
      ],
-     "length_ft": 2.27,
+     "length_ft": 2.32,
      "exterior": false,
      "outward_normal_plan": [
       0.083,
@@ -2676,14 +2833,14 @@
     },
     {
      "a_pt": [
-      267.0,
+      266.5,
       727.0
      ],
      "b_pt": [
-      267.0,
+      266.5,
       646.5
      ],
-     "length_ft": 10.11,
+     "length_ft": 10.32,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -2693,14 +2850,14 @@
     },
     {
      "a_pt": [
-      267.0,
+      266.5,
       646.5
      ],
      "b_pt": [
       162.5,
       646.5
      ],
-     "length_ft": 13.12,
+     "length_ft": 13.34,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2714,14 +2871,14 @@
       646.5
      ],
      "b_pt": [
-      143.0,
-      650.5
+      142.0,
+      651.0
      ],
-     "length_ft": 2.5,
+     "length_ft": 2.69,
      "exterior": true,
      "outward_normal_plan": [
-      -0.2009,
-      -0.9796
+      -0.2144,
+      -0.9767
      ],
      "windows_ft": []
     }
@@ -2735,32 +2892,32 @@
     889.92,
     898.67
    ],
-   "measured_sf": 137.1,
-   "area_error_pct": -1.4,
+   "measured_sf": 142.0,
+   "area_error_pct": 2.1,
    "status": "ok",
    "polygon_pt": [
     [
      843.5,
-     871.5
+     871.0
     ],
     [
-     843.5,
-     924.5
-    ],
-    [
-     865.5,
-     944.5
+     843.0,
+     924.0
     ],
     [
      865.5,
-     948.0
+     944.0
     ],
     [
-     943.0,
-     948.0
+     865.5,
+     947.5
     ],
     [
-     943.0,
+     942.5,
+     947.5
+    ],
+    [
+     942.5,
      854.5
     ],
     [
@@ -2769,54 +2926,54 @@
     ],
     [
      867.0,
-     871.5
+     871.0
     ]
    ],
    "edges": [
     {
      "a_pt": [
       843.5,
-      871.5
+      871.0
      ],
      "b_pt": [
-      843.5,
-      924.5
+      843.0,
+      924.0
      ],
-     "length_ft": 6.65,
+     "length_ft": 6.8,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
-      0.0
+      -0.0094
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      843.5,
-      924.5
+      843.0,
+      924.0
      ],
      "b_pt": [
       865.5,
-      944.5
+      944.0
      ],
-     "length_ft": 3.73,
+     "length_ft": 3.86,
      "exterior": false,
      "outward_normal_plan": [
-      -0.6727,
-      0.7399
+      -0.6644,
+      0.7474
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       865.5,
-      944.5
+      944.0
      ],
      "b_pt": [
       865.5,
-      948.0
+      947.5
      ],
-     "length_ft": 0.44,
+     "length_ft": 0.45,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -2827,13 +2984,13 @@
     {
      "a_pt": [
       865.5,
-      948.0
+      947.5
      ],
      "b_pt": [
-      943.0,
-      948.0
+      942.5,
+      947.5
      ],
-     "length_ft": 9.73,
+     "length_ft": 9.88,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2843,14 +3000,14 @@
     },
     {
      "a_pt": [
-      943.0,
-      948.0
+      942.5,
+      947.5
      ],
      "b_pt": [
-      943.0,
+      942.5,
       854.5
      ],
-     "length_ft": 11.74,
+     "length_ft": 11.93,
      "exterior": true,
      "outward_normal_plan": [
       1.0,
@@ -2860,14 +3017,14 @@
     },
     {
      "a_pt": [
-      943.0,
+      942.5,
       854.5
      ],
      "b_pt": [
       867.5,
       854.5
      ],
-     "length_ft": 9.48,
+     "length_ft": 9.62,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2882,26 +3039,26 @@
      ],
      "b_pt": [
       867.0,
-      871.5
+      871.0
      ],
-     "length_ft": 2.14,
+     "length_ft": 2.12,
      "exterior": false,
      "outward_normal_plan": [
-      -0.9996,
-      -0.0294
+      -0.9995,
+      -0.0303
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       867.0,
-      871.5
+      871.0
      ],
      "b_pt": [
       843.5,
-      871.5
+      871.0
      ],
-     "length_ft": 2.95,
+     "length_ft": 3.01,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -2919,225 +3076,137 @@
     109.22,
     1116.11
    ],
-   "measured_sf": 251.5,
-   "area_error_pct": 7.9,
+   "measured_sf": 247.9,
+   "area_error_pct": 6.4,
    "status": "ok",
    "polygon_pt": [
     [
-     188.5,
-     1010.5
+     189.5,
+     1029.5
     ],
     [
      157.5,
-     1010.5
+     1029.0
     ],
     [
-     156.0,
+     155.5,
      1060.5
     ],
     [
-     56.5,
-     1059.5
+     67.0,
+     1062.0
     ],
     [
-     56.5,
-     1067.0
+     67.0,
+     1072.0
     ],
     [
-     63.5,
-     1067.5
+     59.0,
+     1081.5
     ],
     [
-     63.5,
-     1074.5
-    ],
-    [
-     55.5,
-     1078.5
-    ],
-    [
-     55.5,
-     1089.0
+     55.0,
+     1132.5
     ],
     [
      59.5,
-     1091.0
-    ],
-    [
-     55.5,
-     1133.0
-    ],
-    [
-     61.5,
-     1143.5
+     1137.0
     ],
     [
      62.5,
-     1155.5
+     1153.0
     ],
     [
      94.5,
-     1184.0
+     1183.5
     ],
     [
-     129.0,
-     1187.0
+     128.5,
+     1186.5
     ],
     [
-     146.5,
-     1183.0
+     146.0,
+     1182.5
     ],
     [
-     167.0,
-     1163.0
+     166.5,
+     1162.5
     ],
     [
-     167.0,
+     166.5,
      1101.5
     ],
     [
-     199.0,
-     1101.0
+     198.5,
+     1100.5
     ],
     [
-     199.0,
-     1038.5
-    ],
-    [
-     188.5,
-     1029.0
+     198.5,
+     1038.0
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      188.5,
-      1010.5
+      189.5,
+      1029.5
      ],
      "b_pt": [
       157.5,
-      1010.5
+      1029.0
      ],
-     "length_ft": 3.89,
+     "length_ft": 4.1,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0,
-      -1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      157.5,
-      1010.5
-     ],
-     "b_pt": [
-      156.0,
-      1060.5
-     ],
-     "length_ft": 6.28,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.9996,
-      -0.03
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      156.0,
-      1060.5
-     ],
-     "b_pt": [
-      56.5,
-      1059.5
-     ],
-     "length_ft": 12.49,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.01,
+      0.0156,
       -0.9999
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      56.5,
-      1059.5
+      157.5,
+      1029.0
      ],
      "b_pt": [
-      56.5,
-      1067.0
+      155.5,
+      1060.5
      ],
-     "length_ft": 0.94,
+     "length_ft": 4.05,
      "exterior": false,
      "outward_normal_plan": [
-      0.0,
-      0.0
+      -0.998,
+      -0.0634
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      56.5,
-      1067.0
+      155.5,
+      1060.5
      ],
      "b_pt": [
-      63.5,
-      1067.5
+      67.0,
+      1062.0
      ],
-     "length_ft": 0.88,
+     "length_ft": 11.35,
      "exterior": false,
      "outward_normal_plan": [
-      0.0,
-      0.0
+      -0.0169,
+      -0.9999
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      63.5,
-      1067.5
+      67.0,
+      1062.0
      ],
      "b_pt": [
-      63.5,
-      1074.5
+      67.0,
+      1072.0
      ],
-     "length_ft": 0.88,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      63.5,
-      1074.5
-     ],
-     "b_pt": [
-      55.5,
-      1078.5
-     ],
-     "length_ft": 1.12,
-     "exterior": true,
-     "outward_normal_plan": [
-      -0.4472,
-      -0.8944
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      55.5,
-      1078.5
-     ],
-     "b_pt": [
-      55.5,
-      1089.0
-     ],
-     "length_ft": 1.32,
+     "length_ft": 1.28,
      "exterior": true,
      "outward_normal_plan": [
       -1.0,
@@ -3147,14 +3216,48 @@
     },
     {
      "a_pt": [
-      55.5,
-      1089.0
+      67.0,
+      1072.0
+     ],
+     "b_pt": [
+      59.0,
+      1081.5
+     ],
+     "length_ft": 1.59,
+     "exterior": true,
+     "outward_normal_plan": [
+      -0.7649,
+      -0.6441
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      59.0,
+      1081.5
+     ],
+     "b_pt": [
+      55.0,
+      1132.5
+     ],
+     "length_ft": 6.56,
+     "exterior": true,
+     "outward_normal_plan": [
+      -0.9969,
+      -0.0782
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      55.0,
+      1132.5
      ],
      "b_pt": [
       59.5,
-      1091.0
+      1137.0
      ],
-     "length_ft": 0.56,
+     "length_ft": 0.82,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -3165,98 +3268,64 @@
     {
      "a_pt": [
       59.5,
-      1091.0
-     ],
-     "b_pt": [
-      55.5,
-      1133.0
-     ],
-     "length_ft": 5.3,
-     "exterior": true,
-     "outward_normal_plan": [
-      -0.9955,
-      -0.0948
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      55.5,
-      1133.0
-     ],
-     "b_pt": [
-      61.5,
-      1143.5
-     ],
-     "length_ft": 1.52,
-     "exterior": true,
-     "outward_normal_plan": [
-      -0.8682,
-      0.4961
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      61.5,
-      1143.5
+      1137.0
      ],
      "b_pt": [
       62.5,
-      1155.5
+      1153.0
      ],
-     "length_ft": 1.51,
+     "length_ft": 2.09,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9965,
-      0.083
+      -0.9829,
+      0.1843
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       62.5,
-      1155.5
+      1153.0
      ],
      "b_pt": [
       94.5,
-      1184.0
+      1183.5
      ],
-     "length_ft": 5.38,
+     "length_ft": 5.67,
      "exterior": true,
      "outward_normal_plan": [
-      -0.6651,
-      0.7468
+      -0.6899,
+      0.7239
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       94.5,
-      1184.0
+      1183.5
      ],
      "b_pt": [
-      129.0,
-      1187.0
+      128.5,
+      1186.5
      ],
-     "length_ft": 4.35,
+     "length_ft": 4.38,
      "exterior": true,
      "outward_normal_plan": [
-      -0.0866,
-      0.9962
+      -0.0879,
+      0.9961
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      129.0,
-      1187.0
+      128.5,
+      1186.5
      ],
      "b_pt": [
-      146.5,
-      1183.0
+      146.0,
+      1182.5
      ],
-     "length_ft": 2.25,
+     "length_ft": 2.3,
      "exterior": true,
      "outward_normal_plan": [
       0.2228,
@@ -3266,14 +3335,14 @@
     },
     {
      "a_pt": [
-      146.5,
-      1183.0
+      146.0,
+      1182.5
      ],
      "b_pt": [
-      167.0,
-      1163.0
+      166.5,
+      1162.5
      ],
-     "length_ft": 3.6,
+     "length_ft": 3.67,
      "exterior": true,
      "outward_normal_plan": [
       0.6983,
@@ -3283,14 +3352,14 @@
     },
     {
      "a_pt": [
-      167.0,
-      1163.0
+      166.5,
+      1162.5
      ],
      "b_pt": [
-      167.0,
+      166.5,
       1101.5
      ],
-     "length_ft": 7.72,
+     "length_ft": 7.82,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -3300,31 +3369,31 @@
     },
     {
      "a_pt": [
-      167.0,
+      166.5,
       1101.5
      ],
      "b_pt": [
-      199.0,
-      1101.0
+      198.5,
+      1100.5
      ],
-     "length_ft": 4.02,
+     "length_ft": 4.11,
      "exterior": false,
      "outward_normal_plan": [
-      0.0156,
-      0.9999
+      0.0312,
+      0.9995
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      199.0,
-      1101.0
+      198.5,
+      1100.5
      ],
      "b_pt": [
-      199.0,
-      1038.5
+      198.5,
+      1038.0
      ],
-     "length_ft": 7.85,
+     "length_ft": 8.02,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -3334,35 +3403,18 @@
     },
     {
      "a_pt": [
-      199.0,
-      1038.5
+      198.5,
+      1038.0
      ],
      "b_pt": [
-      188.5,
-      1029.0
+      189.5,
+      1029.5
      ],
-     "length_ft": 1.78,
+     "length_ft": 1.59,
      "exterior": false,
      "outward_normal_plan": [
-      0.6709,
-      -0.7415
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      188.5,
-      1029.0
-     ],
-     "b_pt": [
-      188.5,
-      1010.5
-     ],
-     "length_ft": 2.32,
-     "exterior": false,
-     "outward_normal_plan": [
-      1.0,
-      0.0
+      0.6866,
+      -0.727
      ],
      "windows_ft": []
     }
@@ -3376,17 +3428,17 @@
     878.98,
     1100.11
    ],
-   "measured_sf": 256.0,
-   "area_error_pct": -25.6,
+   "measured_sf": 265.1,
+   "area_error_pct": -22.9,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
-     846.0,
+     845.0,
      1031.5
     ],
     [
      829.5,
-     1044.5
+     1044.0
     ],
     [
      826.5,
@@ -3394,57 +3446,57 @@
     ],
     [
      826.5,
-     1177.0
+     1176.0
     ],
     [
-     943.0,
-     1178.0
+     942.5,
+     1177.5
     ],
     [
-     943.0,
-     1040.5
-    ],
-    [
-     866.5,
+     942.5,
      1040.5
     ],
     [
      866.0,
-     1031.5
+     1040.5
+    ],
+    [
+     865.5,
+     1031.0
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      846.0,
+      845.0,
       1031.5
      ],
      "b_pt": [
       829.5,
-      1044.5
+      1044.0
      ],
-     "length_ft": 2.64,
+     "length_ft": 2.55,
      "exterior": false,
      "outward_normal_plan": [
-      -0.6189,
-      -0.7855
+      -0.6278,
+      -0.7784
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       829.5,
-      1044.5
+      1044.0
      ],
      "b_pt": [
       826.5,
       1054.5
      ],
-     "length_ft": 1.31,
+     "length_ft": 1.4,
      "exterior": false,
      "outward_normal_plan": [
-      -0.9578,
-      -0.2873
+      -0.9615,
+      -0.2747
      ],
      "windows_ft": []
     },
@@ -3455,9 +3507,9 @@
      ],
      "b_pt": [
       826.5,
-      1177.0
+      1176.0
      ],
-     "length_ft": 15.38,
+     "length_ft": 15.58,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -3468,30 +3520,30 @@
     {
      "a_pt": [
       826.5,
-      1177.0
+      1176.0
      ],
      "b_pt": [
-      943.0,
-      1178.0
+      942.5,
+      1177.5
      ],
-     "length_ft": 14.63,
+     "length_ft": 14.88,
      "exterior": true,
      "outward_normal_plan": [
-      -0.0086,
-      1.0
+      -0.0129,
+      0.9999
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      943.0,
-      1178.0
+      942.5,
+      1177.5
      ],
      "b_pt": [
-      943.0,
+      942.5,
       1040.5
      ],
-     "length_ft": 17.26,
+     "length_ft": 17.57,
      "exterior": true,
      "outward_normal_plan": [
       1.0,
@@ -3501,14 +3553,14 @@
     },
     {
      "a_pt": [
-      943.0,
+      942.5,
       1040.5
      ],
      "b_pt": [
-      866.5,
+      866.0,
       1040.5
      ],
-     "length_ft": 9.61,
+     "length_ft": 9.81,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -3518,35 +3570,35 @@
     },
     {
      "a_pt": [
-      866.5,
+      866.0,
       1040.5
      ],
      "b_pt": [
-      866.0,
-      1031.5
+      865.5,
+      1031.0
      ],
-     "length_ft": 1.13,
+     "length_ft": 1.22,
      "exterior": false,
      "outward_normal_plan": [
-      0.9985,
-      -0.0555
+      0.9986,
+      -0.0526
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      866.0,
-      1031.5
+      865.5,
+      1031.0
      ],
      "b_pt": [
-      846.0,
+      845.0,
       1031.5
      ],
-     "length_ft": 2.51,
+     "length_ft": 2.63,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0,
-      -1.0
+      -0.0244,
+      -0.9997
      ],
      "windows_ft": []
     }
@@ -3557,47 +3609,47 @@
    "type": "BR",
    "label_sf": 127,
    "label_center_pt": [
-    257.33,
-    480.33
+    257.11,
+    477.11
    ],
-   "measured_sf": 114.0,
-   "area_error_pct": -10.3,
-   "status": "needs review: area differs from label by >10%",
+   "measured_sf": 117.9,
+   "area_error_pct": -7.2,
+   "status": "ok",
    "polygon_pt": [
     [
      211.5,
      444.5
     ],
     [
-     195.5,
-     513.5
-    ],
-    [
-     195.5,
-     526.0
-    ],
-    [
-     277.0,
-     526.0
-    ],
-    [
-     278.0,
-     503.5
-    ],
-    [
-     284.0,
+     197.0,
      503.0
     ],
     [
+     195.0,
+     525.5
+    ],
+    [
+     276.5,
+     525.5
+    ],
+    [
+     277.5,
+     503.5
+    ],
+    [
+     283.5,
+     502.5
+    ],
+    [
      285.5,
-     492.0
+     491.5
     ],
     [
-     298.0,
-     488.0
+     297.5,
+     487.5
     ],
     [
-     298.0,
+     297.5,
      444.5
     ]
    ],
@@ -3608,44 +3660,44 @@
       444.5
      ],
      "b_pt": [
-      195.5,
-      513.5
+      197.0,
+      503.0
      ],
-     "length_ft": 8.89,
+     "length_ft": 7.73,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9742,
-      -0.2259
+      -0.9706,
+      -0.2406
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      195.5,
-      513.5
+      197.0,
+      503.0
      ],
      "b_pt": [
-      195.5,
-      526.0
+      195.0,
+      525.5
      ],
-     "length_ft": 1.57,
+     "length_ft": 2.9,
      "exterior": true,
      "outward_normal_plan": [
-      -1.0,
-      0.0
+      -0.9961,
+      -0.0885
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      195.5,
-      526.0
+      195.0,
+      525.5
      ],
      "b_pt": [
-      277.0,
-      526.0
+      276.5,
+      525.5
      ],
-     "length_ft": 10.23,
+     "length_ft": 10.45,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -3655,31 +3707,31 @@
     },
     {
      "a_pt": [
-      277.0,
-      526.0
+      276.5,
+      525.5
      ],
      "b_pt": [
-      278.0,
+      277.5,
       503.5
      ],
-     "length_ft": 2.83,
+     "length_ft": 2.82,
      "exterior": false,
      "outward_normal_plan": [
       0.999,
-      0.0444
+      0.0454
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      278.0,
+      277.5,
       503.5
      ],
      "b_pt": [
-      284.0,
-      503.0
+      283.5,
+      502.5
      ],
-     "length_ft": 0.76,
+     "length_ft": 0.78,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -3689,48 +3741,48 @@
     },
     {
      "a_pt": [
-      284.0,
-      503.0
+      283.5,
+      502.5
      ],
      "b_pt": [
       285.5,
-      492.0
+      491.5
      ],
-     "length_ft": 1.39,
+     "length_ft": 1.43,
      "exterior": false,
      "outward_normal_plan": [
-      0.9908,
-      0.1351
+      0.9839,
+      0.1789
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       285.5,
-      492.0
+      491.5
      ],
      "b_pt": [
-      298.0,
-      488.0
+      297.5,
+      487.5
      ],
-     "length_ft": 1.65,
+     "length_ft": 1.62,
      "exterior": false,
      "outward_normal_plan": [
-      0.3048,
-      0.9524
+      0.3162,
+      0.9487
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      298.0,
-      488.0
+      297.5,
+      487.5
      ],
      "b_pt": [
-      298.0,
+      297.5,
       444.5
      ],
-     "length_ft": 5.46,
+     "length_ft": 5.51,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -3740,14 +3792,14 @@
     },
     {
      "a_pt": [
-      298.0,
+      297.5,
       444.5
      ],
      "b_pt": [
       211.5,
       444.5
      ],
-     "length_ft": 10.86,
+     "length_ft": 11.03,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -3760,69 +3812,70 @@
   {
    "room": "6D-DBL",
    "type": "DBL",
-   "label_sf": null,
+   "label_sf": 234,
    "label_center_pt": [
-    660.33,
-    591.0
+    660.44,
+    594.0
    ],
-   "measured_sf": 215.1,
+   "measured_sf": 222.7,
+   "area_error_pct": -4.8,
    "status": "ok",
    "polygon_pt": [
     [
      591.5,
-     545.5
+     545.0
     ],
     [
      587.5,
      550.5
     ],
     [
-     587.5,
+     587.0,
+     586.5
+    ],
+    [
+     607.5,
      587.0
     ],
     [
      607.5,
-     587.5
-    ],
-    [
-     607.5,
-     672.0
+     671.5
     ],
     [
      614.0,
-     672.0
+     671.5
     ],
     [
      615.5,
-     680.0
+     679.5
     ],
     [
-     666.0,
-     680.0
+     665.5,
+     679.5
     ],
     [
      666.5,
-     638.0
+     637.5
     ],
     [
-     720.0,
-     637.0
+     719.5,
+     636.5
     ],
     [
-     721.0,
-     543.5
-    ],
-    [
-     639.5,
+     720.5,
      543.5
     ],
     [
      639.0,
+     543.5
+    ],
+    [
+     638.5,
      564.5
     ],
     [
-     634.0,
-     564.5
+     633.5,
+     564.0
     ],
     [
      613.5,
@@ -3833,13 +3886,13 @@
     {
      "a_pt": [
       591.5,
-      545.5
+      545.0
      ],
      "b_pt": [
       587.5,
       550.5
      ],
-     "length_ft": 0.8,
+     "length_ft": 0.87,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -3853,30 +3906,30 @@
       550.5
      ],
      "b_pt": [
-      587.5,
-      587.0
+      587.0,
+      586.5
      ],
-     "length_ft": 4.58,
+     "length_ft": 4.62,
      "exterior": false,
      "outward_normal_plan": [
-      -1.0,
-      0.0
+      -0.9999,
+      -0.0139
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      587.5,
-      587.0
+      587.0,
+      586.5
      ],
      "b_pt": [
       607.5,
-      587.5
+      587.0
      ],
-     "length_ft": 2.51,
+     "length_ft": 2.63,
      "exterior": false,
      "outward_normal_plan": [
-      -0.025,
+      -0.0244,
       0.9997
      ],
      "windows_ft": []
@@ -3884,13 +3937,13 @@
     {
      "a_pt": [
       607.5,
-      587.5
+      587.0
      ],
      "b_pt": [
       607.5,
-      672.0
+      671.5
      ],
-     "length_ft": 10.61,
+     "length_ft": 10.84,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -3901,13 +3954,13 @@
     {
      "a_pt": [
       607.5,
-      672.0
+      671.5
      ],
      "b_pt": [
       614.0,
-      672.0
+      671.5
      ],
-     "length_ft": 0.82,
+     "length_ft": 0.83,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -3918,13 +3971,13 @@
     {
      "a_pt": [
       614.0,
-      672.0
+      671.5
      ],
      "b_pt": [
       615.5,
-      680.0
+      679.5
      ],
-     "length_ft": 1.02,
+     "length_ft": 1.04,
      "exterior": false,
      "outward_normal_plan": [
       -0.9829,
@@ -3935,13 +3988,13 @@
     {
      "a_pt": [
       615.5,
-      680.0
+      679.5
      ],
      "b_pt": [
-      666.0,
-      680.0
+      665.5,
+      679.5
      ],
-     "length_ft": 6.34,
+     "length_ft": 6.41,
      "exterior": true,
      "outward_normal_plan": [
       -0.0,
@@ -3951,65 +4004,65 @@
     },
     {
      "a_pt": [
-      666.0,
-      680.0
+      665.5,
+      679.5
      ],
      "b_pt": [
       666.5,
-      638.0
+      637.5
      ],
-     "length_ft": 5.27,
+     "length_ft": 5.39,
      "exterior": false,
      "outward_normal_plan": [
-      0.9999,
-      0.0119
+      0.9997,
+      0.0238
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       666.5,
-      638.0
+      637.5
      ],
      "b_pt": [
-      720.0,
-      637.0
+      719.5,
+      636.5
      ],
-     "length_ft": 6.72,
+     "length_ft": 6.8,
      "exterior": false,
      "outward_normal_plan": [
-      0.0187,
+      0.0189,
       0.9998
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      720.0,
-      637.0
+      719.5,
+      636.5
      ],
      "b_pt": [
-      721.0,
+      720.5,
       543.5
      ],
-     "length_ft": 11.74,
+     "length_ft": 11.93,
      "exterior": false,
      "outward_normal_plan": [
       0.9999,
-      0.0107
+      0.0108
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      721.0,
+      720.5,
       543.5
      ],
      "b_pt": [
-      639.5,
+      639.0,
       543.5
      ],
-     "length_ft": 10.23,
+     "length_ft": 10.45,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4019,14 +4072,14 @@
     },
     {
      "a_pt": [
-      639.5,
+      639.0,
       543.5
      ],
      "b_pt": [
-      639.0,
+      638.5,
       564.5
      ],
-     "length_ft": 2.64,
+     "length_ft": 2.69,
      "exterior": false,
      "outward_normal_plan": [
       -0.9997,
@@ -4036,14 +4089,14 @@
     },
     {
      "a_pt": [
-      639.0,
+      638.5,
       564.5
      ],
      "b_pt": [
-      634.0,
-      564.5
+      633.5,
+      564.0
      ],
-     "length_ft": 0.63,
+     "length_ft": 0.64,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -4053,18 +4106,18 @@
     },
     {
      "a_pt": [
-      634.0,
-      564.5
+      633.5,
+      564.0
      ],
      "b_pt": [
       613.5,
       545.5
      ],
-     "length_ft": 3.51,
+     "length_ft": 3.49,
      "exterior": false,
      "outward_normal_plan": [
-      0.6798,
-      -0.7334
+      0.679,
+      -0.7341
      ],
      "windows_ft": []
     },
@@ -4075,13 +4128,13 @@
      ],
      "b_pt": [
       591.5,
-      545.5
+      545.0
      ],
-     "length_ft": 2.76,
+     "length_ft": 2.82,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0,
-      -1.0
+      0.0227,
+      -0.9997
      ],
      "windows_ft": []
     }
@@ -4095,90 +4148,90 @@
     646.33,
     1108.11
    ],
-   "measured_sf": 320.8,
-   "area_error_pct": 14.2,
+   "measured_sf": 332.3,
+   "area_error_pct": 18.3,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
-     558.5,
-     1049.0
+     558.0,
+     1048.5
     ],
     [
-     556.5,
-     1072.0
-    ],
-    [
-     590.5,
-     1073.5
+     556.0,
+     1071.5
     ],
     [
      590.5,
+     1073.0
+    ],
+    [
+     590.5,
+     1165.5
+    ],
+    [
+     605.5,
      1166.0
     ],
     [
      605.5,
-     1166.5
+     1190.5
     ],
     [
-     605.5,
-     1191.0
+     613.5,
+     1192.0
     ],
     [
      614.0,
-     1193.0
+     1197.5
     ],
     [
-     614.5,
-     1198.0
+     693.5,
+     1197.5
     ],
     [
      694.0,
-     1198.0
+     1194.5
     ],
     [
-     694.5,
-     1195.0
+     701.5,
+     1194.5
     ],
     [
-     702.0,
-     1195.0
-    ],
-    [
-     702.0,
+     701.5,
      1174.5
     ],
     [
-     714.0,
-     1174.0
+     713.5,
+     1173.5
     ],
     [
-     714.0,
+     713.5,
      1035.5
     ],
     [
-     580.5,
-     1035.5
+     582.0,
+     1035.0
     ],
     [
-     580.0,
+     581.5,
      1045.5
     ],
     [
-     564.0,
+     562.5,
      1045.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      558.5,
-      1049.0
+      558.0,
+      1048.5
      ],
      "b_pt": [
-      556.5,
-      1072.0
+      556.0,
+      1071.5
      ],
-     "length_ft": 2.9,
+     "length_ft": 2.96,
      "exterior": false,
      "outward_normal_plan": [
       -0.9962,
@@ -4188,31 +4241,31 @@
     },
     {
      "a_pt": [
-      556.5,
-      1072.0
+      556.0,
+      1071.5
      ],
      "b_pt": [
       590.5,
-      1073.5
+      1073.0
      ],
-     "length_ft": 4.27,
+     "length_ft": 4.43,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0441,
-      0.999
+      -0.0434,
+      0.9991
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       590.5,
-      1073.5
+      1073.0
      ],
      "b_pt": [
       590.5,
-      1166.0
+      1165.5
      ],
-     "length_ft": 11.61,
+     "length_ft": 11.86,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -4223,13 +4276,13 @@
     {
      "a_pt": [
       590.5,
-      1166.0
+      1165.5
      ],
      "b_pt": [
       605.5,
-      1166.5
+      1166.0
      ],
-     "length_ft": 1.88,
+     "length_ft": 1.92,
      "exterior": false,
      "outward_normal_plan": [
       -0.0333,
@@ -4240,13 +4293,13 @@
     {
      "a_pt": [
       605.5,
-      1166.5
+      1166.0
      ],
      "b_pt": [
       605.5,
-      1191.0
+      1190.5
      ],
-     "length_ft": 3.08,
+     "length_ft": 3.14,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -4257,30 +4310,30 @@
     {
      "a_pt": [
       605.5,
-      1191.0
+      1190.5
      ],
      "b_pt": [
-      614.0,
-      1193.0
+      613.5,
+      1192.0
      ],
-     "length_ft": 1.1,
+     "length_ft": 1.04,
      "exterior": true,
      "outward_normal_plan": [
-      -0.229,
-      0.9734
+      -0.1843,
+      0.9829
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      614.0,
-      1193.0
+      613.5,
+      1192.0
      ],
      "b_pt": [
-      614.5,
-      1198.0
+      614.0,
+      1197.5
      ],
-     "length_ft": 0.63,
+     "length_ft": 0.71,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -4290,14 +4343,14 @@
     },
     {
      "a_pt": [
-      614.5,
-      1198.0
+      614.0,
+      1197.5
      ],
      "b_pt": [
-      694.0,
-      1198.0
+      693.5,
+      1197.5
      ],
-     "length_ft": 9.98,
+     "length_ft": 10.2,
      "exterior": true,
      "outward_normal_plan": [
       -0.0,
@@ -4307,14 +4360,14 @@
     },
     {
      "a_pt": [
+      693.5,
+      1197.5
+     ],
+     "b_pt": [
       694.0,
-      1198.0
+      1194.5
      ],
-     "b_pt": [
-      694.5,
-      1195.0
-     ],
-     "length_ft": 0.38,
+     "length_ft": 0.39,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -4324,14 +4377,14 @@
     },
     {
      "a_pt": [
-      694.5,
-      1195.0
+      694.0,
+      1194.5
      ],
      "b_pt": [
-      702.0,
-      1195.0
+      701.5,
+      1194.5
      ],
-     "length_ft": 0.94,
+     "length_ft": 0.96,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -4341,14 +4394,14 @@
     },
     {
      "a_pt": [
-      702.0,
-      1195.0
+      701.5,
+      1194.5
      ],
      "b_pt": [
-      702.0,
+      701.5,
       1174.5
      ],
-     "length_ft": 2.57,
+     "length_ft": 2.56,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -4358,31 +4411,31 @@
     },
     {
      "a_pt": [
-      702.0,
+      701.5,
       1174.5
      ],
      "b_pt": [
-      714.0,
-      1174.0
+      713.5,
+      1173.5
      ],
-     "length_ft": 1.51,
+     "length_ft": 1.54,
      "exterior": false,
      "outward_normal_plan": [
-      0.0416,
-      0.9991
+      0.083,
+      0.9965
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      714.0,
-      1174.0
+      713.5,
+      1173.5
      ],
      "b_pt": [
-      714.0,
+      713.5,
       1035.5
      ],
-     "length_ft": 17.39,
+     "length_ft": 17.7,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -4392,14 +4445,48 @@
     },
     {
      "a_pt": [
-      714.0,
+      713.5,
       1035.5
      ],
      "b_pt": [
-      580.5,
-      1035.5
+      582.0,
+      1035.0
      ],
-     "length_ft": 16.76,
+     "length_ft": 16.86,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0038,
+      -1.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      582.0,
+      1035.0
+     ],
+     "b_pt": [
+      581.5,
+      1045.5
+     ],
+     "length_ft": 1.35,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.9989,
+      -0.0476
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      581.5,
+      1045.5
+     ],
+     "b_pt": [
+      562.5,
+      1045.5
+     ],
+     "length_ft": 2.44,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4409,48 +4496,14 @@
     },
     {
      "a_pt": [
-      580.5,
-      1035.5
-     ],
-     "b_pt": [
-      580.0,
-      1045.5
-     ],
-     "length_ft": 1.26,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.9988,
-      -0.0499
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      580.0,
+      562.5,
       1045.5
      ],
      "b_pt": [
-      564.0,
-      1045.5
+      558.0,
+      1048.5
      ],
-     "length_ft": 2.01,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0,
-      -1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      564.0,
-      1045.5
-     ],
-     "b_pt": [
-      558.5,
-      1049.0
-     ],
-     "length_ft": 0.82,
+     "length_ft": 0.69,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -4468,32 +4521,32 @@
     889.22,
     771.89
    ],
-   "measured_sf": 138.2,
-   "area_error_pct": -4.1,
+   "measured_sf": 142.7,
+   "area_error_pct": -0.9,
    "status": "ok",
    "polygon_pt": [
     [
      842.5,
-     760.5
+     759.5
     ],
     [
      842.5,
-     817.0
+     816.5
     ],
     [
-     915.5,
-     818.0
+     915.0,
+     817.5
     ],
     [
      935.5,
-     797.5
+     797.0
     ],
     [
-     945.0,
-     797.5
+     944.5,
+     797.0
     ],
     [
-     945.0,
+     944.0,
      724.5
     ],
     [
@@ -4502,28 +4555,28 @@
     ],
     [
      864.5,
-     730.0
+     729.5
     ],
     [
-     855.5,
-     737.0
+     856.0,
+     736.0
     ],
     [
-     855.5,
-     749.0
+     856.0,
+     747.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
       842.5,
-      760.5
+      759.5
      ],
      "b_pt": [
       842.5,
-      817.0
+      816.5
      ],
-     "length_ft": 7.09,
+     "length_ft": 7.31,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -4534,47 +4587,47 @@
     {
      "a_pt": [
       842.5,
-      817.0
+      816.5
      ],
      "b_pt": [
-      915.5,
-      818.0
+      915.0,
+      817.5
      ],
-     "length_ft": 9.17,
+     "length_ft": 9.3,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0137,
+      -0.0138,
       0.9999
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      915.5,
-      818.0
+      915.0,
+      817.5
      ],
      "b_pt": [
       935.5,
-      797.5
+      797.0
      ],
-     "length_ft": 3.6,
+     "length_ft": 3.72,
      "exterior": false,
      "outward_normal_plan": [
-      0.7158,
-      0.6983
+      0.7071,
+      0.7071
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       935.5,
-      797.5
+      797.0
      ],
      "b_pt": [
-      945.0,
-      797.5
+      944.5,
+      797.0
      ],
-     "length_ft": 1.19,
+     "length_ft": 1.15,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4584,31 +4637,31 @@
     },
     {
      "a_pt": [
-      945.0,
-      797.5
+      944.5,
+      797.0
      ],
      "b_pt": [
-      945.0,
+      944.0,
       724.5
      ],
-     "length_ft": 9.17,
+     "length_ft": 9.3,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
-      0.0
+      -0.0069
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      945.0,
+      944.0,
       724.5
      ],
      "b_pt": [
       864.5,
       724.5
      ],
-     "length_ft": 10.11,
+     "length_ft": 10.2,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4623,9 +4676,9 @@
      ],
      "b_pt": [
       864.5,
-      730.0
+      729.5
      ],
-     "length_ft": 0.69,
+     "length_ft": 0.64,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -4636,30 +4689,30 @@
     {
      "a_pt": [
       864.5,
-      730.0
+      729.5
      ],
      "b_pt": [
-      855.5,
-      737.0
+      856.0,
+      736.0
      ],
-     "length_ft": 1.43,
+     "length_ft": 1.37,
      "exterior": false,
      "outward_normal_plan": [
-      -0.6139,
-      -0.7894
+      -0.6075,
+      -0.7944
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      855.5,
-      737.0
+      856.0,
+      736.0
      ],
      "b_pt": [
-      855.5,
-      749.0
+      856.0,
+      747.5
      ],
-     "length_ft": 1.51,
+     "length_ft": 1.47,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -4669,18 +4722,18 @@
     },
     {
      "a_pt": [
-      855.5,
-      749.0
+      856.0,
+      747.5
      ],
      "b_pt": [
       842.5,
-      760.5
+      759.5
      ],
-     "length_ft": 2.18,
+     "length_ft": 2.32,
      "exterior": false,
      "outward_normal_plan": [
-      -0.6626,
-      -0.749
+      -0.6644,
+      -0.7474
      ],
      "windows_ft": []
     }
@@ -4694,88 +4747,92 @@
     292.34,
     337.33
    ],
-   "measured_sf": 285.5,
-   "area_error_pct": 30.4,
+   "measured_sf": 295.8,
+   "area_error_pct": 35.1,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
-     216.5,
-     330.5
+     216.0,
+     330.0
+    ],
+    [
+     213.0,
+     356.5
     ],
     [
      205.5,
-     387.0
+     378.0
     ],
     [
      210.5,
-     425.0
+     424.5
     ],
     [
      225.0,
-     426.0
+     425.5
     ],
     [
      225.5,
-     435.0
+     434.5
     ],
     [
-     321.0,
-     435.0
+     320.5,
+     434.5
     ],
     [
-     321.0,
+     320.5,
+     389.5
+    ],
+    [
+     251.0,
      389.5
     ],
     [
      251.5,
-     389.5
-    ],
-    [
-     251.5,
-     381.0
+     380.5
     ],
     [
      327.0,
-     381.0
+     380.5
     ],
     [
      328.5,
-     418.5
+     418.0
     ],
     [
-     355.0,
-     418.5
+     354.5,
+     418.0
     ],
     [
-     355.0,
-     410.5
+     354.5,
+     410.0
     ],
     [
-     346.0,
-     403.5
+     345.5,
+     403.0
     ],
     [
-     346.0,
-     398.5
-    ],
-    [
-     360.0,
+     345.0,
      398.0
     ],
     [
-     360.0,
+     359.5,
+     397.5
+    ],
+    [
+     359.5,
      365.5
     ],
     [
-     357.0,
+     356.5,
      357.5
     ],
     [
-     363.0,
-     355.0
+     362.5,
+     354.5
     ],
     [
-     363.0,
+     362.5,
      301.5
     ],
     [
@@ -4783,67 +4840,84 @@
      298.5
     ],
     [
-     238.5,
+     238.0,
+     310.5
+    ],
+    [
+     233.0,
      311.0
     ],
     [
-     233.5,
-     311.5
+     226.0,
+     318.0
     ],
     [
-     226.5,
-     318.5
-    ],
-    [
-     224.5,
+     224.0,
      326.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      216.5,
-      330.5
+      216.0,
+      330.0
+     ],
+     "b_pt": [
+      213.0,
+      356.5
+     ],
+     "length_ft": 3.42,
+     "exterior": true,
+     "outward_normal_plan": [
+      -0.9937,
+      -0.1125
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      213.0,
+      356.5
      ],
      "b_pt": [
       205.5,
-      387.0
+      378.0
      ],
-     "length_ft": 7.23,
+     "length_ft": 2.92,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9816,
-      -0.1911
+      -0.9442,
+      -0.3294
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       205.5,
-      387.0
+      378.0
      ],
      "b_pt": [
       210.5,
-      425.0
+      424.5
      ],
-     "length_ft": 4.81,
+     "length_ft": 6.0,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9915,
-      0.1305
+      -0.9943,
+      0.1069
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       210.5,
-      425.0
+      424.5
      ],
      "b_pt": [
       225.0,
-      426.0
+      425.5
      ],
-     "length_ft": 1.82,
+     "length_ft": 1.86,
      "exterior": false,
      "outward_normal_plan": [
       -0.0688,
@@ -4854,13 +4928,13 @@
     {
      "a_pt": [
       225.0,
-      426.0
+      425.5
      ],
      "b_pt": [
       225.5,
-      435.0
+      434.5
      ],
-     "length_ft": 1.13,
+     "length_ft": 1.16,
      "exterior": true,
      "outward_normal_plan": [
       -0.9985,
@@ -4871,13 +4945,13 @@
     {
      "a_pt": [
       225.5,
-      435.0
+      434.5
      ],
      "b_pt": [
-      321.0,
-      435.0
+      320.5,
+      434.5
      ],
-     "length_ft": 11.99,
+     "length_ft": 12.18,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4887,14 +4961,14 @@
     },
     {
      "a_pt": [
-      321.0,
-      435.0
+      320.5,
+      434.5
      ],
      "b_pt": [
-      321.0,
+      320.5,
       389.5
      ],
-     "length_ft": 5.71,
+     "length_ft": 5.77,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -4904,14 +4978,14 @@
     },
     {
      "a_pt": [
-      321.0,
+      320.5,
       389.5
      ],
      "b_pt": [
-      251.5,
+      251.0,
       389.5
      ],
-     "length_ft": 8.73,
+     "length_ft": 8.91,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4921,31 +4995,31 @@
     },
     {
      "a_pt": [
-      251.5,
+      251.0,
       389.5
      ],
      "b_pt": [
       251.5,
-      381.0
+      380.5
      ],
-     "length_ft": 1.07,
+     "length_ft": 1.16,
      "exterior": false,
      "outward_normal_plan": [
-      1.0,
-      0.0
+      0.9985,
+      0.0555
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       251.5,
-      381.0
+      380.5
      ],
      "b_pt": [
       327.0,
-      381.0
+      380.5
      ],
-     "length_ft": 9.48,
+     "length_ft": 9.68,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -4956,13 +5030,13 @@
     {
      "a_pt": [
       327.0,
-      381.0
+      380.5
      ],
      "b_pt": [
       328.5,
-      418.5
+      418.0
      ],
-     "length_ft": 4.71,
+     "length_ft": 4.81,
      "exterior": false,
      "outward_normal_plan": [
       -0.9992,
@@ -4973,11 +5047,11 @@
     {
      "a_pt": [
       328.5,
-      418.5
+      418.0
      ],
      "b_pt": [
-      355.0,
-      418.5
+      354.5,
+      418.0
      ],
      "length_ft": 3.33,
      "exterior": false,
@@ -4989,14 +5063,14 @@
     },
     {
      "a_pt": [
-      355.0,
-      418.5
+      354.5,
+      418.0
      ],
      "b_pt": [
-      355.0,
-      410.5
+      354.5,
+      410.0
      ],
-     "length_ft": 1.0,
+     "length_ft": 1.03,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -5006,14 +5080,14 @@
     },
     {
      "a_pt": [
-      355.0,
-      410.5
+      354.5,
+      410.0
      ],
      "b_pt": [
-      346.0,
-      403.5
+      345.5,
+      403.0
      ],
-     "length_ft": 1.43,
+     "length_ft": 1.46,
      "exterior": false,
      "outward_normal_plan": [
       0.6139,
@@ -5023,14 +5097,14 @@
     },
     {
      "a_pt": [
-      346.0,
-      403.5
+      345.5,
+      403.0
      ],
      "b_pt": [
-      346.0,
-      398.5
+      345.0,
+      398.0
      ],
-     "length_ft": 0.63,
+     "length_ft": 0.64,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5040,31 +5114,31 @@
     },
     {
      "a_pt": [
-      346.0,
-      398.5
-     ],
-     "b_pt": [
-      360.0,
+      345.0,
       398.0
      ],
-     "length_ft": 1.76,
+     "b_pt": [
+      359.5,
+      397.5
+     ],
+     "length_ft": 1.86,
      "exterior": false,
      "outward_normal_plan": [
-      0.0357,
+      0.0345,
       0.9994
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      360.0,
-      398.0
+      359.5,
+      397.5
      ],
      "b_pt": [
-      360.0,
+      359.5,
       365.5
      ],
-     "length_ft": 4.08,
+     "length_ft": 4.1,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -5074,14 +5148,14 @@
     },
     {
      "a_pt": [
-      360.0,
+      359.5,
       365.5
      ],
      "b_pt": [
-      357.0,
+      356.5,
       357.5
      ],
-     "length_ft": 1.07,
+     "length_ft": 1.1,
      "exterior": false,
      "outward_normal_plan": [
       0.9363,
@@ -5091,14 +5165,14 @@
     },
     {
      "a_pt": [
-      357.0,
+      356.5,
       357.5
      ],
      "b_pt": [
-      363.0,
-      355.0
+      362.5,
+      354.5
      ],
-     "length_ft": 0.82,
+     "length_ft": 0.86,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5108,14 +5182,14 @@
     },
     {
      "a_pt": [
-      363.0,
-      355.0
+      362.5,
+      354.5
      ],
      "b_pt": [
-      363.0,
+      362.5,
       301.5
      ],
-     "length_ft": 6.72,
+     "length_ft": 6.8,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -5125,17 +5199,17 @@
     },
     {
      "a_pt": [
-      363.0,
+      362.5,
       301.5
      ],
      "b_pt": [
       243.5,
       298.5
      ],
-     "length_ft": 15.01,
+     "length_ft": 15.27,
      "exterior": true,
      "outward_normal_plan": [
-      0.0251,
+      0.0252,
       -0.9997
      ],
      "windows_ft": []
@@ -5146,27 +5220,27 @@
       298.5
      ],
      "b_pt": [
-      238.5,
-      311.0
+      238.0,
+      310.5
      ],
      "length_ft": 1.69,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9285,
-      -0.3714
+      -0.9091,
+      -0.4167
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      238.5,
-      311.0
+      238.0,
+      310.5
      ],
      "b_pt": [
-      233.5,
-      311.5
+      233.0,
+      311.0
      ],
-     "length_ft": 0.63,
+     "length_ft": 0.64,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5176,14 +5250,14 @@
     },
     {
      "a_pt": [
-      233.5,
-      311.5
+      233.0,
+      311.0
      ],
      "b_pt": [
-      226.5,
-      318.5
+      226.0,
+      318.0
      ],
-     "length_ft": 1.24,
+     "length_ft": 1.27,
      "exterior": true,
      "outward_normal_plan": [
       -0.7071,
@@ -5193,54 +5267,54 @@
     },
     {
      "a_pt": [
-      226.5,
-      318.5
+      226.0,
+      318.0
      ],
      "b_pt": [
-      224.5,
+      224.0,
       326.5
      ],
-     "length_ft": 1.04,
+     "length_ft": 1.12,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9701,
-      -0.2425
+      -0.9734,
+      -0.229
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      224.5,
+      224.0,
       326.5
      ],
      "b_pt": [
-      216.5,
-      330.5
+      216.0,
+      330.0
      ],
      "length_ft": 1.12,
      "exterior": true,
      "outward_normal_plan": [
-      -0.4472,
-      -0.8944
+      -0.4008,
+      -0.9162
      ],
      "windows_ft": []
     }
    ]
   },
   {
-   "room": "6B-1",
-   "type": null,
+   "room": "6B-BR",
+   "type": "BR",
    "label_sf": 166,
    "label_center_pt": [
-    500.0,
-    398.33
+    500.22,
+    400.34
    ],
-   "measured_sf": 153.8,
-   "area_error_pct": -7.4,
+   "measured_sf": 159.4,
+   "area_error_pct": -4.0,
    "status": "ok",
    "polygon_pt": [
     [
-     559.0,
+     558.5,
      355.5
     ],
     [
@@ -5248,7 +5322,7 @@
      352.5
     ],
     [
-     491.0,
+     490.5,
      367.5
     ],
     [
@@ -5257,44 +5331,44 @@
     ],
     [
      430.5,
-     419.5
+     419.0
     ],
     [
-     443.0,
-     426.5
+     442.5,
+     426.0
     ],
     [
      451.0,
-     426.5
+     426.0
     ],
     [
      452.5,
-     440.0
+     439.5
     ],
     [
-     532.5,
-     440.0
+     532.0,
+     439.5
     ],
     [
-     559.0,
-     417.0
+     558.5,
+     416.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      559.0,
+      558.5,
       355.5
      ],
      "b_pt": [
       493.5,
       352.5
      ],
-     "length_ft": 8.23,
+     "length_ft": 8.35,
      "exterior": true,
      "outward_normal_plan": [
-      0.0458,
-      -0.999
+      0.0461,
+      -0.9989
      ],
      "windows_ft": []
     },
@@ -5304,31 +5378,31 @@
       352.5
      ],
      "b_pt": [
-      491.0,
+      490.5,
       367.5
      ],
-     "length_ft": 1.91,
+     "length_ft": 1.96,
      "exterior": false,
      "outward_normal_plan": [
-      -0.9864,
-      -0.1644
+      -0.9806,
+      -0.1961
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      491.0,
+      490.5,
       367.5
      ],
      "b_pt": [
       430.5,
       365.5
      ],
-     "length_ft": 7.6,
+     "length_ft": 7.7,
      "exterior": false,
      "outward_normal_plan": [
-      0.033,
-      -0.9995
+      0.0333,
+      -0.9994
      ],
      "windows_ft": []
     },
@@ -5339,9 +5413,9 @@
      ],
      "b_pt": [
       430.5,
-      419.5
+      419.0
      ],
-     "length_ft": 6.78,
+     "length_ft": 6.86,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -5352,30 +5426,30 @@
     {
      "a_pt": [
       430.5,
-      419.5
+      419.0
      ],
      "b_pt": [
-      443.0,
-      426.5
+      442.5,
+      426.0
      ],
-     "length_ft": 1.8,
+     "length_ft": 1.78,
      "exterior": false,
      "outward_normal_plan": [
-      -0.4886,
-      0.8725
+      -0.5039,
+      0.8638
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      443.0,
-      426.5
+      442.5,
+      426.0
      ],
      "b_pt": [
       451.0,
-      426.5
+      426.0
      ],
-     "length_ft": 1.0,
+     "length_ft": 1.09,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -5386,13 +5460,13 @@
     {
      "a_pt": [
       451.0,
-      426.5
+      426.0
      ],
      "b_pt": [
       452.5,
-      440.0
+      439.5
      ],
-     "length_ft": 1.71,
+     "length_ft": 1.74,
      "exterior": false,
      "outward_normal_plan": [
       -0.9939,
@@ -5403,13 +5477,13 @@
     {
      "a_pt": [
       452.5,
-      440.0
+      439.5
      ],
      "b_pt": [
-      532.5,
-      440.0
+      532.0,
+      439.5
      ],
-     "length_ft": 10.05,
+     "length_ft": 10.2,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -5419,14 +5493,14 @@
     },
     {
      "a_pt": [
-      532.5,
-      440.0
+      532.0,
+      439.5
      ],
      "b_pt": [
-      559.0,
-      417.0
+      558.5,
+      416.5
      ],
-     "length_ft": 4.41,
+     "length_ft": 4.5,
      "exterior": false,
      "outward_normal_plan": [
       0.6555,
@@ -5436,14 +5510,14 @@
     },
     {
      "a_pt": [
-      559.0,
-      417.0
+      558.5,
+      416.5
      ],
      "b_pt": [
-      559.0,
+      558.5,
       355.5
      ],
-     "length_ft": 7.72,
+     "length_ft": 7.82,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -5461,28 +5535,28 @@
     306.22,
     847.0
    ],
-   "measured_sf": 99.7,
-   "area_error_pct": -3.2,
+   "measured_sf": 103.0,
+   "area_error_pct": 0.0,
    "status": "ok",
    "polygon_pt": [
     [
-     275.5,
-     805.5
+     277.0,
+     803.5
     ],
     [
      275.5,
-     890.0
+     889.5
     ],
     [
-     354.0,
-     890.0
+     353.5,
+     889.5
     ],
     [
-     349.0,
+     348.5,
      826.5
     ],
     [
-     341.5,
+     341.0,
      826.5
     ],
     [
@@ -5490,46 +5564,46 @@
      806.5
     ],
     [
-     303.5,
+     303.0,
      805.5
     ],
     [
-     303.0,
-     791.5
+     302.5,
+     791.0
     ],
     [
-     295.0,
-     791.5
+     294.5,
+     791.0
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      275.5,
-      805.5
+      277.0,
+      803.5
      ],
      "b_pt": [
       275.5,
-      890.0
+      889.5
      ],
-     "length_ft": 10.61,
+     "length_ft": 11.03,
      "exterior": false,
      "outward_normal_plan": [
-      -1.0,
-      0.0
+      -0.9998,
+      -0.0174
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       275.5,
-      890.0
+      889.5
      ],
      "b_pt": [
-      354.0,
-      890.0
+      353.5,
+      889.5
      ],
-     "length_ft": 9.86,
+     "length_ft": 10.0,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -5539,31 +5613,31 @@
     },
     {
      "a_pt": [
-      354.0,
-      890.0
+      353.5,
+      889.5
      ],
      "b_pt": [
-      349.0,
+      348.5,
       826.5
      ],
-     "length_ft": 8.0,
+     "length_ft": 8.11,
      "exterior": true,
      "outward_normal_plan": [
       0.9969,
-      -0.0785
+      -0.0791
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      349.0,
+      348.5,
       826.5
      ],
      "b_pt": [
-      341.5,
+      341.0,
       826.5
      ],
-     "length_ft": 0.94,
+     "length_ft": 0.96,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5573,18 +5647,18 @@
     },
     {
      "a_pt": [
-      341.5,
+      341.0,
       826.5
      ],
      "b_pt": [
       321.5,
       806.5
      ],
-     "length_ft": 3.55,
+     "length_ft": 3.58,
      "exterior": false,
      "outward_normal_plan": [
-      0.7071,
-      -0.7071
+      0.716,
+      -0.6981
      ],
      "windows_ft": []
     },
@@ -5594,44 +5668,44 @@
       806.5
      ],
      "b_pt": [
-      303.5,
+      303.0,
       805.5
      ],
-     "length_ft": 2.26,
+     "length_ft": 2.38,
      "exterior": false,
      "outward_normal_plan": [
-      0.0555,
+      0.054,
       -0.9985
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      303.5,
+      303.0,
       805.5
      ],
      "b_pt": [
-      303.0,
-      791.5
+      302.5,
+      791.0
      ],
-     "length_ft": 1.76,
+     "length_ft": 1.86,
      "exterior": false,
      "outward_normal_plan": [
       0.9994,
-      -0.0357
+      -0.0345
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      303.0,
-      791.5
+      302.5,
+      791.0
      ],
      "b_pt": [
-      295.0,
-      791.5
+      294.5,
+      791.0
      ],
-     "length_ft": 1.0,
+     "length_ft": 1.03,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -5641,18 +5715,18 @@
     },
     {
      "a_pt": [
-      295.0,
-      791.5
+      294.5,
+      791.0
      ],
      "b_pt": [
-      275.5,
-      805.5
+      277.0,
+      803.5
      ],
-     "length_ft": 3.01,
+     "length_ft": 2.76,
      "exterior": false,
      "outward_normal_plan": [
-      -0.5832,
-      -0.8123
+      -0.5812,
+      -0.8137
      ],
      "windows_ft": []
     }
@@ -5666,66 +5740,66 @@
     770.0,
     1128.56
    ],
-   "measured_sf": 136.4,
-   "area_error_pct": 6.6,
-   "status": "ok",
+   "measured_sf": 141.0,
+   "area_error_pct": 10.2,
+   "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
-     742.5,
+     742.0,
      1078.5
     ],
     [
-     742.5,
+     742.0,
      1114.0
     ],
     [
      720.5,
-     1131.5
+     1130.5
     ],
     [
      720.5,
+     1157.5
+    ],
+    [
+     726.5,
      1158.0
     ],
     [
      726.5,
-     1158.5
+     1179.5
     ],
     [
-     726.5,
+     805.0,
+     1177.5
+    ],
+    [
+     817.5,
      1180.0
     ],
     [
-     804.5,
-     1178.0
-    ],
-    [
-     818.0,
-     1181.0
-    ],
-    [
-     820.0,
+     819.5,
      1101.5
     ],
     [
-     808.0,
+     807.5,
      1097.5
     ],
     [
-     796.5,
+     796.0,
      1078.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      742.5,
+      742.0,
       1078.5
      ],
      "b_pt": [
-      742.5,
+      742.0,
       1114.0
      ],
-     "length_ft": 4.46,
+     "length_ft": 4.55,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -5735,31 +5809,31 @@
     },
     {
      "a_pt": [
-      742.5,
+      742.0,
       1114.0
      ],
      "b_pt": [
       720.5,
-      1131.5
+      1130.5
      ],
-     "length_ft": 3.53,
+     "length_ft": 3.48,
      "exterior": false,
      "outward_normal_plan": [
-      -0.6225,
-      -0.7826
+      -0.6088,
+      -0.7933
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       720.5,
-      1131.5
+      1130.5
      ],
      "b_pt": [
       720.5,
-      1158.0
+      1157.5
      ],
-     "length_ft": 3.33,
+     "length_ft": 3.46,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -5770,13 +5844,13 @@
     {
      "a_pt": [
       720.5,
-      1158.0
+      1157.5
      ],
      "b_pt": [
       726.5,
-      1158.5
+      1158.0
      ],
-     "length_ft": 0.76,
+     "length_ft": 0.77,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5787,13 +5861,13 @@
     {
      "a_pt": [
       726.5,
-      1158.5
+      1158.0
      ],
      "b_pt": [
       726.5,
-      1180.0
+      1179.5
      ],
-     "length_ft": 2.7,
+     "length_ft": 2.76,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -5804,64 +5878,64 @@
     {
      "a_pt": [
       726.5,
-      1180.0
+      1179.5
      ],
      "b_pt": [
-      804.5,
-      1178.0
+      805.0,
+      1177.5
      ],
-     "length_ft": 9.8,
+     "length_ft": 10.07,
      "exterior": true,
      "outward_normal_plan": [
-      0.0256,
+      0.0255,
       0.9997
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      804.5,
-      1178.0
+      805.0,
+      1177.5
      ],
      "b_pt": [
-      818.0,
-      1181.0
+      817.5,
+      1180.0
      ],
-     "length_ft": 1.74,
+     "length_ft": 1.63,
      "exterior": true,
      "outward_normal_plan": [
-      -0.2169,
-      0.9762
+      -0.1961,
+      0.9806
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      818.0,
-      1181.0
+      817.5,
+      1180.0
      ],
      "b_pt": [
-      820.0,
+      819.5,
       1101.5
      ],
-     "length_ft": 9.99,
+     "length_ft": 10.07,
      "exterior": false,
      "outward_normal_plan": [
       0.9997,
-      0.0251
+      0.0255
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      820.0,
+      819.5,
       1101.5
      ],
      "b_pt": [
-      808.0,
+      807.5,
       1097.5
      ],
-     "length_ft": 1.59,
+     "length_ft": 1.62,
      "exterior": false,
      "outward_normal_plan": [
       0.3162,
@@ -5871,14 +5945,14 @@
     },
     {
      "a_pt": [
-      808.0,
+      807.5,
       1097.5
      ],
      "b_pt": [
-      796.5,
+      796.0,
       1078.5
      ],
-     "length_ft": 2.79,
+     "length_ft": 2.85,
      "exterior": false,
      "outward_normal_plan": [
       0.8555,
@@ -5888,14 +5962,14 @@
     },
     {
      "a_pt": [
-      796.5,
+      796.0,
       1078.5
      ],
      "b_pt": [
-      742.5,
+      742.0,
       1078.5
      ],
-     "length_ft": 6.78,
+     "length_ft": 6.93,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -5908,20 +5982,21 @@
   {
    "room": "6B-DBL",
    "type": "DBL",
-   "label_sf": null,
+   "label_sf": 204,
    "label_center_pt": [
-    664.0,
-    405.33
+    664.56,
+    408.67
    ],
-   "measured_sf": 196.4,
+   "measured_sf": 203.7,
+   "area_error_pct": -0.1,
    "status": "ok",
    "polygon_pt": [
     [
-     632.5,
-     355.5
+     633.0,
+     355.0
     ],
     [
-     632.0,
+     631.5,
      361.5
     ],
     [
@@ -5930,10 +6005,10 @@
     ],
     [
      624.5,
-     447.0
+     446.5
     ],
     [
-     587.5,
+     587.0,
      447.5
     ],
     [
@@ -5941,29 +6016,29 @@
      471.5
     ],
     [
-     609.0,
-     493.0
+     608.5,
+     492.5
     ],
     [
-     703.0,
-     493.0
+     702.5,
+     492.5
     ],
     [
-     704.0,
+     703.5,
      355.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      632.5,
-      355.5
+      633.0,
+      355.0
      ],
      "b_pt": [
-      632.0,
+      631.5,
       361.5
      ],
-     "length_ft": 0.76,
+     "length_ft": 0.86,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5973,14 +6048,14 @@
     },
     {
      "a_pt": [
-      632.0,
+      631.5,
       361.5
      ],
      "b_pt": [
       624.5,
       361.5
      ],
-     "length_ft": 0.94,
+     "length_ft": 0.9,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -5995,9 +6070,9 @@
      ],
      "b_pt": [
       624.5,
-      447.0
+      446.5
      ],
-     "length_ft": 10.74,
+     "length_ft": 10.9,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -6008,34 +6083,34 @@
     {
      "a_pt": [
       624.5,
-      447.0
+      446.5
      ],
      "b_pt": [
-      587.5,
+      587.0,
       447.5
      ],
-     "length_ft": 4.65,
+     "length_ft": 4.81,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0135,
-      -0.9999
+      -0.0267,
+      -0.9996
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      587.5,
+      587.0,
       447.5
      ],
      "b_pt": [
       587.5,
       471.5
      ],
-     "length_ft": 3.01,
+     "length_ft": 3.08,
      "exterior": false,
      "outward_normal_plan": [
-      -1.0,
-      0.0
+      -0.9998,
+      0.0208
      ],
      "windows_ft": []
     },
@@ -6045,10 +6120,10 @@
       471.5
      ],
      "b_pt": [
-      609.0,
-      493.0
+      608.5,
+      492.5
      ],
-     "length_ft": 3.82,
+     "length_ft": 3.81,
      "exterior": false,
      "outward_normal_plan": [
       -0.7071,
@@ -6058,14 +6133,14 @@
     },
     {
      "a_pt": [
-      609.0,
-      493.0
+      608.5,
+      492.5
      ],
      "b_pt": [
-      703.0,
-      493.0
+      702.5,
+      492.5
      ],
-     "length_ft": 11.8,
+     "length_ft": 12.06,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6075,14 +6150,14 @@
     },
     {
      "a_pt": [
-      703.0,
-      493.0
+      702.5,
+      492.5
      ],
      "b_pt": [
-      704.0,
+      703.5,
       355.5
      ],
-     "length_ft": 17.27,
+     "length_ft": 17.57,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -6092,17 +6167,17 @@
     },
     {
      "a_pt": [
-      704.0,
+      703.5,
       355.5
      ],
      "b_pt": [
-      632.5,
-      355.5
+      633.0,
+      355.0
      ],
-     "length_ft": 8.98,
+     "length_ft": 9.04,
      "exterior": true,
      "outward_normal_plan": [
-      -0.0,
+      0.0071,
       -1.0
      ],
      "windows_ft": []
@@ -6117,68 +6192,56 @@
     885.26,
     406.0
    ],
-   "measured_sf": 352.3,
-   "area_error_pct": 39.8,
+   "measured_sf": 364.7,
+   "area_error_pct": 44.7,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
-     714.5,
+     714.0,
      353.5
     ],
     [
      713.5,
-     460.0
+     459.5
     ],
     [
      740.0,
-     460.0
+     459.5
     ],
     [
      740.5,
-     466.0
+     465.5
     ],
     [
-     754.0,
-     468.0
+     763.0,
+     470.5
     ],
     [
-     754.5,
-     472.0
+     789.0,
+     493.0
     ],
     [
-     765.0,
-     472.0
-    ],
-    [
-     789.5,
-     493.5
-    ],
-    [
-     800.5,
-     493.5
-    ],
-    [
-     815.0,
-     482.5
+     800.0,
+     493.0
     ],
     [
      815.5,
-     478.5
+     478.0
     ],
     [
-     824.0,
-     478.5
+     823.5,
+     478.0
     ],
     [
      825.5,
-     466.0
+     465.5
     ],
     [
-     943.0,
-     466.0
+     942.5,
+     465.5
     ],
     [
-     943.0,
+     942.5,
      354.5
     ],
     [
@@ -6187,45 +6250,45 @@
     ],
     [
      827.5,
-     430.0
-    ],
-    [
-     766.5,
-     430.5
+     429.5
     ],
     [
      766.0,
+     430.5
+    ],
+    [
+     765.5,
      354.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      714.5,
+      714.0,
       353.5
      ],
      "b_pt": [
       713.5,
-      460.0
+      459.5
      ],
-     "length_ft": 13.37,
+     "length_ft": 13.59,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
-      -0.0094
+      -0.0047
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       713.5,
-      460.0
+      459.5
      ],
      "b_pt": [
       740.0,
-      460.0
+      459.5
      ],
-     "length_ft": 3.33,
+     "length_ft": 3.4,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6236,13 +6299,13 @@
     {
      "a_pt": [
       740.0,
-      460.0
+      459.5
      ],
      "b_pt": [
       740.5,
-      466.0
+      465.5
      ],
-     "length_ft": 0.76,
+     "length_ft": 0.77,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -6253,81 +6316,47 @@
     {
      "a_pt": [
       740.5,
-      466.0
+      465.5
      ],
      "b_pt": [
-      754.0,
-      468.0
+      763.0,
+      470.5
      ],
-     "length_ft": 1.71,
+     "length_ft": 2.96,
      "exterior": false,
      "outward_normal_plan": [
-      -0.1465,
-      0.9892
+      -0.2169,
+      0.9762
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      754.0,
-      468.0
+      763.0,
+      470.5
      ],
      "b_pt": [
-      754.5,
-      472.0
+      789.0,
+      493.0
      ],
-     "length_ft": 0.51,
+     "length_ft": 4.41,
      "exterior": false,
      "outward_normal_plan": [
-      0.0,
-      0.0
+      -0.6544,
+      0.7562
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      754.5,
-      472.0
+      789.0,
+      493.0
      ],
      "b_pt": [
-      765.0,
-      472.0
+      800.0,
+      493.0
      ],
-     "length_ft": 1.32,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.0,
-      1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      765.0,
-      472.0
-     ],
-     "b_pt": [
-      789.5,
-      493.5
-     ],
-     "length_ft": 4.09,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.6596,
-      0.7516
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      789.5,
-      493.5
-     ],
-     "b_pt": [
-      800.5,
-      493.5
-     ],
-     "length_ft": 1.38,
+     "length_ft": 1.41,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6337,48 +6366,31 @@
     },
     {
      "a_pt": [
-      800.5,
-      493.5
-     ],
-     "b_pt": [
-      815.0,
-      482.5
-     ],
-     "length_ft": 2.29,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.6044,
-      0.7967
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      815.0,
-      482.5
+      800.0,
+      493.0
      ],
      "b_pt": [
       815.5,
-      478.5
+      478.0
      ],
-     "length_ft": 0.51,
+     "length_ft": 2.77,
      "exterior": false,
      "outward_normal_plan": [
-      0.0,
-      0.0
+      0.6954,
+      0.7186
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       815.5,
-      478.5
+      478.0
      ],
      "b_pt": [
-      824.0,
-      478.5
+      823.5,
+      478.0
      ],
-     "length_ft": 1.07,
+     "length_ft": 1.03,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6388,31 +6400,31 @@
     },
     {
      "a_pt": [
-      824.0,
-      478.5
+      823.5,
+      478.0
      ],
      "b_pt": [
       825.5,
-      466.0
+      465.5
      ],
-     "length_ft": 1.58,
+     "length_ft": 1.62,
      "exterior": false,
      "outward_normal_plan": [
-      0.9929,
-      0.1191
+      0.9874,
+      0.158
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       825.5,
-      466.0
+      465.5
      ],
      "b_pt": [
-      943.0,
-      466.0
+      942.5,
+      465.5
      ],
-     "length_ft": 14.75,
+     "length_ft": 15.01,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6422,14 +6434,14 @@
     },
     {
      "a_pt": [
-      943.0,
-      466.0
+      942.5,
+      465.5
      ],
      "b_pt": [
-      943.0,
+      942.5,
       354.5
      ],
-     "length_ft": 14.0,
+     "length_ft": 14.24,
      "exterior": true,
      "outward_normal_plan": [
       1.0,
@@ -6439,14 +6451,14 @@
     },
     {
      "a_pt": [
-      943.0,
+      942.5,
       354.5
      ],
      "b_pt": [
       829.5,
       353.5
      ],
-     "length_ft": 14.25,
+     "length_ft": 14.49,
      "exterior": true,
      "outward_normal_plan": [
       0.0088,
@@ -6461,43 +6473,43 @@
      ],
      "b_pt": [
       827.5,
-      430.0
+      429.5
      ],
-     "length_ft": 9.61,
+     "length_ft": 9.75,
      "exterior": false,
      "outward_normal_plan": [
       -0.9997,
-      -0.0261
+      -0.0263
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       827.5,
-      430.0
+      429.5
      ],
      "b_pt": [
-      766.5,
+      766.0,
       430.5
      ],
-     "length_ft": 7.66,
+     "length_ft": 7.89,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0082,
-      -1.0
+      -0.0163,
+      -0.9999
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      766.5,
+      766.0,
       430.5
      ],
      "b_pt": [
-      766.0,
+      765.5,
       354.5
      ],
-     "length_ft": 9.54,
+     "length_ft": 9.75,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -6507,14 +6519,14 @@
     },
     {
      "a_pt": [
-      766.0,
+      765.5,
       354.5
      ],
      "b_pt": [
-      714.5,
+      714.0,
       353.5
      ],
-     "length_ft": 6.47,
+     "length_ft": 6.61,
      "exterior": true,
      "outward_normal_plan": [
       0.0194,
@@ -6532,32 +6544,32 @@
     886.27,
     518.55
    ],
-   "measured_sf": 141.1,
-   "area_error_pct": -4.0,
+   "measured_sf": 146.1,
+   "area_error_pct": -0.6,
    "status": "ok",
    "polygon_pt": [
     [
      831.5,
-     498.0
+     497.0
     ],
     [
      831.5,
      527.5
     ],
     [
-     852.5,
-     547.5
+     852.0,
+     547.0
     ],
     [
-     852.5,
-     559.0
+     852.0,
+     558.5
     ],
     [
-     944.0,
-     559.0
+     943.5,
+     558.5
     ],
     [
-     943.0,
+     942.5,
      473.5
     ],
     [
@@ -6569,13 +6581,13 @@
     {
      "a_pt": [
       831.5,
-      498.0
+      497.0
      ],
      "b_pt": [
       831.5,
       527.5
      ],
-     "length_ft": 3.7,
+     "length_ft": 3.91,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -6589,27 +6601,27 @@
       527.5
      ],
      "b_pt": [
-      852.5,
-      547.5
+      852.0,
+      547.0
      ],
-     "length_ft": 3.64,
+     "length_ft": 3.63,
      "exterior": false,
      "outward_normal_plan": [
-      -0.6897,
-      0.7241
+      -0.6892,
+      0.7246
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      852.5,
-      547.5
+      852.0,
+      547.0
      ],
      "b_pt": [
-      852.5,
-      559.0
+      852.0,
+      558.5
      ],
-     "length_ft": 1.44,
+     "length_ft": 1.47,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -6619,14 +6631,14 @@
     },
     {
      "a_pt": [
-      852.5,
-      559.0
+      852.0,
+      558.5
      ],
      "b_pt": [
-      944.0,
-      559.0
+      943.5,
+      558.5
      ],
-     "length_ft": 11.49,
+     "length_ft": 11.73,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6636,31 +6648,31 @@
     },
     {
      "a_pt": [
-      944.0,
-      559.0
+      943.5,
+      558.5
      ],
      "b_pt": [
-      943.0,
+      942.5,
       473.5
      ],
-     "length_ft": 10.74,
+     "length_ft": 10.9,
      "exterior": false,
      "outward_normal_plan": [
       0.9999,
-      -0.0117
+      -0.0118
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      943.0,
+      942.5,
       473.5
      ],
      "b_pt": [
       854.5,
       473.5
      ],
-     "length_ft": 11.11,
+     "length_ft": 11.29,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -6675,13 +6687,13 @@
      ],
      "b_pt": [
       831.5,
-      498.0
+      497.0
      ],
      "length_ft": 4.22,
      "exterior": false,
      "outward_normal_plan": [
-      -0.7291,
-      -0.6844
+      -0.7147,
+      -0.6995
      ],
      "windows_ft": []
     }
@@ -6695,24 +6707,24 @@
     388.89,
     1108.22
    ],
-   "measured_sf": 195.9,
-   "area_error_pct": 5.3,
+   "measured_sf": 202.4,
+   "area_error_pct": 8.8,
    "status": "ok",
    "polygon_pt": [
     [
-     478.0,
-     1054.5
+     477.5,
+     1054.0
     ],
     [
      471.5,
      1048.5
     ],
     [
-     461.5,
+     461.0,
      1046.5
     ],
     [
-     460.0,
+     459.5,
      1038.5
     ],
     [
@@ -6721,36 +6733,36 @@
     ],
     [
      349.5,
-     1165.0
+     1164.5
     ],
     [
-     438.0,
-     1165.0
+     437.5,
+     1164.5
     ],
     [
-     438.0,
+     437.5,
      1076.5
     ],
     [
-     476.0,
-     1075.0
+     475.0,
+     1074.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      478.0,
-      1054.5
+      477.5,
+      1054.0
      ],
      "b_pt": [
       471.5,
       1048.5
      ],
-     "length_ft": 1.11,
+     "length_ft": 1.04,
      "exterior": false,
      "outward_normal_plan": [
-      0.6783,
-      -0.7348
+      0.6757,
+      -0.7372
      ],
      "windows_ft": []
     },
@@ -6760,27 +6772,27 @@
       1048.5
      ],
      "b_pt": [
-      461.5,
+      461.0,
       1046.5
      ],
-     "length_ft": 1.28,
+     "length_ft": 1.37,
      "exterior": false,
      "outward_normal_plan": [
-      0.1961,
-      -0.9806
+      0.1871,
+      -0.9823
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      461.5,
+      461.0,
       1046.5
      ],
      "b_pt": [
-      460.0,
+      459.5,
       1038.5
      ],
-     "length_ft": 1.02,
+     "length_ft": 1.04,
      "exterior": false,
      "outward_normal_plan": [
       0.9829,
@@ -6790,17 +6802,17 @@
     },
     {
      "a_pt": [
-      460.0,
+      459.5,
       1038.5
      ],
      "b_pt": [
       349.5,
       1041.5
      ],
-     "length_ft": 13.88,
+     "length_ft": 14.11,
      "exterior": false,
      "outward_normal_plan": [
-      -0.0271,
+      -0.0273,
       -0.9996
      ],
      "windows_ft": []
@@ -6812,9 +6824,9 @@
      ],
      "b_pt": [
       349.5,
-      1165.0
+      1164.5
      ],
-     "length_ft": 15.51,
+     "length_ft": 15.77,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -6825,13 +6837,13 @@
     {
      "a_pt": [
       349.5,
-      1165.0
+      1164.5
      ],
      "b_pt": [
-      438.0,
-      1165.0
+      437.5,
+      1164.5
      ],
-     "length_ft": 11.11,
+     "length_ft": 11.29,
      "exterior": true,
      "outward_normal_plan": [
       -0.0,
@@ -6841,14 +6853,14 @@
     },
     {
      "a_pt": [
-      438.0,
-      1165.0
+      437.5,
+      1164.5
      ],
      "b_pt": [
-      438.0,
+      437.5,
       1076.5
      ],
-     "length_ft": 11.11,
+     "length_ft": 11.29,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -6858,35 +6870,35 @@
     },
     {
      "a_pt": [
-      438.0,
+      437.5,
       1076.5
      ],
      "b_pt": [
-      476.0,
-      1075.0
+      475.0,
+      1074.5
      ],
-     "length_ft": 4.78,
+     "length_ft": 4.82,
      "exterior": false,
      "outward_normal_plan": [
-      0.0394,
-      0.9992
+      0.0533,
+      0.9986
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      476.0,
-      1075.0
+      475.0,
+      1074.5
      ],
      "b_pt": [
-      478.0,
-      1054.5
+      477.5,
+      1054.0
      ],
-     "length_ft": 2.59,
+     "length_ft": 2.65,
      "exterior": false,
      "outward_normal_plan": [
-      0.9953,
-      0.0971
+      0.9926,
+      0.1211
      ],
      "windows_ft": []
     }
@@ -6900,79 +6912,79 @@
     300.56,
     1114.33
    ],
-   "measured_sf": 129.2,
-   "area_error_pct": -9.0,
+   "measured_sf": 133.8,
+   "area_error_pct": -5.7,
    "status": "ok",
    "polygon_pt": [
     [
-     258.5,
-     1066.5
+     258.0,
+     1066.0
     ],
     [
      259.5,
-     1164.0
+     1163.5
     ],
     [
-     343.0,
-     1165.0
+     342.5,
+     1164.5
     ],
     [
-     343.0,
+     342.5,
      1086.5
     ],
     [
-     335.0,
+     334.5,
      1085.0
     ],
     [
-     321.5,
+     321.0,
      1061.5
     ],
     [
-     291.0,
+     290.5,
      1061.5
     ],
     [
-     278.5,
-     1079.0
+     277.0,
+     1080.0
     ],
     [
-     273.0,
-     1078.5
+     272.5,
+     1079.5
     ],
     [
-     273.0,
-     1066.5
+     272.5,
+     1066.0
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      258.5,
-      1066.5
+      258.0,
+      1066.0
      ],
      "b_pt": [
       259.5,
-      1164.0
+      1163.5
      ],
-     "length_ft": 12.24,
+     "length_ft": 12.51,
      "exterior": false,
      "outward_normal_plan": [
       -0.9999,
-      0.0103
+      0.0154
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       259.5,
-      1164.0
+      1163.5
      ],
      "b_pt": [
-      343.0,
-      1165.0
+      342.5,
+      1164.5
      ],
-     "length_ft": 10.49,
+     "length_ft": 10.65,
      "exterior": true,
      "outward_normal_plan": [
       -0.012,
@@ -6982,14 +6994,14 @@
     },
     {
      "a_pt": [
-      343.0,
-      1165.0
+      342.5,
+      1164.5
      ],
      "b_pt": [
-      343.0,
+      342.5,
       1086.5
      ],
-     "length_ft": 9.86,
+     "length_ft": 10.0,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -6999,14 +7011,14 @@
     },
     {
      "a_pt": [
-      343.0,
+      342.5,
       1086.5
      ],
      "b_pt": [
-      335.0,
+      334.5,
       1085.0
      ],
-     "length_ft": 1.02,
+     "length_ft": 1.04,
      "exterior": false,
      "outward_normal_plan": [
       0.1843,
@@ -7016,14 +7028,14 @@
     },
     {
      "a_pt": [
-      335.0,
+      334.5,
       1085.0
      ],
      "b_pt": [
-      321.5,
+      321.0,
       1061.5
      ],
-     "length_ft": 3.4,
+     "length_ft": 3.48,
      "exterior": false,
      "outward_normal_plan": [
       0.8671,
@@ -7033,14 +7045,14 @@
     },
     {
      "a_pt": [
-      321.5,
+      321.0,
       1061.5
      ],
      "b_pt": [
-      291.0,
+      290.5,
       1061.5
      ],
-     "length_ft": 3.83,
+     "length_ft": 3.91,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -7050,31 +7062,31 @@
     },
     {
      "a_pt": [
-      291.0,
+      290.5,
       1061.5
      ],
      "b_pt": [
-      278.5,
-      1079.0
+      277.0,
+      1080.0
      ],
-     "length_ft": 2.7,
+     "length_ft": 2.94,
      "exterior": false,
      "outward_normal_plan": [
-      -0.8137,
-      -0.5812
+      -0.8078,
+      -0.5895
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      278.5,
-      1079.0
+      277.0,
+      1080.0
      ],
      "b_pt": [
-      273.0,
-      1078.5
+      272.5,
+      1079.5
      ],
-     "length_ft": 0.69,
+     "length_ft": 0.58,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -7084,14 +7096,14 @@
     },
     {
      "a_pt": [
-      273.0,
-      1078.5
+      272.5,
+      1079.5
      ],
      "b_pt": [
-      273.0,
-      1066.5
+      272.5,
+      1066.0
      ],
-     "length_ft": 1.51,
+     "length_ft": 1.73,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -7101,14 +7113,14 @@
     },
     {
      "a_pt": [
-      273.0,
-      1066.5
+      272.5,
+      1066.0
      ],
      "b_pt": [
-      258.5,
-      1066.5
+      258.0,
+      1066.0
      ],
-     "length_ft": 1.82,
+     "length_ft": 1.86,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -7126,8 +7138,8 @@
     240.44,
     589.22
    ],
-   "measured_sf": 263.4,
-   "area_error_pct": 11.2,
+   "measured_sf": 273.2,
+   "area_error_pct": 15.3,
    "status": "needs review: area differs from label by >10%",
    "polygon_pt": [
     [
@@ -7135,67 +7147,67 @@
      541.5
     ],
     [
-     185.5,
-     561.0
+     185.0,
+     560.5
+    ],
+    [
+     174.0,
+     597.0
     ],
     [
      174.5,
-     595.5
+     639.5
     ],
     [
-     174.5,
-     640.0
+     274.5,
+     639.5
     ],
     [
      275.0,
-     640.0
-    ],
-    [
-     275.5,
-     659.0
+     658.5
     ],
     [
      278.5,
-     661.0
+     660.5
+    ],
+    [
+     329.5,
+     660.5
     ],
     [
      330.0,
-     661.0
+     597.0
+    ],
+    [
+     323.0,
+     597.0
+    ],
+    [
+     322.5,
+     592.5
+    ],
+    [
+     329.5,
+     586.5
+    ],
+    [
+     348.5,
+     586.5
+    ],
+    [
+     348.5,
+     564.5
     ],
     [
      330.5,
-     597.0
+     549.5
     ],
     [
      325.0,
-     597.0
-    ],
-    [
-     324.5,
-     591.5
-    ],
-    [
-     330.0,
-     587.0
-    ],
-    [
-     349.0,
-     587.0
-    ],
-    [
-     349.0,
-     565.0
-    ],
-    [
-     330.5,
      549.5
     ],
     [
-     325.5,
-     549.5
-    ],
-    [
-     324.0,
+     323.5,
      540.5
     ]
    ],
@@ -7206,61 +7218,61 @@
       541.5
      ],
      "b_pt": [
-      185.5,
-      561.0
+      185.0,
+      560.5
      ],
-     "length_ft": 2.45,
+     "length_ft": 2.44,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9987,
-      -0.0512
+      -0.9969,
+      -0.0787
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      185.5,
-      561.0
+      185.0,
+      560.5
+     ],
+     "b_pt": [
+      174.0,
+      597.0
+     ],
+     "length_ft": 4.89,
+     "exterior": true,
+     "outward_normal_plan": [
+      -0.9575,
+      -0.2886
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      174.0,
+      597.0
      ],
      "b_pt": [
       174.5,
-      595.5
+      639.5
      ],
-     "length_ft": 4.55,
+     "length_ft": 5.45,
      "exterior": true,
      "outward_normal_plan": [
-      -0.9527,
-      -0.3038
+      -0.9999,
+      0.0118
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       174.5,
-      595.5
+      639.5
      ],
      "b_pt": [
-      174.5,
-      640.0
+      274.5,
+      639.5
      ],
-     "length_ft": 5.59,
-     "exterior": true,
-     "outward_normal_plan": [
-      -1.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      174.5,
-      640.0
-     ],
-     "b_pt": [
-      275.0,
-      640.0
-     ],
-     "length_ft": 12.62,
+     "length_ft": 12.82,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -7270,14 +7282,14 @@
     },
     {
      "a_pt": [
-      275.0,
-      640.0
+      274.5,
+      639.5
      ],
      "b_pt": [
-      275.5,
-      659.0
+      275.0,
+      658.5
      ],
-     "length_ft": 2.39,
+     "length_ft": 2.44,
      "exterior": false,
      "outward_normal_plan": [
       -0.9997,
@@ -7287,14 +7299,14 @@
     },
     {
      "a_pt": [
-      275.5,
-      659.0
+      275.0,
+      658.5
      ],
      "b_pt": [
       278.5,
-      661.0
+      660.5
      ],
-     "length_ft": 0.45,
+     "length_ft": 0.52,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -7305,13 +7317,13 @@
     {
      "a_pt": [
       278.5,
-      661.0
+      660.5
      ],
      "b_pt": [
-      330.0,
-      661.0
+      329.5,
+      660.5
      ],
-     "length_ft": 6.47,
+     "length_ft": 6.54,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -7321,82 +7333,82 @@
     },
     {
      "a_pt": [
-      330.0,
-      661.0
+      329.5,
+      660.5
      ],
      "b_pt": [
-      330.5,
+      330.0,
       597.0
      ],
-     "length_ft": 8.04,
+     "length_ft": 8.14,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
-      0.0078
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      330.5,
-      597.0
-     ],
-     "b_pt": [
-      325.0,
-      597.0
-     ],
-     "length_ft": 0.69,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      325.0,
-      597.0
-     ],
-     "b_pt": [
-      324.5,
-      591.5
-     ],
-     "length_ft": 0.69,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      324.5,
-      591.5
-     ],
-     "b_pt": [
-      330.0,
-      587.0
-     ],
-     "length_ft": 0.89,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
+      0.0079
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       330.0,
-      587.0
+      597.0
      ],
      "b_pt": [
-      349.0,
-      587.0
+      323.0,
+      597.0
      ],
-     "length_ft": 2.39,
+     "length_ft": 0.9,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      323.0,
+      597.0
+     ],
+     "b_pt": [
+      322.5,
+      592.5
+     ],
+     "length_ft": 0.58,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      322.5,
+      592.5
+     ],
+     "b_pt": [
+      329.5,
+      586.5
+     ],
+     "length_ft": 1.18,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.6508,
+      0.7593
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      329.5,
+      586.5
+     ],
+     "b_pt": [
+      348.5,
+      586.5
+     ],
+     "length_ft": 2.44,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -7406,14 +7418,14 @@
     },
     {
      "a_pt": [
-      349.0,
-      587.0
+      348.5,
+      586.5
      ],
      "b_pt": [
-      349.0,
-      565.0
+      348.5,
+      564.5
      ],
-     "length_ft": 2.76,
+     "length_ft": 2.82,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -7423,18 +7435,18 @@
     },
     {
      "a_pt": [
-      349.0,
-      565.0
+      348.5,
+      564.5
      ],
      "b_pt": [
       330.5,
       549.5
      ],
-     "length_ft": 3.03,
+     "length_ft": 3.0,
      "exterior": false,
      "outward_normal_plan": [
-      0.6422,
-      -0.7665
+      0.6402,
+      -0.7682
      ],
      "windows_ft": []
     },
@@ -7444,10 +7456,10 @@
       549.5
      ],
      "b_pt": [
-      325.5,
+      325.0,
       549.5
      ],
-     "length_ft": 0.63,
+     "length_ft": 0.71,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -7457,14 +7469,14 @@
     },
     {
      "a_pt": [
-      325.5,
+      325.0,
       549.5
      ],
      "b_pt": [
-      324.0,
+      323.5,
       540.5
      ],
-     "length_ft": 1.15,
+     "length_ft": 1.17,
      "exterior": false,
      "outward_normal_plan": [
       0.9864,
@@ -7474,14 +7486,14 @@
     },
     {
      "a_pt": [
-      324.0,
+      323.5,
       540.5
      ],
      "b_pt": [
       186.5,
       541.5
      ],
-     "length_ft": 17.27,
+     "length_ft": 17.57,
      "exterior": false,
      "outward_normal_plan": [
       -0.0073,
@@ -7492,68 +7504,118 @@
    ]
   },
   {
-   "room": "6E-2",
-   "type": null,
+   "room": "6E-BR",
+   "type": "BR",
    "label_sf": null,
    "label_center_pt": [
     402.66,
-    623.66
+    634.0
    ],
-   "measured_sf": 49.6,
+   "measured_sf": 75.9,
    "status": "ok",
    "polygon_pt": [
     [
-     358.0,
-     610.5
-    ],
-    [
-     358.0,
-     618.0
-    ],
-    [
-     364.5,
-     619.5
-    ],
-    [
-     364.5,
-     634.0
-    ],
-    [
-     395.0,
-     636.0
-    ],
-    [
-     395.5,
-     644.0
-    ],
-    [
-     437.0,
-     644.0
-    ],
-    [
-     437.0,
-     619.0
-    ],
-    [
-     418.0,
+     369.0,
      594.5
     ],
     [
-     370.0,
+     358.0,
+     609.5
+    ],
+    [
+     358.0,
+     617.5
+    ],
+    [
+     364.5,
+     619.0
+    ],
+    [
+     364.5,
+     633.5
+    ],
+    [
+     395.0,
+     635.5
+    ],
+    [
+     398.0,
+     649.5
+    ],
+    [
+     407.5,
+     650.0
+    ],
+    [
+     406.5,
+     655.5
+    ],
+    [
+     395.0,
+     657.0
+    ],
+    [
+     395.0,
+     680.5
+    ],
+    [
+     438.5,
+     680.5
+    ],
+    [
+     436.5,
+     618.5
+    ],
+    [
+     417.5,
      594.5
     ]
    ],
    "edges": [
     {
      "a_pt": [
-      358.0,
-      610.5
+      369.0,
+      594.5
      ],
      "b_pt": [
       358.0,
-      618.0
+      609.5
      ],
-     "length_ft": 0.94,
+     "length_ft": 2.39,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.8064,
+      -0.5914
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      358.0,
+      609.5
+     ],
+     "b_pt": [
+      358.0,
+      617.5
+     ],
+     "length_ft": 1.03,
+     "exterior": false,
+     "outward_normal_plan": [
+      -1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      358.0,
+      617.5
+     ],
+     "b_pt": [
+      364.5,
+      619.0
+     ],
+     "length_ft": 0.86,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -7563,31 +7625,14 @@
     },
     {
      "a_pt": [
-      358.0,
-      618.0
+      364.5,
+      619.0
      ],
      "b_pt": [
       364.5,
-      619.5
+      633.5
      ],
-     "length_ft": 0.84,
-     "exterior": false,
-     "outward_normal_plan": [
-      0.0,
-      0.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      364.5,
-      619.5
-     ],
-     "b_pt": [
-      364.5,
-      634.0
-     ],
-     "length_ft": 1.82,
+     "length_ft": 1.86,
      "exterior": false,
      "outward_normal_plan": [
       -1.0,
@@ -7598,13 +7643,13 @@
     {
      "a_pt": [
       364.5,
-      634.0
+      633.5
      ],
      "b_pt": [
       395.0,
-      636.0
+      635.5
      ],
-     "length_ft": 3.84,
+     "length_ft": 3.92,
      "exterior": false,
      "outward_normal_plan": [
       -0.0654,
@@ -7615,30 +7660,98 @@
     {
      "a_pt": [
       395.0,
-      636.0
+      635.5
      ],
      "b_pt": [
-      395.5,
-      644.0
+      398.0,
+      649.5
      ],
-     "length_ft": 1.01,
+     "length_ft": 1.84,
      "exterior": false,
      "outward_normal_plan": [
-      -0.9981,
-      0.0624
+      -0.9778,
+      0.2095
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      395.5,
-      644.0
+      398.0,
+      649.5
      ],
      "b_pt": [
-      437.0,
-      644.0
+      407.5,
+      650.0
      ],
-     "length_ft": 5.21,
+     "length_ft": 1.22,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.0526,
+      0.9986
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      407.5,
+      650.0
+     ],
+     "b_pt": [
+      406.5,
+      655.5
+     ],
+     "length_ft": 0.72,
+     "exterior": false,
+     "outward_normal_plan": [
+      0.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      406.5,
+      655.5
+     ],
+     "b_pt": [
+      395.0,
+      657.0
+     ],
+     "length_ft": 1.49,
+     "exterior": false,
+     "outward_normal_plan": [
+      -0.1293,
+      -0.9916
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      395.0,
+      657.0
+     ],
+     "b_pt": [
+      395.0,
+      680.5
+     ],
+     "length_ft": 3.01,
+     "exterior": false,
+     "outward_normal_plan": [
+      -1.0,
+      0.0
+     ],
+     "windows_ft": []
+    },
+    {
+     "a_pt": [
+      395.0,
+      680.5
+     ],
+     "b_pt": [
+      438.5,
+      680.5
+     ],
+     "length_ft": 5.58,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -7648,69 +7761,52 @@
     },
     {
      "a_pt": [
-      437.0,
-      644.0
+      438.5,
+      680.5
      ],
      "b_pt": [
-      437.0,
-      619.0
+      436.5,
+      618.5
      ],
-     "length_ft": 3.14,
+     "length_ft": 7.96,
      "exterior": false,
      "outward_normal_plan": [
-      1.0,
-      0.0
+      0.9995,
+      -0.0322
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      437.0,
-      619.0
+      436.5,
+      618.5
      ],
      "b_pt": [
-      418.0,
+      417.5,
       594.5
      ],
-     "length_ft": 3.89,
+     "length_ft": 3.93,
      "exterior": false,
      "outward_normal_plan": [
-      0.7902,
-      -0.6128
+      0.784,
+      -0.6207
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      418.0,
+      417.5,
       594.5
      ],
      "b_pt": [
-      370.0,
+      369.0,
       594.5
      ],
-     "length_ft": 6.03,
+     "length_ft": 6.22,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
       -1.0
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      370.0,
-      594.5
-     ],
-     "b_pt": [
-      358.0,
-      610.5
-     ],
-     "length_ft": 2.51,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.8,
-      -0.6
      ],
      "windows_ft": []
     }
@@ -7731,10 +7827,10 @@
     582.0,
     401.66
    ],
-   "measured_sf": 66.9,
+   "measured_sf": 69.0,
    "polygon_pt": [
     [
-     616.0,
+     615.5,
      352.5
     ],
     [
@@ -7743,11 +7839,11 @@
     ],
     [
      568.5,
-     441.0
+     440.5
     ],
     [
-     617.0,
-     441.0
+     616.5,
+     440.5
     ]
    ]
   },
@@ -7792,34 +7888,34 @@
     167.67,
     797.66
    ],
-   "measured_sf": 89.0,
+   "measured_sf": 91.7,
    "polygon_pt": [
     [
      135.5,
      758.5
     ],
     [
-     130.0,
-     783.5
+     127.0,
+     807.0
     ],
     [
      128.5,
-     823.0
+     822.5
     ],
     [
-     229.0,
-     823.0
+     228.5,
+     822.5
     ],
     [
-     229.0,
+     228.5,
      799.5
     ],
     [
-     210.0,
+     209.5,
      799.0
     ],
     [
-     210.0,
+     209.5,
      758.5
     ]
    ]
@@ -7858,26 +7954,26 @@
     620.0,
     941.66
    ],
-   "measured_sf": 67.1,
+   "measured_sf": 69.7,
    "polygon_pt": [
     [
      593.5,
-     918.0
+     917.0
     ],
     [
      593.5,
-     971.0
+     970.5
     ],
     [
-     658.0,
-     971.0
+     657.5,
+     970.5
     ],
     [
-     658.0,
-     903.5
+     657.5,
+     903.0
     ],
     [
-     614.0,
+     613.0,
      903.5
     ]
    ]
@@ -7909,7 +8005,7 @@
     907.84,
     994.66
    ],
-   "measured_sf": 81.4,
+   "measured_sf": 83.7,
    "polygon_pt": [
     [
      873.5,
@@ -7917,15 +8013,15 @@
     ],
     [
      873.5,
-     1029.0
+     1028.5
     ],
     [
-     943.0,
-     1029.0
+     942.5,
+     1028.5
     ],
     [
-     943.0,
-     956.5
+     941.5,
+     955.5
     ]
    ]
   },
@@ -7942,7 +8038,7 @@
     313.33,
     695.66
    ],
-   "measured_sf": 63.6,
+   "measured_sf": 65.4,
    "polygon_pt": [
     [
      276.5,
@@ -7950,14 +8046,18 @@
     ],
     [
      276.5,
-     719.0
+     718.5
     ],
     [
-     354.0,
-     717.0
+     351.5,
+     718.5
     ],
     [
-     353.0,
+     353.5,
+     716.0
+    ],
+    [
+     352.5,
      667.5
     ]
    ]
@@ -7975,7 +8075,7 @@
     471.33,
     1115.66
    ],
-   "measured_sf": 82.1,
+   "measured_sf": 84.6,
    "polygon_pt": [
     [
      444.5,
@@ -7983,14 +8083,14 @@
     ],
     [
      444.5,
-     1166.0
+     1165.5
     ],
     [
-     506.0,
-     1166.0
+     505.5,
+     1165.5
     ],
     [
-     506.0,
+     505.5,
      1082.5
     ]
    ]
@@ -8001,23 +8101,23 @@
     381.15,
     464.08
    ],
-   "measured_sf": 5.7,
+   "measured_sf": 6.0,
    "polygon_pt": [
     [
-     368.5,
-     451.5
+     368.0,
+     451.0
     ],
     [
-     368.5,
-     465.0
+     368.0,
+     464.5
     ],
     [
-     394.0,
-     465.0
+     393.5,
+     464.5
     ],
     [
-     394.0,
-     451.5
+     393.5,
+     451.0
     ]
    ]
   },
@@ -8027,31 +8127,31 @@
     551.0,
     1118.34
    ],
-   "measured_sf": 88.1,
+   "measured_sf": 90.8,
    "polygon_pt": [
+    [
+     582.5,
+     1079.5
+    ],
     [
      521.5,
      1079.5
     ],
     [
      521.5,
-     1171.0
+     1170.5
     ],
     [
-     559.0,
-     1171.0
+     558.5,
+     1170.5
     ],
     [
      560.5,
-     1166.0
+     1165.5
     ],
     [
-     583.0,
-     1166.0
-    ],
-    [
-     583.0,
-     1079.5
+     582.5,
+     1165.5
     ]
    ]
   },
@@ -8061,7 +8161,7 @@
     212.33,
     1138.0
    ],
-   "measured_sf": 70.3,
+   "measured_sf": 72.4,
    "polygon_pt": [
     [
      174.5,
@@ -8069,30 +8169,30 @@
     ],
     [
      174.5,
-     1157.0
+     1156.5
     ],
     [
      177.5,
-     1162.0
+     1161.5
     ],
     [
      189.5,
-     1169.0
+     1168.5
+    ],
+    [
+     242.5,
+     1168.5
     ],
     [
      243.0,
-     1169.0
+     1163.0
     ],
     [
-     243.5,
-     1164.0
+     248.5,
+     1163.0
     ],
     [
-     249.0,
-     1164.0
-    ],
-    [
-     249.0,
+     248.5,
      1108.5
     ]
    ]
@@ -8103,7 +8203,7 @@
     569.34,
     639.67
    ],
-   "measured_sf": 64.8,
+   "measured_sf": 66.7,
    "polygon_pt": [
     [
      549.5,
@@ -8111,14 +8211,14 @@
     ],
     [
      549.5,
-     680.0
+     679.5
     ],
     [
-     596.0,
-     680.0
+     595.5,
+     679.5
     ],
     [
-     596.0,
+     595.5,
      593.5
     ]
    ]
@@ -8129,23 +8229,23 @@
     118.0,
     1033.66
    ],
-   "measured_sf": 3.5,
+   "measured_sf": 3.6,
    "polygon_pt": [
     [
      118.5,
-     1030.5
+     1030.0
     ],
     [
      118.5,
-     1044.0
+     1043.5
     ],
     [
-     134.0,
-     1044.0
+     133.5,
+     1043.5
     ],
     [
-     134.0,
-     1030.5
+     133.5,
+     1030.0
     ]
    ]
   },
@@ -8155,7 +8255,7 @@
     817.53,
     799.0
    ],
-   "measured_sf": 23.0,
+   "measured_sf": 23.6,
    "polygon_pt": [
     [
      796.5,
@@ -8163,19 +8263,19 @@
     ],
     [
      796.5,
-     810.0
+     809.5
     ],
     [
-     833.0,
-     810.0
+     832.5,
+     809.5
     ],
     [
-     833.0,
-     782.0
+     832.5,
+     781.5
     ],
     [
-     819.5,
-     768.5
+     819.0,
+     768.0
     ]
    ]
   },
@@ -8185,34 +8285,34 @@
     753.34,
     1045.33
    ],
-   "measured_sf": 14.8,
+   "measured_sf": 15.3,
    "polygon_pt": [
     [
-     752.5,
+     752.0,
      1031.5
     ],
     [
-     752.5,
-     1055.5
+     752.0,
+     1054.5
     ],
     [
-     764.0,
-     1071.0
+     763.5,
+     1070.5
     ],
     [
-     783.0,
-     1072.0
+     782.5,
+     1071.5
     ],
     [
-     783.0,
-     1044.5
-    ],
-    [
-     766.5,
-     1044.5
+     782.5,
+     1044.0
     ],
     [
      766.0,
+     1044.5
+    ],
+    [
+     765.5,
      1031.5
     ]
    ]
@@ -8223,7 +8323,7 @@
     799.34,
     392.67
    ],
-   "measured_sf": 20.4,
+   "measured_sf": 20.6,
    "polygon_pt": [
     [
      778.5,
@@ -8231,22 +8331,22 @@
     ],
     [
      778.5,
-     405.0
+     404.5
     ],
     [
-     816.0,
-     406.0
+     815.5,
+     405.5
     ],
     [
-     816.0,
+     815.5,
      378.5
     ],
     [
-     811.0,
+     810.5,
      377.0
     ],
     [
-     811.0,
+     810.5,
      371.5
     ]
    ]
@@ -8257,22 +8357,22 @@
     414.0,
     567.34
    ],
-   "measured_sf": 10.9,
+   "measured_sf": 11.1,
    "polygon_pt": [
     [
-     398.5,
+     398.0,
      547.5
     ],
     [
-     398.5,
-     577.0
+     398.0,
+     576.5
     ],
     [
-     421.0,
-     577.0
+     420.5,
+     576.5
     ],
     [
-     421.0,
+     420.5,
      548.5
     ]
    ]
@@ -8283,30 +8383,30 @@
     817.29,
     858.66
    ],
-   "measured_sf": 30.6,
+   "measured_sf": 31.2,
    "polygon_pt": [
     [
      796.5,
      841.5
     ],
     [
-     797.5,
-     894.0
+     797.0,
+     893.5
     ],
     [
-     817.5,
-     894.0
+     817.0,
+     893.5
     ],
     [
      831.5,
-     879.5
+     879.0
     ],
     [
-     836.0,
-     879.5
+     835.5,
+     879.0
     ],
     [
-     836.0,
+     835.5,
      843.5
     ]
    ]
@@ -8317,19 +8417,19 @@
     487.0,
     468.34
    ],
-   "measured_sf": 19.3,
+   "measured_sf": 18.7,
    "polygon_pt": [
     [
      479.5,
-     452.5
+     452.0
     ],
     [
      479.5,
-     475.5
+     474.5
     ],
     [
-     503.5,
-     476.5
+     503.0,
+     476.0
     ],
     [
      479.5,
@@ -8337,35 +8437,27 @@
     ],
     [
      479.5,
-     488.0
+     487.5
     ],
     [
-     513.5,
-     488.0
+     513.0,
+     487.5
     ],
     [
-     511.0,
-     470.0
+     510.5,
+     469.5
     ],
     [
-     522.0,
-     473.0
+     515.0,
+     468.0
     ],
     [
-     522.0,
-     465.5
+     515.0,
+     460.0
     ],
     [
-     516.5,
-     465.5
-    ],
-    [
-     516.0,
-     461.0
-    ],
-    [
-     504.5,
-     452.5
+     504.0,
+     452.0
     ]
    ]
   },
@@ -8375,23 +8467,31 @@
     472.0,
     567.34
    ],
-   "measured_sf": 3.2,
+   "measured_sf": 12.5,
    "polygon_pt": [
     [
-     466.5,
-     560.5
+     475.5,
+     551.0
     ],
     [
-     466.5,
-     585.0
+     475.0,
+     584.5
     ],
     [
-     474.0,
-     585.0
+     491.5,
+     584.5
     ],
     [
-     474.0,
-     560.5
+     500.5,
+     575.5
+    ],
+    [
+     500.5,
+     567.5
+    ],
+    [
+     493.0,
+     551.5
     ]
    ]
   },
@@ -8401,23 +8501,23 @@
     331.66,
     754.0
    ],
-   "measured_sf": 4.3,
+   "measured_sf": 4.5,
    "polygon_pt": [
     [
-     319.5,
-     750.5
+     319.0,
+     750.0
     ],
     [
-     319.5,
-     771.0
+     319.0,
+     770.5
     ],
     [
-     332.0,
-     771.0
+     331.5,
+     770.5
     ],
     [
-     332.0,
-     750.5
+     331.5,
+     750.0
     ]
    ]
   },
@@ -8427,7 +8527,7 @@
     759.24,
     787.0
    ],
-   "measured_sf": 27.2,
+   "measured_sf": 27.7,
    "polygon_pt": [
     [
      741.5,
@@ -8435,18 +8535,18 @@
     ],
     [
      740.5,
-     806.0
+     805.5
     ],
     [
-     773.0,
-     807.0
+     772.5,
+     806.5
     ],
     [
-     777.0,
-     804.0
+     776.5,
+     803.5
     ],
     [
-     777.0,
+     776.5,
      761.5
     ]
    ]
@@ -8468,21 +8568,21 @@
  ],
  "windows_from": {
   "method": null,
-  "samples": 1015,
+  "samples": 1039,
   "windows_found": false,
   "ink": {
-   "threshold_ft": 0.933,
-   "low_ft": 0.694,
-   "high_ft": 1.178,
-   "low_share": 0.796,
-   "ratio": 0.589
+   "threshold_ft": 0.983,
+   "low_ft": 0.719,
+   "high_ft": 1.254,
+   "low_share": 0.806,
+   "ratio": 0.574
   },
   "solid": {
-   "threshold_ft": 1.69,
-   "low_ft": 1.17,
-   "high_ft": 2.199,
-   "low_share": 0.502,
-   "ratio": 0.532
+   "threshold_ft": 2.039,
+   "low_ft": 1.608,
+   "high_ft": 2.48,
+   "low_share": 0.375,
+   "ratio": 0.648
   }
  },
  "params": {

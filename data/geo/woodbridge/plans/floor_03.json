@@ -2110,7 +2110,7 @@
    "label_sf": 111,
    "label_center_pt": [
     502.0,
-    633.56
+    634.34
    ],
    "measured_sf": 104.7,
    "area_error_pct": -5.7,
@@ -2453,11 +2453,11 @@
   },
   {
    "room": "3L",
-   "type": null,
+   "type": "DBL",
    "label_sf": 238,
    "label_center_pt": [
-    891.16,
-    611.17
+    890.06,
+    612.67
    ],
    "measured_sf": 279.8,
    "area_error_pct": 17.6,
@@ -3772,12 +3772,12 @@
    ]
   },
   {
-   "room": "3J-2",
-   "type": null,
+   "room": "3J-BR",
+   "type": "BR",
    "label_sf": 128,
    "label_center_pt": [
-    782.84,
-    1126.58
+    782.67,
+    1128.17
    ],
    "measured_sf": 138.4,
    "area_error_pct": 8.2,
@@ -6102,12 +6102,12 @@
    ]
   },
   {
-   "room": "3B-2",
-   "type": null,
+   "room": "3B-BR",
+   "type": "BR",
    "label_sf": 166,
    "label_center_pt": [
     509.33,
-    394.5
+    395.44
    ],
    "measured_sf": 159.0,
    "area_error_pct": -4.2,
@@ -7492,11 +7492,11 @@
    "ratio": 0.193
   },
   "solid": {
-   "threshold_ft": 1.704,
-   "low_ft": 1.187,
-   "high_ft": 2.326,
-   "low_share": 0.647,
-   "ratio": 0.51
+   "threshold_ft": 1.959,
+   "low_ft": 1.473,
+   "high_ft": 2.452,
+   "low_share": 0.367,
+   "ratio": 0.601
   }
  },
  "params": {

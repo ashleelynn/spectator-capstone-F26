@@ -3673,12 +3673,12 @@
    ]
   },
   {
-   "room": "4D-2",
-   "type": null,
+   "room": "4D-BR",
+   "type": "BR",
    "label_sf": 111,
    "label_center_pt": [
-    498.67,
-    620.5
+    498.44,
+    622.44
    ],
    "measured_sf": 101.8,
    "area_error_pct": -8.3,
@@ -5301,12 +5301,12 @@
    ]
   },
   {
-   "room": "4E-2",
-   "type": null,
+   "room": "4E-BR",
+   "type": "BR",
    "label_sf": 115,
    "label_center_pt": [
-    404.16,
-    628.16
+    404.0,
+    630.33
    ],
    "measured_sf": 100.1,
    "area_error_pct": -12.9,
@@ -8704,11 +8704,11 @@
    "ratio": 0.208
   },
   "solid": {
-   "threshold_ft": 1.642,
-   "low_ft": 1.069,
-   "high_ft": 2.205,
-   "low_share": 0.44,
-   "ratio": 0.485
+   "threshold_ft": 1.891,
+   "low_ft": 1.477,
+   "high_ft": 2.374,
+   "low_share": 0.361,
+   "ratio": 0.622
   }
  },
  "params": {

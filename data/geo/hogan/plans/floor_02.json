@@ -6787,11 +6787,11 @@
    "ratio": 0.291
   },
   "solid": {
-   "threshold_ft": 2.265,
-   "low_ft": 1.299,
-   "high_ft": 3.304,
-   "low_share": 0.581,
-   "ratio": 0.393
+   "threshold_ft": 2.624,
+   "low_ft": 1.86,
+   "high_ft": 3.407,
+   "low_share": 0.427,
+   "ratio": 0.546
   }
  },
  "params": {

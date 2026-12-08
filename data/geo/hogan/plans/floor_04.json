@@ -3161,8 +3161,8 @@
    "type": "SNGL",
    "label_sf": 137,
    "label_center_pt": [
-    267.0,
-    407.0
+    266.33,
+    407.78
    ],
    "measured_sf": 137.0,
    "area_error_pct": 0.0,
@@ -6620,11 +6620,11 @@
    "ratio": 0.311
   },
   "solid": {
-   "threshold_ft": 2.106,
-   "low_ft": 1.257,
-   "high_ft": 3.207,
-   "low_share": 0.605,
-   "ratio": 0.392
+   "threshold_ft": 2.628,
+   "low_ft": 1.949,
+   "high_ft": 3.324,
+   "low_share": 0.422,
+   "ratio": 0.586
   }
  },
  "params": {

@@ -669,8 +669,8 @@
    "type": "SNGL",
    "label_sf": 135,
    "label_center_pt": [
-    643.61,
-    1157.06
+    646.33,
+    1159.64
    ],
    "measured_sf": 135.0,
    "area_error_pct": 0.0,
@@ -7534,11 +7534,11 @@
   },
   {
    "room": "1220E",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 129,
    "label_center_pt": [
-    645.5,
-    205.5
+    647.33,
+    206.66
    ],
    "measured_sf": 128.2,
    "area_error_pct": -0.6,
@@ -7870,14 +7870,14 @@
   },
   {
    "room": "1202",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 149,
    "label_center_pt": [
-    643.58,
-    1368.5
+    645.44,
+    1371.43
    ],
-   "measured_sf": 136.1,
-   "area_error_pct": -8.7,
+   "measured_sf": 145.5,
+   "area_error_pct": -2.3,
    "status": "ok",
    "polygon_pt": [
     [
@@ -7905,16 +7905,16 @@
      1389.0
     ],
     [
-     665.0,
+     679.0,
      1389.0
     ],
     [
-     665.0,
+     679.0,
      1372.5
     ],
     [
      682.0,
-     1371.0
+     1372.0
     ],
     [
      682.0,
@@ -8018,10 +8018,10 @@
       1389.0
      ],
      "b_pt": [
-      665.0,
+      679.0,
       1389.0
      ],
-     "length_ft": 9.72,
+     "length_ft": 12.41,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -8031,11 +8031,11 @@
     },
     {
      "a_pt": [
-      665.0,
+      679.0,
       1389.0
      ],
      "b_pt": [
-      665.0,
+      679.0,
       1372.5
      ],
      "length_ft": 3.18,
@@ -8048,31 +8048,31 @@
     },
     {
      "a_pt": [
-      665.0,
+      679.0,
       1372.5
      ],
      "b_pt": [
       682.0,
-      1371.0
+      1372.0
      ],
-     "length_ft": 3.28,
+     "length_ft": 0.59,
      "exterior": false,
      "outward_normal_plan": [
-      0.0879,
-      0.9961
+      0.0,
+      0.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
       682.0,
-      1371.0
+      1372.0
      ],
      "b_pt": [
       682.0,
       1339.5
      ],
-     "length_ft": 6.06,
+     "length_ft": 6.25,
      "exterior": false,
      "outward_normal_plan": [
       1.0,
@@ -8141,10 +8141,10 @@
   },
   "solid": {
    "threshold_ft": 1.537,
-   "low_ft": 1.335,
-   "high_ft": 1.822,
-   "low_share": 0.378,
-   "ratio": 0.733
+   "low_ft": 1.337,
+   "high_ft": 1.821,
+   "low_share": 0.381,
+   "ratio": 0.734
   }
  },
  "params": {

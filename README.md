@@ -83,21 +83,21 @@ flowchart LR
 
 ## Halls covered
 
-Room data has been built for 16 undergraduate halls, 3,795 rooms in all, and the web app shows every one of them: pick the hall from the Hall menu. The data is in [`web/public/data/`](web/public/data).
+Room data has been built for 16 undergraduate halls, 3,797 rooms in all, and the web app shows every one of them: pick the hall from the Hall menu. The data is in [`web/public/data/`](web/public/data).
 
 Broadway's plans are vector PDFs. The other 15 halls have low-resolution line drawings, so their rooms are rougher:
 
-- **Windows.** Where a plan shows no windows for a room (532 rooms, including all of Watt and 47 Claremont), one window is assumed in the middle of the room's longest outside wall. The app draws it, tags it **Assumed**, and bases the sun estimate on it. 78 rooms have no window at all in the data.
+- **Windows.** A window is read where the plan draws an opening in the outside wall, and is as wide as that opening. Where a plan shows no windows for a room (944 rooms, including all of Watt, 47 Claremont and Carman, whose plans draw the outside wall as one unbroken line), one window is assumed in the middle of the room's longest outside wall. The app draws it, tags it **Assumed**, and bases the sun estimate on it. 102 rooms have no window at all in the data. Fireplaces, radiators and other boxes drawn against a wall are not recorded.
 - **Doors.** No entry door was found on the plan for about 1,100 rooms. The app says so and skips the walkway check there.
-- **Outlines.** About 630 rooms are flagged because their traced area differs from the printed area by more than 10%, or because the outline ran into a neighbouring room. The app shows the flag above the room's facts.
-- **Room types.** About 320 numbered rooms have no type on the plan. Some are shared spaces such as lounges.
+- **Outlines.** About 690 rooms are flagged because their traced area differs from the printed area by more than 10%, or because the outline ran into a neighbouring room. The app shows the flag above the room's facts.
+- **Room types.** 80 numbered rooms have no type in the data. About 45 of them have none on the plan, or one that is not a kind of bedroom (storage, hotel rooms, a study room), or are greyed out. The reader could not make out the rest: labels printed sideways (McBain floor 1), type and area printed over each other, or the type printed beside the number (Wallach).
 
 | Hall | Rooms | Hall | Rooms |
 | --- | ---: | --- | ---: |
 | Broadway Hall | 336 | McBain Hall | 224 |
 | Carman Hall | 299 | River Hall | 127 |
-| 47 Claremont | 96 | Ruggles Hall | 134 |
-| East Campus | 658 | Schapiro Hall | 325 |
+| 47 Claremont | 96 | Ruggles Hall | 135 |
+| East Campus | 659 | Schapiro Hall | 325 |
 | Furnald Hall | 206 | Wallach Hall | 176 |
 | Harmony Hall | 88 | Watt Hall | 122 |
 | Hogan Hall | 116 | Wien Hall | 309 |

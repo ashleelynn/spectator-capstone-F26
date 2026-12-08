@@ -5216,11 +5216,11 @@
    "ratio": 0.084
   },
   "solid": {
-   "threshold_ft": 1.048,
-   "low_ft": 0.519,
-   "high_ft": 1.581,
-   "low_share": 0.807,
-   "ratio": 0.328
+   "threshold_ft": 1.151,
+   "low_ft": 0.542,
+   "high_ft": 1.771,
+   "low_share": 0.486,
+   "ratio": 0.306
   }
  },
  "params": {

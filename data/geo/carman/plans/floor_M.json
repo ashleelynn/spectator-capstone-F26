@@ -596,12 +596,7 @@
       1.0,
       0.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       8.05
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -669,12 +664,7 @@
       -0.0039,
       -1.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       7.55
-      ]
-     ]
+     "windows_ft": []
     }
    ]
   }
@@ -933,23 +923,9 @@
   }
  ],
  "windows_from": {
-  "method": "solid",
+  "method": null,
   "samples": 99,
-  "windows_found": true,
-  "ink": {
-   "threshold_ft": 0.362,
-   "low_ft": 0.244,
-   "high_ft": 0.582,
-   "low_share": 0.737,
-   "ratio": 0.42
-  },
-  "solid": {
-   "threshold_ft": 1.07,
-   "low_ft": 0.822,
-   "high_ft": 2.3,
-   "low_share": 0.606,
-   "ratio": 0.357
-  }
+  "windows_found": false
  },
  "params": {
   "door_gap_ft": 4.0,

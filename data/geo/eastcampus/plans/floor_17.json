@@ -952,14 +952,14 @@
   },
   {
    "room": "1816C",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 135,
    "label_center_pt": [
-    645.0,
-    527.5
+    646.78,
+    530.67
    ],
-   "measured_sf": 139.6,
-   "area_error_pct": 3.4,
+   "measured_sf": 141.3,
+   "area_error_pct": 4.7,
    "status": "ok",
    "polygon_pt": [
     [
@@ -979,12 +979,12 @@
      554.0
     ],
     [
-     662.0,
+     677.0,
      554.0
     ],
     [
-     662.5,
-     551.0
+     677.0,
+     551.5
     ],
     [
      681.0,
@@ -1058,10 +1058,10 @@
       554.0
      ],
      "b_pt": [
-      662.0,
+      677.0,
       554.0
      ],
-     "length_ft": 5.72,
+     "length_ft": 8.62,
      "exterior": false,
      "outward_normal_plan": [
       -0.0,
@@ -1071,14 +1071,14 @@
     },
     {
      "a_pt": [
-      662.0,
+      677.0,
       554.0
      ],
      "b_pt": [
-      662.5,
-      551.0
+      677.0,
+      551.5
      ],
-     "length_ft": 0.59,
+     "length_ft": 0.48,
      "exterior": false,
      "outward_normal_plan": [
       0.0,
@@ -1088,18 +1088,18 @@
     },
     {
      "a_pt": [
-      662.5,
-      551.0
+      677.0,
+      551.5
      ],
      "b_pt": [
       681.0,
       550.0
      ],
-     "length_ft": 3.59,
+     "length_ft": 0.83,
      "exterior": false,
      "outward_normal_plan": [
-      0.054,
-      0.9985
+      0.0,
+      0.0
      ],
      "windows_ft": []
     },
@@ -1456,11 +1456,11 @@
   },
   {
    "room": "1802A",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 138,
    "label_center_pt": [
-    811.38,
-    1210.41
+    813.19,
+    1213.21
    ],
    "measured_sf": 126.8,
    "area_error_pct": -8.1,
@@ -7595,11 +7595,11 @@
   },
   {
    "room": "1802C",
-   "type": "SNG",
+   "type": "SNGL",
    "label_sf": 149,
    "label_center_pt": [
-    640.59,
-    1373.73
+    647.74,
+    1374.91
    ],
    "measured_sf": 151.3,
    "area_error_pct": 1.5,
@@ -8019,8 +8019,8 @@
    "threshold_ft": 1.547,
    "low_ft": 1.283,
    "high_ft": 1.878,
-   "low_share": 0.282,
-   "ratio": 0.683
+   "low_share": 0.281,
+   "ratio": 0.684
   }
  },
  "params": {

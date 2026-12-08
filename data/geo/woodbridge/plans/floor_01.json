@@ -2929,12 +2929,12 @@
    ]
   },
   {
-   "room": "1H-2",
-   "type": null,
+   "room": "1H-BR",
+   "type": "BR",
    "label_sf": 139,
    "label_center_pt": [
-    210.33,
-    918.5
+    209.66,
+    919.67
    ],
    "measured_sf": 133.4,
    "area_error_pct": -4.0,
@@ -6273,8 +6273,8 @@
    "type": null,
    "label_sf": 299,
    "label_center_pt": [
-    315.66,
-    590.83
+    311.33,
+    588.0
    ],
    "cut": "at a doorway",
    "measured_sf": 331.1,
@@ -8079,11 +8079,11 @@
    "ratio": 0.129
   },
   "solid": {
-   "threshold_ft": 1.55,
-   "low_ft": 1.034,
-   "high_ft": 1.99,
-   "low_share": 0.37,
-   "ratio": 0.519
+   "threshold_ft": 1.678,
+   "low_ft": 1.268,
+   "high_ft": 2.19,
+   "low_share": 0.24,
+   "ratio": 0.579
   }
  },
  "params": {

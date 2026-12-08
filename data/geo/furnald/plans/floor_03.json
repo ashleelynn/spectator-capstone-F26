@@ -942,7 +942,7 @@
      ],
      "windows_ft": [
       [
-       0.3,
+       0.55,
        3.8
       ]
      ]
@@ -1957,12 +1957,7 @@
       0.9972,
       -0.0743
      ],
-     "windows_ft": [
-      [
-       2.3,
-       5.05
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -3434,7 +3429,7 @@
      ],
      "windows_ft": [
       [
-       0.3,
+       0.55,
        3.8
       ]
      ]
@@ -4505,8 +4500,8 @@
    "type": "SNG",
    "label_sf": 120,
    "label_center_pt": [
-    333.21,
-    466.06
+    333.56,
+    460.44
    ],
    "measured_sf": 107.8,
    "area_error_pct": -10.2,
@@ -7802,7 +7797,7 @@
   }
  ],
  "windows_from": {
-  "method": "ink",
+  "method": "solid",
   "samples": 937,
   "windows_found": true,
   "ink": {
@@ -7813,11 +7808,11 @@
    "ratio": 0.073
   },
   "solid": {
-   "threshold_ft": 1.397,
-   "low_ft": 0.639,
-   "high_ft": 2.218,
-   "low_share": 0.66,
-   "ratio": 0.288
+   "threshold_ft": 1.451,
+   "low_ft": 0.685,
+   "high_ft": 2.259,
+   "low_share": 0.364,
+   "ratio": 0.303
   }
  },
  "params": {

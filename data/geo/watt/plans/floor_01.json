@@ -366,8 +366,8 @@
    "type": "BR",
    "label_sf": 104,
    "label_center_pt": [
-    945.29,
-    950.78
+    943.81,
+    952.22
    ],
    "measured_sf": 102.3,
    "area_error_pct": -1.6,
@@ -1850,11 +1850,11 @@
   },
   {
    "room": "1L",
-   "type": null,
+   "type": "1BR DBL",
    "label_sf": 268,
    "label_center_pt": [
-    164.17,
-    1065.0
+    163.78,
+    1066.78
    ],
    "measured_sf": 279.6,
    "area_error_pct": 4.3,
@@ -2037,8 +2037,8 @@
    "type": "STUDIO DBL",
    "label_sf": 258,
    "label_center_pt": [
-    453.78,
-    1058.11
+    453.67,
+    1055.45
    ],
    "measured_sf": 300.8,
    "area_error_pct": 16.6,
@@ -4018,13 +4018,6 @@
    ]
   },
   {
-   "name": "IBR DBL",
-   "label_center_pt": [
-    167.5,
-    1069.17
-   ]
-  },
-  {
    "name": "KITCHEN",
    "label_center_pt": [
     885.66,
@@ -4571,11 +4564,11 @@
    "ratio": 0.626
   },
   "solid": {
-   "threshold_ft": 1.59,
-   "low_ft": 1.141,
-   "high_ft": 2.088,
-   "low_share": 0.121,
-   "ratio": 0.547
+   "threshold_ft": 1.65,
+   "low_ft": 1.198,
+   "high_ft": 2.14,
+   "low_share": 0.104,
+   "ratio": 0.56
   }
  },
  "params": {

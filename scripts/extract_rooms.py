@@ -40,7 +40,14 @@ Line-drawing images (style "lines" in halls.py: Columbia's 1042 x 1600 JPEG plan
 differ from hall to hall in line weight and colour, so darkness cannot tell a wall from
 a door swing. For these plans:
 1. Text is read by Vision OCR on enlarged, overlapping tiles (small labels are missed
-   on the whole page). A room label must start with the floor number.
+   on the whole page). A room label must start with the floor number. Under the number
+   the plans print the room's type and its area in small grey letters, two lines set so
+   close that they touch; Vision then returns one garbled line ("15St" for SNGL over
+   153 sf) or only one of the two. Where a type or an area is missing or was read with
+   little confidence, the label is read again at several enlargements: first whole, with
+   its number, and if that does not settle it, the lines under the number are cut apart
+   at their emptiest row and read one at a time. The reading most of them agree on is
+   taken (read_below). Labels printed sideways are not read.
 2. Every pixel whose brightest channel is at most IMG_LINE_MAX is line work, so
    saturated suite-border bands are see-through and dark lines under them still count.
    Flat fills (highlighted rooms) are removed, keeping lines darker than the fill.
@@ -58,11 +65,18 @@ a door swing. For these plans:
    the shared area is eroded by a door's width until the room under the label stands
    alone, then grown back. These rooms carry "cut": "at a doorway".
 4. Windows: along each exterior edge two things are measured on the way out through
-   the wall: the ink crossed, and the solid thickness (line work plus enclosed wall
-   cavities). Piers carry more ink and are thicker than glazing, so each measure
-   splits the samples into two groups (Otsu). The measure whose groups separate
-   better is used; stretches in its light or thin group are windows. Plans where
-   neither separates get no windows.
+   the wall: the ink crossed, and the solid thickness, which is everything on the way
+   that is not the room's own open space (line work and wall cavities, however wide
+   the hall draws its hollow walls). Piers carry more ink and are thicker than glazing,
+   so each measure splits the samples into two groups (Otsu). Where the light group
+   comes out as most of the outside wall, plain wall has landed in it with the glazing
+   and it is split once more (window_split). The measure whose groups separate better
+   is used; stretches in its light or thin group are windows, so a window is as long
+   as the opening drawn in the wall. A fireplace, a radiator or any other box drawn
+   inside the room against the wall only adds ink and thickness and is never a window;
+   the plans draw all of them as the same thin box, so they are not recorded as
+   fixtures either. Plans where neither measure separates, or where the light group
+   stays most of the wall, get no windows.
 """
 from __future__ import annotations
 
@@ -119,6 +133,19 @@ CUT_AREA = (0.6, 1.5)                # a room cut free must measure within this 
 CUT_MAX_SF = 450                     # ... or, without a labelled area, at most this
 HALL_SPLIT_MAX = 0.7                 # window split limit when the hall names its measure (halls.py "windows")
 MAX_WINDOW_FT = 16.0  # longer light stretches are a wall drawn thin, not a window
+LIGHT_SHARE_MAX = 0.6     # a light/thin group larger than this share of the outside wall is split again ...
+RESPLIT_MIN_SHARE = 0.1   # ... if both parts hold at least this share of the outside wall
+LIGHT_SHARE_MIN = 0.1     # a light/thin group smaller than this is odd spots rather than the windows
+OWN_SHARE = 0.1       # an open area holding at least this share of a room is part of it; less is a wall cavity
+
+REREAD_CONF = 0.5         # a type or area Vision read with less confidence than this is read again ...
+REREAD_ZOOMS = (4, 3, 6, 5, 8)  # ... from crops of the label, enlarged this much
+REREAD_TYPE_MIN = 0.6     # summed confidence a type needs from those readings to be taken
+REREAD_AREA_MIN = 0.9     # ... and an area, which must also outweigh every other area read REREAD_AREA_LEAD times
+REREAD_AREA_LEAD = 2.0
+REREAD_ENOUGH = 2.0       # no more crops are read once the type and the area both have this much
+REREAD_INK = 40           # under a number, a pixel this far (0-255) from the background colour is lettering
+REREAD_VERSION = 5        # raise to throw away cached re-readings (data/cache/ocr) when read_below() changes
 
 ROOM_NO = re.compile(r"^\d{3,4}[A-Z]?$")
 AREA = re.compile(r"^(\d{2,4})(sf)?$", re.I)
@@ -127,8 +154,12 @@ NOT_SPACE_WORDS = TYPES | {"SF"}
 LINE_TYPES = TYPES | {"SNG", "WTD", "BR", "STUDIO", "STUDIO DBL", "STUDIO SNGL", "1BR", "1BR DBL", "2BR", "2BR DBL"}
 COMMON_TYPES = {"LVNG", "LIVING"}  # numbered living rooms (East Campus): kept as spaces, not rooms
 TYPE_FIXES = {"SNGI": "SNGL", "5NGL": "SNGL", "NGL": "SNGL", "NGI": "SNGL", "SNGT": "SNGL", "SNCL": "SNGL",
-              "SNGL.": "SNGL", "SNG1": "SNGL", "DB": "DBL", "DBI": "DBL", "D8L": "DBL", "OBL": "DBL", "DBL.": "DBL"}
+              "SNGL.": "SNGL", "SNG1": "SNGL", "DB": "DBL", "DBI": "DBL", "D8L": "DBL", "OBL": "DBL", "DBL.": "DBL",
+              "DRI": "DBL", "QBL": "DBL"}
 LINE_SF = re.compile(r"^(\d{2,4})\s*[sS5][fFtT1lI|]{1,2}[.|]?$")
+OTHER_NUMBER = re.compile(r"^[A-Z]?\d{2,4}[A-Z]?(/[A-Z])?$")  # a room number of any hall, as one OCR line
+SLASHED_SF = re.compile(r"^[\d/]{2,4}\s*[sS5][fFtT1lI|]{1,2}[.|]?$")  # a thin 7 read as a slash: "1// sf"
+TEXT_JUNK = " |.,:;'\"-_*?\u2022"
 DIGIT_LETTERS = str.maketrans("10l", "IOI")
 CYRILLIC = str.maketrans("\u0410\u0412\u0421\u0415\u041d\u041a\u041c\u041e\u0420\u0422\u0425\u0417",
                          "ABCEHKMOPTX3")  # Vision sometimes answers in Cyrillic look-alikes
@@ -362,10 +393,213 @@ def cached_ocr(path: Path, gray: np.ndarray) -> list[tuple[str, float, tuple]]:
     return lines
 
 
-def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -> tuple[list[dict], list[dict], list[tuple]]:
-    """Rooms, named spaces and text boxes from OCR lines.
+def label_vote(text: str) -> tuple[str, object] | None:
+    """("type", "DBL") or ("area", 183) if the text is a room type or an area, else None."""
+    t = text.translate(CYRILLIC).strip(TEXT_JUNK)
+    t = TYPE_FIXES.get(t.upper(), t)
+    if SLASHED_SF.match(t):
+        t = t.replace("/", "7")
+    m = LINE_SF.match(t)
+    if m:
+        return "area", int(m.group(1))
+    if t.upper() in LINE_TYPES or t.upper() in COMMON_TYPES:
+        return "type", t.upper()
+    return None
+
+
+def read_below(bgr: np.ndarray, box, number: str | None = None, also=None) -> dict | None:
+    """Read the type and area printed with a room number once more.
+
+    The two lines often touch ("DBL" right on top of "183 sf", each about 12 px tall). Vision
+    then reads them as one garbled line or drops one, and which it does changes with the crop.
+    Every reading here that is a known room type or an area is a vote, weighted by Vision's
+    confidence, and the readings are made two ways:
+
+    1. The whole label, number included, at several enlargements. A type line that sits close
+       under its number is read well in this company and badly alone. Of the lines read, the
+       type and the area nearest the number count, and nothing below another room's number.
+       `also` is the box of a line already paired with the number (its area, which Wallach
+       prints to the right of the number, with the type above it): the crop takes it in.
+    2. If that does not settle both, the block of text under the number is found from its
+       rows of ink and read whole and as two halves, cut at the emptiest row near its middle.
+       Ink is whatever differs in colour from the crop's background, redrawn black on white,
+       so grey text on an orange fill and white text on a blue one read like text on paper.
+
+    Returns {"types": {text: weight}, "areas": {sf: weight}, "box": the block under the number
+    (image px) or None}, or None if nothing was read and nothing is printed under the number.
+    """
+    x0, y0, x1, y1 = box
+    h, w = y1 - y0, x1 - x0
+    H, W = bgr.shape[:2]
+    cx0, cx1 = max(0, int(x0 - 0.45 * w)), min(W, int(x1 + 0.45 * w) + 1)
+    cy0, cy1 = max(0, int(y1) - 1), min(H, int(y1 + 2.4 * h))
+    if cx1 - cx0 < 8 or cy1 - cy0 < 8:
+        return None
+    votes = {"type": {}, "area": {}}
+    best = lambda kind: max(votes[kind].values(), default=0.0)
+    settled = lambda: all(best(k) >= REREAD_ENOUGH and len(votes[k]) == 1 for k in votes)
+
+    def ocr(img, zoom):
+        big = cv2.copyMakeBorder(cv2.resize(img, None, fx=zoom, fy=zoom, interpolation=cv2.INTER_CUBIC),
+                                 30, 30, 30, 30, cv2.BORDER_CONSTANT, value=255)
+        return vision_ocr(big)
+
+    if number:
+        ax0, ay0, ax1, ay1 = cx0, max(0, int(y0) - 4), cx1, cy1
+        if also is not None:
+            ah = also[3] - also[1]
+            ax0, ay0 = max(0, min(ax0, int(also[0]) - 4)), max(0, min(ay0, int(also[1] - 1.4 * ah)))
+            ax1, ay1 = min(W, max(ax1, int(also[2]) + 6)), min(H, max(ay1, int(also[3] + 1.4 * ah)))
+        label = cv2.cvtColor(bgr[ay0:ay1, ax0:ax1], cv2.COLOR_BGR2GRAY)
+        mid = lambda ln: np.array([(ln[2][0] + ln[2][2]) / 2, (ln[2][1] + ln[2][3]) / 2])
+        for zoom in REREAD_ZOOMS:
+            lines = ocr(label, zoom)
+            own = next((ln for ln in lines if ln[0].replace(" ", "").upper() == number.upper()), None)
+            if own is None:
+                continue
+            others = [ln for ln in lines if ln is not own and ln[2][1] > own[2][3] - 2 * zoom
+                      and OTHER_NUMBER.match(ln[0].replace(" ", "")) and not label_vote(ln[0])]
+            end_y = min((ln[2][1] for ln in others), default=float("inf"))  # the next room's label starts here
+            near = {}
+            for ln in lines:
+                vote = label_vote(ln[0]) if ln is not own and mid(ln)[1] < end_y else None
+                if vote:
+                    d = float(np.hypot(*(mid(ln) - mid(own))))
+                    if vote[0] not in near or d < near[vote[0]][0]:
+                        near[vote[0]] = (d, vote[1], ln[1])
+            for kind, (_, value, conf) in near.items():
+                votes[kind][value] = votes[kind].get(value, 0.0) + conf
+            if settled():
+                break
+
+    crop = bgr[cy0:cy1, cx0:cx1].astype(int)
+    paper = np.median(crop.reshape(-1, 3), axis=0)
+    dist = np.abs(crop - paper).max(axis=2)  # how far each pixel is from the background colour
+    ink = dist > REREAD_INK
+    through = ink.mean(axis=0) > 0.9  # a wall line running down through the crop
+    ink[:, through] = False
+    dist[:, through] = 0
+    full = float(np.percentile(dist[ink], 75)) if ink.any() else 1.0
+    drawn = (255 - np.clip(dist * 255.0 / max(full, 1.0), 0, 255)).astype(np.uint8)
+    plain = cv2.cvtColor(bgr[cy0:cy1, cx0:cx1], cv2.COLOR_BGR2GRAY)  # Vision reads some labels only as they are
+    rows = ink.sum(axis=1)
+    rows[rows > 0.9 * ink.shape[1]] = 0  # a wall line running across
+    text = np.nonzero(rows)[0]
+
+    def block(top):
+        end = top
+        while end + 1 < len(rows) and end - top < 1.7 * h and (rows[end + 1] or (end + 2 < len(rows) and rows[end + 2])):
+            end += 1
+        while not rows[end]:
+            end -= 1
+        return top, end
+
+    def next_block(after, reach):
+        later = np.nonzero(rows[after:after + int(reach) + 1])[0]
+        return block(after + int(later[0])) if later.size else None
+
+    got = block(int(text[0])) if text.size and text[0] <= 0.5 * h else None
+    if got and got[1] - got[0] + 1 < 0.3 * h:  # the foot of the number itself, where its box was drawn short
+        got = next_block(got[1] + 1, 0.5 * h)
+        if got and got[1] - got[0] + 1 < 0.3 * h:
+            got = None
+    if got is None:  # nothing is printed right under the number
+        return {"types": votes["type"], "areas": {str(k): v for k, v in votes["area"].items()}, "box": None} \
+            if votes["type"] or votes["area"] else None
+    top, end = got
+    spans = [(max(0, top - 2), end + 3)]  # row ranges to read
+    if end - top + 1 >= 0.85 * h:  # two lines that touch: cut between them, a row either way as well
+        lo, hi = top + (end - top + 1) // 3, top + 2 * (end - top + 1) // 3
+        mid_row = lo + int(np.argmin(rows[lo:hi + 1]))
+        spans = [sp for m in (mid_row, mid_row - 1, mid_row + 1) for sp in ((max(0, top - 2), m + 1), (m, end + 3))] + spans
+    else:  # one line; the second may follow after a gap
+        second = next_block(end + 1, 0.4 * h)
+        if second and second[1] - second[0] + 1 >= 0.3 * h:
+            spans += [(max(0, second[0] - 2), second[1] + 3)]
+            end = second[1]
+    for zoom in () if settled() else REREAD_ZOOMS:
+        for strip in [img[a:b] for img in (drawn, plain) for a, b in spans]:
+            if min(strip.shape) < 4:
+                continue
+            for read, conf, _ in ocr(strip, zoom):
+                vote = label_vote(read)
+                if vote:
+                    votes[vote[0]][vote[1]] = votes[vote[0]].get(vote[1], 0.0) + conf
+        if best("type") >= REREAD_ENOUGH and best("area") >= REREAD_ENOUGH:
+            break
+    return {"types": {k: round(v, 2) for k, v in votes["type"].items()},
+            "areas": {str(k): round(v, 2) for k, v in votes["area"].items()},
+            "box": [cx0, cy0 + max(0, top - 2), cx1, cy0 + end + 3]}
+
+
+def settle_below(read: dict | None) -> tuple[str | None, int | None]:
+    """The type and area that the readings of read_below() agree on, or None for either."""
+    if not read:
+        return None, None
+    typ = max(read["types"], key=read["types"].get, default=None)
+    if typ and read["types"][typ] < REREAD_TYPE_MIN:
+        typ = None
+    ranked = sorted(read["areas"].items(), key=lambda kv: -kv[1])
+    sf = None
+    if ranked and ranked[0][1] >= REREAD_AREA_MIN and (len(ranked) == 1 or ranked[0][1] >= REREAD_AREA_LEAD * ranked[1][1]):
+        sf = int(ranked[0][0])
+    return typ, sf
+
+
+def lettering_box(bgr: np.ndarray, block, number) -> tuple:
+    """The part of a read_below() block that holds the letters.
+
+    The block is as wide as the strip that was read, and a wall beside the label can lie in it;
+    as a text box it would have that piece of wall erased with the lettering (Carman 403B lost
+    its outside wall, and with it the room). The letters are the columns of ink reached from
+    under the number without crossing a gap wider than the space between two words.
+    """
+    bx0, by0, bx1, by1 = (int(v) for v in block)
+    crop = bgr[by0:by1, bx0:bx1].astype(int)
+    if crop.size == 0:
+        return tuple(block)
+    ink = np.abs(crop - np.median(crop.reshape(-1, 3), axis=0)).max(axis=2) > REREAD_INK
+    cols = ink.any(axis=0) & (ink.mean(axis=0) <= 0.9)  # not a wall line running down through the block
+    gap = max(3, int(round(0.35 * (number[3] - number[1]))))
+    lo = int(np.clip(number[0] - bx0, 0, len(cols) - 1))
+    hi = int(np.clip(number[2] - bx0, lo, len(cols) - 1))
+    while (left := np.nonzero(cols[max(0, lo - gap):lo])[0]).size:
+        lo = max(0, lo - gap) + int(left[0])
+    while (right := np.nonzero(cols[hi + 1:hi + 1 + gap])[0]).size:
+        hi += 1 + int(right[-1])
+    return (bx0 + lo, by0, bx0 + hi + 1, by1)
+
+
+def below_reader(path: Path, bgr: np.ndarray):
+    """(read, save): read(box) is read_below() remembered per plan image in the OCR cache file,
+    with its box narrowed to the letters; save() writes what was newly read."""
+    cache = OCR_CACHE / path.parent.name / (path.stem + ".json")
+    saved = json.loads(cache.read_text()) if cache.exists() else {}
+    known = saved.get("below", {}) if saved.get("below_version") == REREAD_VERSION else {}
+    fresh = []
+
+    def read(box, number=None, also=None):
+        key = ",".join(str(int(round(v))) for v in box)
+        if key not in known:
+            known[key] = read_below(bgr, box, number, also)
+            fresh.append(key)
+        got = known[key]
+        return got and {**got, "box": got["box"] and lettering_box(bgr, got["box"], box)}
+
+    def save():
+        if fresh and cache.exists():
+            cache.write_text(json.dumps({**json.loads(cache.read_text()), "below": known, "below_version": REREAD_VERSION}))
+
+    return read, save
+
+
+def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None,
+                      reread=None) -> tuple[list[dict], list[dict], list[tuple], list[tuple]]:
+    """Rooms, named spaces, the boxes of the OCR lines and the boxes of the lettering read again.
 
     starts: how room labels on this drawing start, where that is not the floor number.
+    reread: function(number box, number, box of a line paired with it) -> read_below() result,
+    used where a room's type or area is missing or was read with little confidence.
     """
     pattern = cfg.get("room_no_on", {}).get(floor) or cfg.get("room_no", r"[0-9]{3,4}[A-Z]?")
     room_re = re.compile(rf"^(?:{pattern})$")
@@ -383,7 +617,7 @@ def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -
 
     items, boxes = [], []
     for text, conf, (x0, y0, x1, y1) in lines:
-        t = text.translate(CYRILLIC).strip(" |.,:;'\"-_*?\u2022")
+        t = text.translate(CYRILLIC).strip(TEXT_JUNK)
         t = TYPE_FIXES.get(t.upper(), t)
         joined = t.replace(" ", "")
         if not room_re.match(joined):  # a letter read as a digit: "51" for apartment 5I
@@ -392,11 +626,12 @@ def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -
                 joined = as_letters
             elif len(joined) >= 4 and room_re.match(joined[:-1]) and cfg.get("room_no"):
                 joined = joined[:-1]  # a door swing or symbol beside the number read as one more character
-        it = {"text": t, "cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2, "w": x1 - x0, "h": y1 - y0, "kind": None}
+        it = {"text": t, "cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2, "w": x1 - x0, "h": y1 - y0, "kind": None,
+              "conf": conf, "box": (x0, y0, x1, y1)}
         m = glued.match(t)
         if m and on_floor(m.group("no")):  # "529200 sf": the number and its area on one line
             xm = x0 + (x1 - x0) * len(m.group("no")) / len(t)
-            items.append({**it, "text": m.group("no"), "kind": "room", "cx": (x0 + xm) / 2, "w": xm - x0})
+            items.append({**it, "text": m.group("no"), "kind": "room", "cx": (x0 + xm) / 2, "w": xm - x0, "joined": True})
             items.append({**it, "kind": "sf", "sf": int(m.group("sf")), "cx": (xm + x1) / 2, "w": x1 - xm})
             boxes.append((x0, y0, x1, y1))
             continue
@@ -404,7 +639,8 @@ def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -
         kind = TYPE_FIXES.get(m.group("type").upper(), m.group("type").upper()) if m else None
         if m and on_floor(m.group("no")) and (kind in LINE_TYPES or kind in COMMON_TYPES):
             xm = x0 + (x1 - x0) * len(m.group("no")) / len(t)  # "930 DBL": the number and its type on one line
-            items.append({**it, "text": m.group("no").replace(" ", ""), "kind": "room", "cx": (x0 + xm) / 2, "w": xm - x0})
+            items.append({**it, "text": m.group("no").replace(" ", ""), "kind": "room", "cx": (x0 + xm) / 2, "w": xm - x0,
+                          "joined": True})
             items.append({**it, "text": kind, "kind": "type", "cx": (xm + x1) / 2, "w": x1 - xm})
             boxes.append((x0, y0, x1, y1))
             continue
@@ -443,6 +679,26 @@ def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -
     types = [it for it in items if it["kind"] == "type"]
     areas = [it for it in items if it["kind"] == "sf"]
     t_of, a_of = pair(numbers, types), pair(numbers, areas)
+    weak = lambda it: it is None or it["conf"] < REREAD_CONF
+    set_aside, reread_boxes = set(), []
+    for i, n in enumerate(numbers if reread else []):
+        if n.get("joined") or not (weak(t_of.get(i)) or weak(a_of.get(i))):
+            continue  # the number shares its line with the type or area, or both were read well
+        paired = a_of.get(i) or t_of.get(i)
+        read = reread(n["box"], n["text"], paired and paired["box"])
+        typ, sf = settle_below(read)
+        under = {"cx": n["cx"], "cy": n["cy"] + n["h"], "w": n["w"], "h": n["h"], "conf": 1.0,
+                 "box": tuple(read["box"]) if read and read["box"] else n["box"]}
+        used = False
+        if typ and weak(t_of.get(i)):
+            set_aside.add(id(t_of.get(i)))
+            t_of[i], used = {**under, "text": typ, "kind": "type"}, True
+        if sf and weak(a_of.get(i)):
+            set_aside.add(id(a_of.get(i)))
+            a_of[i], used = {**under, "text": f"{sf} sf", "kind": "sf", "sf": sf}, True
+        if used and read["box"]:  # only then is the block known to be lettering (Schapiro 407A/B: walls under the number)
+            reread_boxes.append(tuple(read["box"]))
+    in_reread = lambda it: any(b[0] <= it["cx"] <= b[2] and b[1] <= it["cy"] <= b[3] for b in reread_boxes)
     rooms, spaces = [], []
     for i, n in enumerate(numbers):
         typ, sf = t_of.get(i), a_of.get(i)
@@ -452,10 +708,12 @@ def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -
         if typ and typ["text"] in COMMON_TYPES:
             spaces.append({"name": f"{n['text']} {typ['text']}", "center": center})
         else:
+            box = np.array([it["box"] for it in parts])
             rooms.append({"room": n["text"], "type": typ["text"] if typ else None,
-                          "label_sf": sf["sf"] if sf else None, "center": center})
-    taken_t = {id(v) for v in t_of.values()}
-    taken_a = {id(v) for v in a_of.values()}
+                          "label_sf": sf["sf"] if sf else None, "center": center,
+                          "block": (*box[:, :2].min(axis=0), *box[:, 2:].max(axis=0))})  # the whole label
+    taken_t = {id(v) for v in t_of.values()} | set_aside
+    taken_a = {id(v) for v in a_of.values()} | set_aside
     loose = [t for t in types if id(t) not in taken_t and t["text"] in cfg.get("unnumbered", [])]
     a_loose = pair(loose, [a for a in areas if id(a) not in taken_a])
     for i, t in enumerate(loose):  # a bedroom labelled only "BR 123 sf": name it after the nearest label
@@ -475,19 +733,25 @@ def parse_line_labels(lines, cfg: dict, floor: str, starts: str | None = None) -
         again[r["room"]] = again.get(r["room"], 0) + 1
         if again[r["room"]] > 1:
             r["room"] = f"{r['room']}{again[r['room']]}"
-    spaces += [{"name": it["text"], "center": (it["cx"], it["cy"])} for it in items if it["kind"] == "name"]
-    return rooms, spaces, boxes
+    spaces += [{"name": it["text"], "center": (it["cx"], it["cy"])} for it in items
+               if it["kind"] == "name" and not in_reread(it)]  # not a garbled reading of a label's own lines
+    return rooms, spaces, boxes, reread_boxes
 
 
-def drop_text_mostly(mask, boxes, pad=3, share=0.7) -> np.ndarray:
-    """Remove marks that lie mostly inside text boxes (glyphs often poke out of a tight box)."""
+def drop_text_mostly(mask, boxes, pad=3, share=0.7, tallest=None) -> np.ndarray:
+    """Remove marks that lie mostly inside text boxes (glyphs often poke out of a tight box).
+
+    tallest: marks taller than this (px) stay; they are not letters.
+    """
     inside = np.zeros_like(mask)
     for x0, y0, x1, y1 in boxes:
         cv2.rectangle(inside, (int(x0) - pad, int(y0) - pad), (int(x1) + pad, int(y1) + pad), 1, cv2.FILLED)
-    n, lab = cv2.connectedComponents(mask, connectivity=8)
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
     total = np.bincount(lab.ravel(), minlength=n)
     within = np.bincount(lab.ravel(), weights=inside.ravel(), minlength=n)
     keep = within < share * np.maximum(total, 1)
+    if tallest is not None:
+        keep |= stats[:, cv2.CC_STAT_HEIGHT] > tallest
     keep[0] = False
     return keep[lab].astype(np.uint8)
 
@@ -518,13 +782,15 @@ def load_line_image(path: Path, cfg: dict, floor: str, sheet: dict | None = None
         raise RuntimeError(f"cannot read image {path}")
     gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
     lines = cached_ocr(path, gray)
+    reread, save_reread = below_reader(path, bgr.copy())
     if sheet.get("crop"):
         x0, x1 = (int(round(v * bgr.shape[1])) for v in sheet["crop"])
         bgr[:, :x0] = 255
         bgr[:, x1:] = 255
         lines = [ln for ln in lines if x0 <= (ln[2][0] + ln[2][2]) / 2 < x1]
     value = bgr.max(axis=2)  # brightest channel: bright colours read as paper, dark lines stay dark
-    rooms, spaces, boxes = parse_line_labels(lines, cfg, floor, sheet.get("prefix"))
+    rooms, spaces, boxes, reread_boxes = parse_line_labels(lines, cfg, floor, sheet.get("prefix"), reread)
+    save_reread()
     marks = (value <= IMG_LINE_MAX).astype(np.uint8)
     if cfg.get("opaque_bands"):  # coloured suite borders painted over the wall lines stand in for them
         spread = bgr.max(axis=2).astype(int) - bgr.min(axis=2)
@@ -545,7 +811,13 @@ def load_line_image(path: Path, cfg: dict, floor: str, sheet: dict | None = None
             fills[y:y + h, x:x + w][region] = 1
     # where a fill is painted over the walls around it (greyed-out rooms), its edge stands in for them
     fill_edge = fills & (1 - cv2.erode(fills, np.ones((3, 3), np.uint8)))
-    marks = drop_text_on_lines(drop_text_mostly(marks, boxes), boxes)
+    # A box of lettering read again is found from its ink, not by Vision, and can take in a piece
+    # of wall under or beside the label (East Campus H1005D, on a blue fill): there only whole
+    # marks are removed, never what is inside the box of a longer line.
+    # (Schapiro 407A/B: a wall corner under the number; the small letters are half a number tall.)
+    small = 0.8 * float(np.median([r["block"][3] - r["block"][1] for r in rooms if "block" in r] or [0])) / 2
+    marks = drop_text_mostly(drop_text_mostly(marks, boxes), reread_boxes, tallest=small or None)
+    marks = drop_text_on_lines(marks, boxes)
     faint = ((value > IMG_LINE_MAX) & (value <= IMG_FAINT_MAX)).astype(np.uint8)
     for x0, y0, x1, y1 in boxes:  # the soft edges of lettering
         faint[max(0, int(y0) - 3):int(y1) + 4, max(0, int(x0) - 3):int(x1) + 4] = 0
@@ -610,11 +882,12 @@ def door_seals(swings: np.ndarray, ppf: float) -> np.ndarray:
 
 
 # ---------------------------------------------------------------- geometry helpers
-def building_mask(thick, thin, label_px, blocks=False, fill_edge=None) -> np.ndarray:
+def building_mask(thick, thin, label_px, blocks=False, fill_edge=None, lettering=()) -> np.ndarray:
     """Filled outer contour of the dark-stroke network that encloses the labels.
 
     blocks: if no single network encloses the labels (a plan drawn as separate blocks),
     take the smallest networks that together do.
+    lettering: boxes (x0, y0, x1, y1 in raster px) of the room labels, which are indoors.
     fill_edge: edges of flat fills, tried as extra line work if nothing else gives an outline:
     greyed-out rooms hide the outer wall they touch (East Campus high-rise floor 6).
     """
@@ -623,7 +896,7 @@ def building_mask(thick, thin, label_px, blocks=False, fill_edge=None) -> np.nda
         tries.append((thin | fill_edge, blocks))
     for lines, as_blocks in tries:
         try:
-            best = outline_of(thick, lines, label_px, as_blocks)
+            best = outline_of(thick, lines, label_px, as_blocks, lettering)
         except RuntimeError:
             continue
         return seal_necks(best) if blocks else best
@@ -656,7 +929,7 @@ def seal_necks(filled: np.ndarray) -> np.ndarray:
     return out | (closed & cv2.dilate(pockets, k))
 
 
-def outline_of(thick, thin, label_px, blocks) -> np.ndarray:
+def outline_of(thick, thin, label_px, blocks, lettering=()) -> np.ndarray:
     dark = cv2.dilate(thick | thin, np.ones((3, 3), np.uint8))
     n, lab, stats, _ = cv2.connectedComponentsWithStats(dark, connectivity=8)
     best, best_area, parts = None, None, []
@@ -685,7 +958,12 @@ def outline_of(thick, thin, label_px, blocks) -> np.ndarray:
     if best is None and blocks:
         # Open outline (windows drawn without glazing): the outside is what a disc too big for
         # a window can reach from the page edge. Notches narrower than the disc count as inside.
-        reach = (cv2.distanceTransform(1 - dark, cv2.DIST_L2, 5) >= OUTLINE_GAP_PX).astype(np.uint8)
+        # A room's label stops the disc like a wall, so a room whose outside wall is hidden (under
+        # a suite band: Ruggles 116) is entered only as far as its label and keeps the label indoors.
+        shut = dark.copy()
+        for x0, y0, x1, y1 in lettering:
+            shut[max(0, int(y0)):int(y1) + 1, max(0, int(x0)):int(x1) + 1] = 1
+        reach = (cv2.distanceTransform(1 - shut, cv2.DIST_L2, 5) >= OUTLINE_GAP_PX).astype(np.uint8)
         n, lab = cv2.connectedComponents(reach, connectivity=8)
         edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
         core = np.isin(lab, edge[edge > 0]).astype(np.uint8)
@@ -805,12 +1083,15 @@ def contour_polygon(mask, eps_px) -> np.ndarray | None:
 
 
 # ---------------------------------------------------------------- windows
-def edge_survey(poly, room_mask, interior, thick, thin, ppf, value=None, solid=None):
+def edge_survey(poly, room_mask, interior, thick, thin, ppf, value=None, open_lab=None, own=()):
     """Classify each edge of a room polygon as exterior or not, and find windows.
 
-    value, solid: brightness image and solid-wall mask of a line drawing. If given,
-    windows are left for find_line_windows() and each edge records, at every sample,
-    the ink crossed and the solid thickness passed on the way out.
+    value, open_lab, own: brightness image of a line drawing, its open areas (labelled,
+    0 = line work) and the labels of the open area this room is part of. If given, windows
+    are left for find_line_windows() and each edge records, at every sample, the ink
+    crossed and the wall thickness passed on the way out. Wall is everything that is not
+    the room's own open space: line work, and any cavity closed off from the room, however
+    wide (a wall drawn hollow as two lines, a pier drawn as a box, a flue).
     """
     H, W = interior.shape
     ext_px, step = (EXT_WALL_FT if value is None else EXT_WALL_LINES_FT) * ppf, max(1.0, 0.25 * ppf)
@@ -842,7 +1123,7 @@ def edge_survey(poly, room_mask, interior, thick, thin, ppf, value=None, solid=N
                 saw_thin |= bool(thin[y, x])
                 if value is not None:
                     ink += 255.0 - value[y, x]
-                    deep += int(solid[y, x])
+                    deep += int(open_lab[y, x] not in own)
             ext_hits.append(reached)
             win.append(reached and saw_thin and not saw_thick)
             inks.append(ink / 255.0 / ppf)  # feet of solid black
@@ -871,6 +1152,18 @@ def edge_survey(poly, room_mask, interior, thick, thin, ppf, value=None, solid=N
         edges.append({"a": a, "b": b, "length_px": length, "exterior": exterior,
                       "normal": nrm, "windows": runs})
     return edges
+
+
+def own_open_areas(open_lab, room) -> set[int]:
+    """Labels of the open areas a room is made of: the largest under it, and any other that
+    holds at least OWN_SHARE of it (a room drawn with a line across it). Smaller ones are the
+    space behind a door swing, a closet, or a wall cavity the room's area strays into."""
+    ids, counts = np.unique(open_lab[room], return_counts=True)
+    counts = counts[ids > 0]
+    ids = ids[ids > 0]
+    if not ids.size:
+        return set()
+    return {int(i) for i, n in zip(ids, counts) if n == counts.max() or n >= OWN_SHARE * counts.sum()}
 
 
 def window_runs(ts, win, ppf, step) -> list[list[float]]:
@@ -903,6 +1196,26 @@ def split_two(vals: np.ndarray) -> dict:
             "low_share": round(float(low.size / vals.size), 3), "ratio": round(ratio, 3)}
 
 
+def window_split(vals: np.ndarray) -> dict:
+    """split_two(), with the light/thin group split once more where it is too large.
+
+    Otsu's split follows the heaviest readings. Where window jambs, corners and chimney
+    breasts make up one group, plain wall and glazing land together in the other, and whole
+    walls read as windows (Ruggles: glazing 0.1 ft of ink, wall 0.35, jambs over 1). A light
+    group above LIGHT_SHARE_MAX of the outside wall is therefore split again, and if it falls
+    into two clear groups itself, the lighter one is the windows.
+    """
+    info = split_two(vals)
+    if info["ratio"] >= 1 or info["low_share"] <= LIGHT_SHARE_MAX:
+        return info
+    light = vals[vals <= info["threshold_ft"]]
+    again = split_two(light)
+    shares = again["low_share"] * info["low_share"], (1 - again["low_share"]) * info["low_share"]
+    if again["ratio"] > INK_SPLIT_MAX or min(shares) < RESPLIT_MIN_SHARE:
+        return info
+    return {**again, "low_share": round(shares[0], 3), "split_again_below_ft": info["threshold_ft"]}
+
+
 def find_line_windows(edges: list[dict], ppf: float, prefer: str | None = None) -> dict:
     """Mark windows on the exterior edges of a line drawing from the wall's ink and thickness.
 
@@ -915,14 +1228,18 @@ def find_line_windows(edges: list[dict], ppf: float, prefer: str | None = None) 
     if n < 40 or prefer == "none":  # "none": this hall's plans do not draw windows in a way either measure reads
         return info
     for key in ("ink", "solid"):
-        info[key] = split_two(np.concatenate([e[key][e["reached"]] for e in ext]))
+        info[key] = window_split(np.concatenate([e[key][e["reached"]] for e in ext]))
+    # Windows are part of a hall's outside wall, not most of it and not a sliver. A light group
+    # still above LIGHT_SHARE_MAX has plain wall in it (John Jay's attic floor, all thin lines):
+    # that measure is not used. One below LIGHT_SHARE_MIN is odd spots: the other measure goes first.
+    fits = lambda k, limit: info[k]["ratio"] <= limit and info[k]["low_share"] <= LIGHT_SHARE_MAX
     if prefer in ("ink", "solid"):
-        usable = [prefer] if info[prefer]["ratio"] <= HALL_SPLIT_MAX else []
+        usable = [prefer] if fits(prefer, HALL_SPLIT_MAX) else []
     else:
-        usable = [k for k in ("ink", "solid") if info[k]["ratio"] <= INK_SPLIT_MAX]
+        usable = [k for k in ("ink", "solid") if fits(k, INK_SPLIT_MAX)]
     if not usable:
         return info
-    key = min(usable, key=lambda k: info[k]["ratio"])
+    key = min(usable, key=lambda k: (info[k]["low_share"] < LIGHT_SHARE_MIN, info[k]["ratio"]))
     info.update(method=key, windows_found=True)
     step = max(1.0, 0.25 * ppf)
     for e in ext:
@@ -948,7 +1265,8 @@ def extract(src: Path, out_dir: Path, floor: str, cfg: dict | None = None, level
     H, W = thick.shape
     to_px = lambda c: (min(W - 1, max(0, int(round(c[0] * R)))), min(H - 1, max(0, int(round(c[1] * R)))))
     label_px = [to_px(r["center"]) for r in rooms]
-    interior = building_mask(thick, thin, label_px, blocks=lines, fill_edge=plan.get("fill_edge"))
+    lettering = [[v * R for v in r["block"]] for r in rooms if "block" in r]
+    interior = building_mask(thick, thin, label_px, blocks=lines, fill_edge=plan.get("fill_edge"), lettering=lettering)
     rooms = [r for r, p in zip(rooms, label_px) if interior[p[1], p[0]]]
     spaces = [s for s in spaces if interior[to_px(s["center"])[1], to_px(s["center"])[0]]]
     label_px = [to_px(r["center"]) for r in rooms]
@@ -982,12 +1300,12 @@ def extract(src: Path, out_dir: Path, floor: str, cfg: dict | None = None, level
     free = (interior & ~barrier).astype(np.uint8)
     k = max(3, int(round(MIN_OPEN_FT * ppf)))  # drop wall cavities and slivers, keep closets
     free = cv2.morphologyEx(free, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (k, k)))
-    solid = None
-    if lines:  # the wall as a solid: its line work plus the cavities too thin to be rooms
-        drawn = (walls | glazing) & interior
-        _, lab_w = cv2.connectedComponents((interior & ~drawn).astype(np.uint8), connectivity=4)
-        open_ids = np.unique(lab_w[free > 0])
-        solid = (drawn | ((lab_w > 0) & ~np.isin(lab_w, open_ids))).astype(np.uint8)
+    open_lab = None
+    if lines:  # open areas between the drawn lines: rooms and corridors, and the cavities inside walls.
+        # Every line counts here, also those set aside as door swings: the stepped corners of a
+        # hollow pier are among them, and without them its cavity would open into the room.
+        drawn = (walls | swings | glazing) & interior
+        _, open_lab = cv2.connectedComponents((interior & ~drawn).astype(np.uint8), connectivity=4)
     lab, stats, ids = rooms_from(free, label_px + space_px)
     cut = set()
     if lines:
@@ -1008,7 +1326,8 @@ def extract(src: Path, out_dir: Path, floor: str, cfg: dict | None = None, level
             kc = max(3, int(round(0.6 * ppf))) | 1
             mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((kc, kc), np.uint8)) & interior
         poly = contour_polygon(mask, eps)
-        edges = edge_survey(poly, mask, interior, thick, thin, ppf, plan.get("value"), solid)
+        own = own_open_areas(open_lab, lab == c) if lines else ()
+        edges = edge_survey(poly, mask, interior, thick, thin, ppf, plan.get("value"), open_lab, own)
         return mask, poly, edges
 
     out_rooms, debug = [], []

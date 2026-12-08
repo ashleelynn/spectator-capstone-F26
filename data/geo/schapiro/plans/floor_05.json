@@ -499,11 +499,11 @@
  "rooms": [
   {
    "room": "528",
-   "type": null,
+   "type": "DBL",
    "label_sf": 201,
    "label_center_pt": [
-    317.34,
-    1385.34
+    318.34,
+    1393.78
    ],
    "measured_sf": 202.5,
    "area_error_pct": 0.7,
@@ -882,11 +882,11 @@
   },
   {
    "room": "506",
-   "type": null,
+   "type": "DBL",
    "label_sf": 192,
    "label_center_pt": [
-    294.58,
-    427.08
+    295.56,
+    431.39
    ],
    "measured_sf": 188.5,
    "area_error_pct": -1.8,
@@ -2024,8 +2024,8 @@
    "type": "DBL",
    "label_sf": 165,
    "label_center_pt": [
-    308.78,
-    1156.0
+    310.44,
+    1157.56
    ],
    "measured_sf": 164.5,
    "area_error_pct": -0.3,
@@ -6963,11 +6963,11 @@
    "ratio": 0.067
   },
   "solid": {
-   "threshold_ft": 1.093,
-   "low_ft": 0.534,
-   "high_ft": 1.674,
-   "low_share": 0.633,
-   "ratio": 0.319
+   "threshold_ft": 1.087,
+   "low_ft": 0.539,
+   "high_ft": 1.813,
+   "low_share": 0.409,
+   "ratio": 0.297
   }
  },
  "params": {

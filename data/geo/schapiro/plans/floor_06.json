@@ -708,11 +708,11 @@
   },
   {
    "room": "619",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 105,
    "label_center_pt": [
-    674.5,
-    1122.5
+    675.78,
+    1126.11
    ],
    "measured_sf": 104.3,
    "area_error_pct": -0.7,
@@ -6721,11 +6721,11 @@
    "ratio": 0.073
   },
   "solid": {
-   "threshold_ft": 1.072,
-   "low_ft": 0.556,
-   "high_ft": 1.695,
-   "low_share": 0.788,
-   "ratio": 0.328
+   "threshold_ft": 1.073,
+   "low_ft": 0.461,
+   "high_ft": 1.77,
+   "low_share": 0.457,
+   "ratio": 0.26
   }
  },
  "params": {

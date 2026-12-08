@@ -1037,12 +1037,7 @@
       1.0,
       0.0
      ],
-     "windows_ft": [
-      [
-       6.8,
-       8.3
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -1435,12 +1430,7 @@
       -0.7071,
       0.7071
      ],
-     "windows_ft": [
-      [
-       0.3,
-       2.3
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -1508,12 +1498,7 @@
       -0.0,
       1.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       7.55
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -1901,12 +1886,7 @@
       1.0,
       0.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       1.8
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -2168,12 +2148,7 @@
       1.0,
       0.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       13.8
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -2190,16 +2165,7 @@
       -0.0,
       -1.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       2.55
-      ],
-      [
-       5.55,
-       14.05
-      ]
-     ]
+     "windows_ft": []
     }
    ]
   },
@@ -2560,12 +2526,7 @@
       -0.7071,
       0.7071
      ],
-     "windows_ft": [
-      [
-       0.3,
-       2.3
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -2633,12 +2594,7 @@
       -0.0,
       1.0
      ],
-     "windows_ft": [
-      [
-       0.3,
-       7.55
-      ]
-     ]
+     "windows_ft": []
     },
     {
      "a_pt": [
@@ -3535,18 +3491,19 @@
   "samples": 733,
   "windows_found": true,
   "ink": {
-   "threshold_ft": 0.542,
-   "low_ft": 0.196,
-   "high_ft": 0.898,
-   "low_share": 0.855,
-   "ratio": 0.219
+   "threshold_ft": 0.193,
+   "low_ft": 0.126,
+   "high_ft": 0.262,
+   "low_share": 0.429,
+   "ratio": 0.48,
+   "split_again_below_ft": 0.542
   },
   "solid": {
-   "threshold_ft": 1.211,
-   "low_ft": 0.442,
-   "high_ft": 2.034,
-   "low_share": 0.362,
-   "ratio": 0.217
+   "threshold_ft": 0.99,
+   "low_ft": 0.504,
+   "high_ft": 2.03,
+   "low_share": 0.112,
+   "ratio": 0.248
   }
  },
  "params": {

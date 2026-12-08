@@ -1739,14 +1739,14 @@
   },
   {
    "room": "2002C",
-   "type": null,
+   "type": "SNGL",
    "label_sf": 149,
    "label_center_pt": [
-    645.36,
-    1370.79
+    645.91,
+    1373.82
    ],
-   "measured_sf": 152.5,
-   "area_error_pct": 2.3,
+   "measured_sf": 154.3,
+   "area_error_pct": 3.6,
    "status": "ok",
    "polygon_pt": [
     [
@@ -1755,19 +1755,15 @@
     ],
     [
      596.0,
-     1376.5
+     1379.0
     ],
     [
-     605.0,
-     1378.0
-    ],
-    [
-     605.0,
+     597.5,
      1383.5
     ],
     [
-     611.0,
-     1385.0
+     609.5,
+     1383.5
     ],
     [
      611.0,
@@ -1794,9 +1790,9 @@
      ],
      "b_pt": [
       596.0,
-      1376.5
+      1379.0
      ],
-     "length_ft": 6.63,
+     "length_ft": 7.1,
      "exterior": true,
      "outward_normal_plan": [
       -1.0,
@@ -1812,68 +1808,51 @@
     {
      "a_pt": [
       596.0,
-      1376.5
+      1379.0
      ],
      "b_pt": [
-      605.0,
-      1378.0
-     ],
-     "length_ft": 1.7,
-     "exterior": false,
-     "outward_normal_plan": [
-      -0.1644,
-      0.9864
-     ],
-     "windows_ft": []
-    },
-    {
-     "a_pt": [
-      605.0,
-      1378.0
-     ],
-     "b_pt": [
-      605.0,
+      597.5,
       1383.5
      ],
-     "length_ft": 1.03,
-     "exterior": true,
+     "length_ft": 0.89,
+     "exterior": false,
      "outward_normal_plan": [
-      -1.0,
+      0.0,
       0.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      605.0,
+      597.5,
       1383.5
      ],
      "b_pt": [
-      611.0,
-      1385.0
+      609.5,
+      1383.5
      ],
-     "length_ft": 1.16,
+     "length_ft": 2.24,
      "exterior": false,
      "outward_normal_plan": [
-      -0.2425,
-      0.9701
+      -0.0,
+      1.0
      ],
      "windows_ft": []
     },
     {
      "a_pt": [
-      611.0,
-      1385.0
+      609.5,
+      1383.5
      ],
      "b_pt": [
       611.0,
       1392.5
      ],
-     "length_ft": 1.4,
+     "length_ft": 1.7,
      "exterior": false,
      "outward_normal_plan": [
-      -1.0,
-      0.0
+      -0.9864,
+      0.1644
      ],
      "windows_ft": []
     },
@@ -8073,10 +8052,10 @@
   "windows_found": true,
   "ink": {
    "threshold_ft": 0.62,
-   "low_ft": 0.405,
+   "low_ft": 0.404,
    "high_ft": 0.842,
-   "low_share": 0.354,
-   "ratio": 0.481
+   "low_share": 0.353,
+   "ratio": 0.48
   },
   "solid": {
    "threshold_ft": 1.584,
