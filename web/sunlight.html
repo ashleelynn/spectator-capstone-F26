@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How we estimate sunlight · the Shaft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;900&family=Lora&family=Raleway:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/src/base.css" />
+    <link rel="stylesheet" href="/src/sunlight.css" />
+  </head>
+  <!-- "How we estimate sunlight · Method page" (114:194). The room named in the address (#broadway/1322)
+       fills the breadcrumb and the links back to it. -->
+  <body class="method-page">
+    <header class="site-header">
+      <a class="shaft-logo" href="/hall.html" aria-label="the Shaft">
+        <span class="shaft-bar b1"></span><span class="shaft-bar b2"></span><span class="shaft-bar b3"></span><span class="shaft-bar b4"></span>
+        <img class="shaft-eyes" src="/img/shaft-logo-eyes.svg" width="39.1003" height="21.7225" alt="" />
+        <span class="shaft-the" aria-hidden="true">the</span><span class="shaft-name" aria-hidden="true">SHAFT</span>
+      </a>
+      <nav class="site-nav" aria-label="The Shaft">
+        <a class="nav-link" href="/hall.html">EXPLORE</a>
+        <a class="nav-pill" href="/" aria-current="page"><span class="nav-new">NEW</span>3D Floor Plans</a>
+        <span class="nav-link" title="Not part of this prototype">HOUSING ODDS</span>
+        <span class="nav-link" title="Not part of this prototype">HOUSING 101</span>
+        <span class="nav-link" title="Not part of this prototype">SPECTRUM</span>
+      </nav>
+      <a class="spectator-logo" href="https://www.columbiaspectator.com/" aria-label="Columbia Spectator">
+        <span class="spectator-crown"><img src="/img/spectator-logo-sprite.png" width="1000" height="218" alt="" /></span>
+        <span class="spectator-word"></span>
+      </a>
+    </header>
+
+    <main class="method">
+      <nav class="crumbs" aria-label="Breadcrumb" id="crumbs">
+        <a href="/hall.html">Explore</a><span aria-hidden="true">›</span><span aria-current="page">How we estimate sunlight</span>
+      </nav>
+
+      <div class="title-row">
+        <h1 class="page-title">How we estimate sunlight</h1>
+        <a class="btn btn-secondary" id="backBtn" href="/">Back to the room</a>
+      </div>
+
+      <div class="method-grid">
+        <div class="method-article">
+          <!-- What the score means -->
+          <section class="card method-card" id="score" aria-labelledby="scoreTitle">
+            <h2 class="card-title" id="scoreTitle">What the score means</h2>
+            <p class="card-text">We count hours of direct sun on a clear March 20. The bands follow EN 17037, the European daylight standard, which asks for at least 1.5 hours of sun on a clear day in early spring.</p>
+            <div class="score-scale">
+              <div class="score-band"><span class="band-num">5</span><span class="band-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="band-text"><b>High</b><span>4 hours or more</span></span><span class="tag">Meets the standard</span></div>
+              <div class="score-band"><span class="band-num">4</span><span class="band-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span><span class="band-text"><b>Medium</b><span>3 to 4 hours</span></span><span class="tag">Meets the standard</span></div>
+              <div class="score-band"><span class="band-num">3</span><span class="band-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="band-text"><b>Minimum</b><span>1.5 to 3 hours</span></span><span class="tag">Meets the standard</span></div>
+              <div class="score-band"><span class="band-num">2</span><span class="band-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span><span class="band-text"><b>Low</b><span>Less than 1.5 hours</span></span></div>
+              <div class="score-band"><span class="band-num">1</span><span class="band-meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span><span class="band-text"><b>None</b><span>No direct sun</span></span></div>
+            </div>
+          </section>
+
+          <!-- How we work it out -->
+          <section class="card method-card" id="how" aria-labelledby="howTitle">
+            <h2 class="card-title" id="howTitle">How we built it out</h2>
+            <p class="card-text">Four steps, run for every window in all 16 halls: 3,795 rooms in all.</p>
+            <ol class="steps">
+              <li class="step">
+                <div class="method-step">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <h3 class="step-title">Find the windows on Columbia’s floor plan</h3>
+                  <p class="step-body">We trace each room’s walls from the official plan and mark where glass breaks an outside wall. If a plan shows no window for a room, we assume one in the middle of its longest outside wall and tag it Assumed.</p>
+                </div>
+                <figure class="diagram">
+                  <div class="illustration">
+                    <img src="/img/drawing-floor-plan.svg" width="380" height="230" alt="A strip of rooms along a corridor, with one room and its window picked out" />
+                    <span class="dl" style="left:20.8rem;top:0">Window</span>
+                    <span class="dl" style="left:21.4rem;top:6.1rem">Room</span>
+                    <span class="dl small muted" style="left:2.8rem;top:10.7rem">Corridor</span>
+                  </div>
+                  <figcaption class="key">
+                    <span><i style="background:#f5b301"></i>Window on the plan</span>
+                    <span><i style="background:#a7c9e2"></i>One room</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="method-step">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <h3 class="step-title">Turn the plan to face true north</h3>
+                  <p class="step-body">Plans aren’t drawn to true north, and Manhattan’s street grid is turned about 29°. We fit each floor onto the building’s footprint from NYC Open Data. That tells us which way every window faces and what street it looks onto.</p>
+                </div>
+                <figure class="diagram">
+                  <div class="illustration">
+                    <img src="/img/drawing-on-the-map.svg" width="380" height="230" alt="Broadway Hall on the street map, turned to true north: its windows onto Broadway face west-northwest" />
+                    <span class="dl-rot" style="left:5.3rem;top:16rem"><span class="dl muted">Broadway</span></span>
+                    <span class="dl strong" style="left:12.4rem;top:5rem">Broadway Hall</span>
+                    <span class="dl" style="left:12.6rem;top:9.8rem;font-size:1.4rem">Faces WNW<br />299° from north</span>
+                    <span class="dl small muted" style="left:23.8rem;top:19rem">True north</span>
+                  </div>
+                  <figcaption class="key">
+                    <span><i style="background:#a7c9e2"></i>The hall</span>
+                    <span><i style="background:#f5b301"></i>Window</span>
+                    <span><i style="background:#d6d3cc"></i>Other buildings</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="method-step">
+                  <span class="step-badge" aria-hidden="true">3</span>
+                  <h3 class="step-title">Draw the skyline each window sees</h3>
+                  <p class="step-body">From the middle of each window we look out up to 600 ft, every 2.5°, as far as 85° to either side. In each direction, the roof that looks highest from the window sets the skyline. Roof heights come from NYC Open Data.</p>
+                </div>
+                <figure class="diagram">
+                  <div class="illustration">
+                    <img src="/img/drawing-skyline.svg" width="380" height="230" alt="A side view: a line from the window to the top of a nearby roof makes the skyline angle" />
+                    <span class="dl" style="left:4.8rem;top:5.6rem">Window</span>
+                    <span class="dl" style="left:27.6rem;top:1.4rem">Nearby roof</span>
+                    <span class="dl" style="left:15rem;top:7.2rem;font-size:1.4rem">Skyline angle</span>
+                    <span class="dl muted" style="left:15.4rem;top:21.1rem;font-size:1.4rem">Up to 600 ft</span>
+                  </div>
+                  <figcaption class="key">
+                    <span><i style="background:#a7c9e2"></i>The hall</span>
+                    <span><i style="background:#d6d3cc"></i>Nearby building</span>
+                    <span><i style="background:#f5b301"></i>Skyline angle</span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="step">
+                <div class="method-step">
+                  <span class="step-badge" aria-hidden="true">4</span>
+                  <h3 class="step-title">Follow the sun through the year</h3>
+                  <p class="step-body">We work out where the sun is every 10 minutes of the year, then check each window against the three rules below. A room gets sun whenever any of its windows does.</p>
+                </div>
+                <figure class="diagram">
+                  <div class="illustration">
+                    <img src="/img/drawing-sun-path.svg" width="380" height="230" alt="The sun's path across the sky: in front of the window it counts, unless a roof blocks it" />
+                    <span class="dl muted" style="left:4rem;top:0.2rem;font-size:1.4rem">Behind the window</span>
+                    <span class="dl muted" style="left:21.2rem;top:0.2rem;font-size:1.4rem">In front of the window →</span>
+                  </div>
+                  <figcaption class="key">
+                    <span><img src="/img/swatch-direct-sun.svg" width="14" height="14" alt="" />Counts as direct sun</span>
+                    <span><img src="/img/swatch-blocked.svg" width="14" height="14" alt="" />Blocked by a roof</span>
+                    <span><img src="/img/swatch-behind.svg" width="14" height="14" alt="" />Behind the window</span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ol>
+            <div class="rule-box">
+              <h3 class="rule-title">A window gets direct sun only when all three are true</h3>
+              <ul class="rules">
+                <li><span class="rule-check"><img src="/img/icon-check-rule.svg" width="18" height="18" alt="" /></span>The sun is up</li>
+                <li><span class="rule-check"><img src="/img/icon-check-rule.svg" width="18" height="18" alt="" /></span>It’s in front of the window, within 85° of straight out</li>
+                <li><span class="rule-check"><img src="/img/icon-check-rule.svg" width="18" height="18" alt="" /></span>It’s higher than the skyline in that direction</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <aside class="method-rail">
+          <nav class="card rail-card" aria-labelledby="onPageTitle">
+            <h2 class="rail-title" id="onPageTitle">On this page</h2>
+            <ul class="rail-links" id="railLinks">
+              <li><a href="#score" data-target="score">What the score means</a></li>
+              <li><a href="#how" data-target="how">How we work it out</a></li>
+              <li><a href="#data" data-target="data">Data we use</a></li>
+            </ul>
+          </nav>
+          <section class="card rail-card" id="data" aria-labelledby="dataTitle">
+            <h2 class="rail-title" id="dataTitle">Data we use</h2>
+            <dl class="sources-list">
+              <div><dt>Floor plans</dt><dd>Columbia Housing residence hall pages</dd></div>
+              <div><dt>Building footprints and roof heights</dt><dd>NYC Open Data · Building Footprints</dd></div>
+              <div><dt>Number of floors</dt><dd>NYC Open Data · PLUTO</dd></div>
+              <div><dt>Street names</dt><dd>NYC Open Data · Street Centerlines</dd></div>
+              <div><dt>Sun position</dt><dd>pvlib for our data, NOAA equations in the browser</dd></div>
+            </dl>
+          </section>
+          <section class="card rail-card" aria-labelledby="livedTitle">
+            <h2 class="rail-title" id="livedTitle">Lived in a room we scored?</h2>
+            <p class="rail-text">Tell the next student how bright it really is. Your rating shows next to our estimate.</p>
+            <a class="btn" id="rateBtn" href="/?to=reviews">Rate the daylight</a>
+            <p class="rail-note">Takes about a minute.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="/src/sunlight.js"></script>
+  </body>
+</html>

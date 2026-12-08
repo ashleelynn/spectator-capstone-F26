@@ -1,8 +1,7 @@
-// Agent Shaft chat panel under the 3D view. Talks to /api/agent on the dev server,
+// Agent Shaft chat card under the room viewer. Talks to /api/agent on the dev server,
 // which holds the API key. Nothing secret lives in this file.
 
 const $ = (id) => document.getElementById(id);
-const OPEN_KEY = 'rx:agentOpen';
 
 const titleCase = (s) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
@@ -28,12 +27,10 @@ function el(tag, cls, text) {
 }
 
 export function initAgent({ getContext }) {
-  const box = $('agent');
   const log = $('agentLog');
   const form = $('agentForm');
   const input = $('agentInput');
   const sendBtn = $('agentSend');
-  const toggle = $('agentToggle');
   const status = $('agentStatus');
   const threads = new Map(); // "hall/room" -> [{role, content}]
   let roomId = null;         // room number, for the greeting
@@ -46,35 +43,25 @@ export function initAgent({ getContext }) {
     return threads.get(id);
   };
 
-  function setOpen(open) {
-    box.classList.toggle('closed', !open);
-    toggle.textContent = open ? 'Hide' : 'Show';
-    toggle.setAttribute('aria-expanded', String(open));
-    localStorage.setItem(OPEN_KEY, open ? '1' : '0');
-  }
-  setOpen(localStorage.getItem(OPEN_KEY) !== '0');
-  toggle.onclick = () => setOpen(box.classList.contains('closed'));
-
+  // Figma "Ask Agent Shaft" (77:281): a greeting, then suggested questions in rows by topic.
   function render() {
     const ctx = getContext();
     log.replaceChildren();
-    const hello = el('div', 'msg bot');
-    hello.append(`Hi, I’m Agent Shaft. Ask me about Room ${roomId}: what fits, when the sun comes in, or what the page doesn’t show. There are no student reviews yet, so I’ll say when I don’t know.`);
-    const dl = el('dl', 'starters');
+    log.append(el('div', 'msg bot hello', `Hi, I’m Agent Shaft. Ask me anything about Room ${roomId} that this page doesn’t cover. Here are some ideas:`));
     for (const [label, qs] of starters(ctx.roomData)) {
-      dl.append(el('dt', null, label));
-      const dd = el('dd');
+      const row = el('div', 'suggest');
+      row.append(el('span', 'suggest-label', label));
+      const chips = el('div', 'suggest-chips');
       for (const q of qs) {
         const chip = el('button', 'chip', q);
         chip.type = 'button';
         chip.disabled = busy;
         chip.onclick = () => ask(q);
-        dd.append(chip);
+        chips.append(chip);
       }
-      dl.append(dd);
+      row.append(chips);
+      log.append(row);
     }
-    hello.append(dl);
-    log.append(hello);
     for (const m of thread(roomKey)) {
       log.append(el('div', `msg ${m.role === 'user' ? 'me' : m.role === 'error' ? 'err' : 'bot'}`, m.content));
     }
@@ -137,7 +124,9 @@ export function initAgent({ getContext }) {
       const ctx = getContext();
       roomId = ctx.room;
       roomKey = keyOf(ctx);
+      $('agentSub').textContent = `Questions about Room ${roomId} that this page doesn’t answer`;
       render();
     },
+    focus() { input.focus({ preventScroll: true }); },
   };
 }

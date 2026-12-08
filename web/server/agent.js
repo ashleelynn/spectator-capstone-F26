@@ -36,9 +36,10 @@ Rules:
   living there is like.
 - Facts marked (estimate) or (assumed) must keep that word in your answer.
 - Sun figures are clear-sky estimates: clouds, blinds and trees reduce them.
-- Furniture in the layout uses typical sizes the student can change; it is not Columbia's inventory.
-- For "will X fit" questions, compare the item's size with the free floor and walls, give your best
-  judgement, and suggest adding or moving it in the planner on the left to check.
+- The furniture in the layout is a bed, desk and chair per resident at typical sizes, placed by the app;
+  it is not Columbia's inventory and the student can't move it.
+- For "will X fit" questions, compare the item's size with the free floor and walls and give your best
+  judgement.
 - Answer in under 90 words. Lead with the direct answer, then the reason. Use feet and inches like 5′ 11″.
   Plain sentences, no headings or tables.
 - If the question is not about this room or Columbia housing, say briefly that you can only help with this room.`;
@@ -270,7 +271,7 @@ export function agentMiddleware({ root, getEnv }) {
       const num = (v, lo, hi, dflt) => (Number.isFinite(+v) && +v >= lo && +v <= hi ? +v : dflt);
       const assume = { ceiling: num(a.ceiling, 6, 20, 9), sill: num(a.sill, 0, 6, 2.5), head: num(a.head, 3, 12, 7.5) };
       const hallName = String(body.hallName || hall).slice(0, 60);
-      const instructions = `${INSTRUCTIONS}\n\nROOM FACTS\n${roomFacts(data, room, hallName, assume)}\n\nCURRENT LAYOUT (from the student's planner)\n${layoutFacts(body.layout)}`;
+      const instructions = `${INSTRUCTIONS}\n\nROOM FACTS\n${roomFacts(data, room, hallName, assume)}\n\nFURNITURE SHOWN IN THE VIEWER\n${layoutFacts(body.layout)}`;
       const text = await askModel(p, instructions, clean(body.messages));
       send(res, 200, { text });
     } catch (err) {

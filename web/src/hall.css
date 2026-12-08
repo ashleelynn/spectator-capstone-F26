@@ -1,0 +1,151 @@
+/* Hall page, "After" (60:404). Sizes are the 1920 frame's, in rem (1rem = 10 px of the frame). */
+
+.hall { padding-bottom: 12rem; }
+
+/* ------------------------------------------------------------------ title (60:405) */
+.hall-head { margin-top: 6.85rem; display: flex; flex-direction: column; align-items: center; transform: translateX(1.07rem); }
+.hall-name { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 7.5rem; line-height: normal; color: var(--ink); text-align: center; }
+.title-rule { margin-top: 1.3rem; display: flex; align-items: center; }
+.title-rule img { width: 22.5rem; height: 0.15rem; }
+.title-rule .dot { width: 1.14609rem; height: 1.05743rem; margin: 0 1.71rem 0 2.094rem; }
+
+/* ------------------------------------------------------------------ photo and map, then the two columns */
+.hall-grid {
+  margin-top: 4.2rem; padding-left: 8.4rem;
+  display: grid; grid-template-columns: 111.825rem 59.55rem; column-gap: 6.375rem; row-gap: 3.9rem; align-items: start;
+}
+
+.carousel { position: relative; height: 74.55rem; overflow: hidden; }
+.carousel-photo { width: 100%; height: 100%; object-fit: cover; }
+.carousel-arrow { position: absolute; top: 42.98%; width: 7.275rem; height: 6.72297rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.carousel-arrow[aria-disabled="true"] { cursor: default; }
+.carousel-arrow img { width: 7.275rem; height: 6.72297rem; }
+.carousel-arrow.prev { left: 1.81%; }
+.carousel-arrow.prev img { transform: scaleX(-1); }
+.carousel-arrow.next { right: 2.15%; }
+
+.hall-map { position: relative; margin: 0; height: 74.55rem; overflow: hidden; }
+.hall-map-img { width: 100%; height: 100%; object-fit: cover; }
+.map-dot { position: absolute; width: 2.55rem; height: 2.55rem; }
+.map-dot.d1 { left: 56.93%; top: 50.1%; }
+.map-dot.d2 { left: 47.1%; top: 63.18%; }
+.map-dot.d3 { left: 45.84%; top: 80.68%; }
+.map-label { position: absolute; font-size: 2.25rem; color: #9f3636; white-space: nowrap; }
+.map-label.l1 { left: 62.22%; top: 47.89%; }
+.map-label.l2 { left: 51.89%; top: 62.58%; }
+.map-label.l3 { left: 51.89%; top: 80.48%; }
+
+/* ------------------------------------------------------------------ left column */
+.hall-main { min-width: 0; color: var(--ink-2); }
+.rule-line { width: 110.4rem; max-width: 100%; height: 0.136025rem; }
+
+.intro { display: flex; flex-direction: column; gap: 4.5rem; }
+.intro-title { margin-left: 0.437rem; font-weight: 500; font-size: 6.9987rem; line-height: normal; }
+.intro-text p { margin-top: 1.3rem; width: 109.5rem; max-width: 100%; font-size: 3.4993rem; line-height: 1.0009; }
+
+.section-title { font-weight: 500; font-size: 7.2rem; line-height: normal; color: var(--ink-2); }
+.amenities-section { margin-top: 2rem; }
+.amenities {
+  list-style: none; margin: 6.7rem 0 0; padding: 0; width: 111.9rem; max-width: 100%;
+  display: grid; grid-template-columns: 35.4rem 35.8rem minmax(0, 1fr); row-gap: 5rem;
+}
+.amenity { min-width: 0; }
+.amenity-name { display: flex; align-items: center; gap: 2.25rem; font-weight: 500; font-size: 3.5047rem; line-height: normal; color: var(--ink-2); white-space: nowrap; }
+.amenity-name .icon { flex: none; width: 3.88rem; height: 3.88rem; object-fit: cover; opacity: 0.6; }
+.amenity-name .icon.bathroom { width: 3.085rem; margin-right: 0.43rem; }
+.amenity-name .icon.lounge { width: 4.13rem; height: 4.256rem; }
+.amenity-name .icon.lab { width: 4.103rem; }
+.amenity-name .icon.wheelchair { width: 5.00671rem; height: 5.00671rem; opacity: 1; margin-right: -0.75rem; }
+.amenity-status { margin: 1.1rem 0 0 1.4rem; display: flex; align-items: center; font-size: 2.7537rem; line-height: normal; }
+.amenity-status img { flex: none; height: 3.00403rem; width: auto; }
+.amenity-status.yes { color: var(--accent); }
+.amenity-status.no { color: var(--bad); }
+.amenity-notes { margin: 0.9rem 0 0; padding-left: 6.1rem; list-style: disc; font-size: 2.7537rem; line-height: normal; color: var(--ink-2); }
+
+.hall-main > .rule-line { margin-top: 4.95rem; }
+.pros-cons { margin-top: 4.95rem; display: grid; grid-template-columns: 66.3rem minmax(0, 50.25rem); }
+.bullets { margin: 1rem 0 0; padding-left: 5.4rem; font-size: 3.6rem; line-height: normal; color: var(--ink-2); }
+.bullets li + li { margin-top: 1.5rem; }
+
+/* ------------------------------------------------------------------ At a glance (60:410) */
+.glance { padding: 2.55rem 0 0 3.3rem; width: 53.7rem; display: flex; flex-direction: column; align-items: flex-start; }
+.glance-title { font-weight: 600; font-size: 3.6rem; line-height: normal; color: var(--ink-2); }
+.glance-label { margin-top: 2.6rem; font-weight: 400; font-size: 3.3rem; line-height: normal; color: var(--accent); }
+.glance-title + .glance-label { margin-top: 3.6rem; }
+.glance-value { margin-top: 0.3rem; font-weight: 300; font-size: 3.3rem; line-height: normal; color: rgb(0 0 0 / 0.56); }
+.glance-rule { margin-top: 1.9rem; width: 50.4002rem; max-width: 100%; height: 0.15rem; }
+
+.makeup { margin-top: 3.5rem; display: flex; gap: 3.9rem; }
+.pie { position: relative; flex: none; width: 28.5rem; height: 28.5rem; margin-left: -2.85rem; }
+.slice { position: absolute; }
+.slice.sophomores { left: 3.20625rem; top: 0; width: 25.2941rem; height: 28.4996rem; }
+.slice.juniors { left: 0; top: 4.4232rem; width: 14.25rem; height: 18.8334rem; }
+.slice.seniors { left: 3.9159rem; top: 0.4275rem; width: 10.3348rem; height: 13.8213rem; }
+.slice.mixed { left: 10.73595rem; top: 0; width: 3.60828rem; height: 14.25rem; }
+.legend { list-style: none; margin: 0; padding: 2.25rem 0 0; display: flex; flex-direction: column; gap: 3.15rem; }
+.legend li { display: flex; align-items: flex-start; gap: 1.35rem; font-size: 2.25rem; line-height: normal; color: var(--ink-2); }
+.legend .swatch {
+  flex: none; width: 3.6rem; height: 3.6rem; border-radius: 0.75rem; margin-top: -0.45rem;
+  padding: 0.75rem 0 0 0.45rem; font-weight: 700; font-size: 1.5rem; line-height: normal; color: #fff;
+}
+.makeup + .glance-rule { margin-top: 2.4rem; }
+
+.eats { margin: 1.5rem 0 0; padding-left: 5.4rem; font-weight: 300; font-size: 3.3rem; line-height: normal; color: rgb(0 0 0 / 0.56); }
+.eats li + li { margin-top: 0.3rem; }
+.eats + .glance-rule { margin-top: 2.1rem; }
+
+.hall-ratings { margin-top: 1.7rem; display: flex; flex-direction: column; }
+.hall-rating { display: flex; align-items: center; height: 4.95rem; }
+.hall-rating-label { width: 20.55rem; padding-left: 0.9rem; font-size: 3.3rem; line-height: normal; color: var(--ink-3); white-space: nowrap; }
+.hstars { display: flex; }
+.hstar { position: relative; width: 4.8rem; height: 4.95rem; cursor: pointer; }
+.hstar input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.hstar img, .hstar-fill { position: absolute; left: 0.433rem; top: 0.336rem; width: 4.085rem; height: 3.89988rem; }
+.hstar-fill {
+  display: none; background: var(--sun); pointer-events: none;
+  -webkit-mask: url("/img/star.svg") 0 0 / 100% 100% no-repeat; mask: url("/img/star.svg") 0 0 / 100% 100% no-repeat;
+}
+.hstar.on .hstar-fill { display: block; }
+.hstars:has(input:focus-visible) { outline: 0.3rem solid var(--link); outline-offset: 0.2rem; border-radius: 0.4rem; }
+.submit-review { margin: 2.55rem 0 0 3rem; width: 35.1rem; height: 6.75rem; padding: 0; }
+.review-note { margin: 1.4rem 0 0 3rem; max-width: 44rem; font-size: max(1.8rem, 11px); color: var(--ink-2); }
+.review-note:empty { display: none; }
+
+/* ------------------------------------------------------------------ Floor Plans */
+.plans-rule { margin: 8rem 0 0 7.35rem; }
+.floor-plans { margin-top: 4.95rem; padding-left: 8.1rem; scroll-margin-top: 2.4rem; }
+.plans-body { margin-top: 1.75rem; padding-left: 0.75rem; display: flex; align-items: flex-start; gap: 2.7rem; }
+.plan-sheet { width: 84.45rem; height: 129.6rem; object-fit: cover; }
+.plans-side { width: 24rem; display: flex; flex-direction: column; align-items: flex-start; }
+.plan-floors { width: 24rem; height: 39.45rem; object-fit: cover; }
+.plan-legend { list-style: none; margin: 2.25rem 0 0; padding: 0 0 0 2.25rem; display: flex; flex-direction: column; gap: 2.25rem; }
+.plan-legend li { display: flex; align-items: flex-start; gap: 1.05rem; max-width: 21.6rem; font-weight: 300; font-size: 2.25rem; line-height: normal; color: rgb(0 0 0 / 0.56); }
+.plan-legend .swatch { flex: none; width: 3rem; height: 3rem; border-radius: 0.6rem; }
+.plan-legend li:last-child { max-width: 22.35rem; }
+.beta-btn {
+  margin: 5.8rem 0 0 0.3rem; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 0.975rem 7.05rem; border-radius: 2.25rem; background: var(--accent); color: #fff; text-decoration: none;
+  font-weight: 500; font-size: 2.2rem; line-height: 2.4rem; text-align: center; white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.beta-btn:hover { background: var(--accent-hover); }
+
+/* ------------------------------------------------------------------ narrow screens */
+@media (max-width: 1099px) {
+  .hall-head { transform: none; padding: 0 2.4rem; }
+  .hall-name { font-size: 5.6rem; }
+  .title-rule img { width: 14rem; }
+  .hall-grid { padding: 0 2.4rem; grid-template-columns: minmax(0, 1fr); }
+  .carousel { height: auto; aspect-ratio: 1118.25 / 745.5; }
+  .hall-map { height: auto; aspect-ratio: 595.5 / 745.5; max-width: 59.55rem; }
+  .glance { order: 3; width: auto; padding: 0; }
+  .pie { margin-left: 0; }
+  .hall-main { order: 4; }
+  .amenities { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem 2.4rem; }
+  .amenity-name { white-space: normal; }
+  .pros-cons { grid-template-columns: minmax(0, 1fr); gap: 4rem; }
+  .plans-rule { margin-left: 2.4rem; max-width: calc(100% - 4.8rem); }
+  .floor-plans { padding: 0 2.4rem; }
+  .plans-body { flex-direction: column; padding: 0; }
+  .plan-sheet { width: 100%; height: auto; }
+}
