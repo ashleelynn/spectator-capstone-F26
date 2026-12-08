@@ -54,29 +54,51 @@
       </aside>
 
       <section class="stage">
-        <div id="viewport"></div>
-        <div class="compass" title="True north">
-          <svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true">
-            <circle r="18" fill="#fff" stroke="#d9d6cf" />
-            <g id="needle"><path d="M0 -14 L5 2 L0 -1 L-5 2 Z" fill="#191919" /><text y="13" text-anchor="middle" font-size="8" fill="#666">N</text></g>
-          </svg>
-        </div>
-        <div class="hint" id="hint"></div>
-        <div class="sunbar" id="sunbar">
-          <div class="sunbar-top">
-            <div class="seg seg-sm" id="dateSeg"></div>
-            <input type="date" id="dateIn" aria-label="Date" />
-            <div class="readout" id="sunReadout" aria-live="polite"></div>
+        <div class="view">
+          <div id="viewport"></div>
+          <div class="compass" title="True north">
+            <svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true">
+              <circle r="18" fill="#fff" stroke="#d9d6cf" />
+              <g id="needle"><path d="M0 -14 L5 2 L0 -1 L-5 2 Z" fill="#191919" /><text y="13" text-anchor="middle" font-size="8" fill="#666">N</text></g>
+            </svg>
           </div>
-          <div class="sunbar-track">
-            <button id="playBtn" class="icon" aria-label="Play the day">▶</button>
-            <div class="track">
-              <div class="litbar" id="litbar"></div>
-              <input type="range" id="timeIn" min="300" max="1260" step="5" aria-label="Time of day" />
-              <div class="ticks"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span></div>
+          <div class="hint" id="hint"></div>
+          <div class="sunbar" id="sunbar">
+            <div class="sunbar-top">
+              <div class="seg seg-sm" id="dateSeg"></div>
+              <input type="date" id="dateIn" aria-label="Date" />
+              <div class="readout" id="sunReadout" aria-live="polite"></div>
+            </div>
+            <div class="sunbar-track">
+              <button id="playBtn" class="icon" aria-label="Play the day">▶</button>
+              <div class="track">
+                <div class="litbar" id="litbar"></div>
+                <input type="range" id="timeIn" min="300" max="1260" step="5" aria-label="Time of day" />
+                <div class="ticks"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span></div>
+              </div>
             </div>
           </div>
         </div>
+
+        <section class="agent" id="agent" aria-label="Ask Agent Shaft">
+          <header class="agent-head">
+            <span class="agent-avatar" aria-hidden="true">S</span>
+            <div class="agent-title">
+              <h2>Ask Agent Shaft</h2>
+              <p class="muted" id="agentSub">Questions about this room that the page doesn’t answer</p>
+            </div>
+            <span class="agent-status" id="agentStatus" hidden></span>
+            <button class="btn ghost agent-toggle" id="agentToggle" aria-expanded="true" aria-controls="agentBody">Hide</button>
+          </header>
+          <div class="agent-body" id="agentBody">
+            <div class="agent-log" id="agentLog" aria-live="polite"></div>
+            <form class="agent-compose" id="agentForm" autocomplete="off">
+              <input id="agentInput" type="text" maxlength="1500" placeholder="Ask about this room" aria-label="Ask about this room" />
+              <button class="btn primary" id="agentSend" type="submit">Send</button>
+            </form>
+            <p class="agent-note">Agent Shaft can be wrong. Check important details with Columbia Housing.</p>
+          </div>
+        </section>
       </section>
 
       <aside class="panel" id="right" aria-label="About this room"></aside>

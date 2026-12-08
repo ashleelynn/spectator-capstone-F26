@@ -50,6 +50,7 @@ from shapely.geometry import shape  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from georeference_rooms import TO_FT, lonlat_to_ft  # noqa: E402
+from halls import HALLS, adjust_neighbors  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 GEOD = Geod(ellps="WGS84")
@@ -70,8 +71,8 @@ SCORE_BANDS = [  # (lower bound of equinox sun hours, score, label)
 
 # Chart colours (dataviz reference palette): ordinal blue ramp for scores, categorical slots 1-4.
 SCORE_COLORS = {1: "#84b9f3", 2: "#519ced", 3: "#257de0", 4: "#1b64be", 5: "#0e3d7e"}
-SIDES = [("BROADWAY", "Broadway (west)", "#257de0"), ("W 113 ST", "W 113 St (south)", "#f47230"),
-         (None, "Courtyard", "#00b894"), ("W 114 ST", "W 114 St side (north)", "#f2a600")]
+SIDE_COLORS = ["#257de0", "#f47230", "#f2a600", "#8e5bd0"]  # streets, most rooms first
+NO_STREET = ("No street (courtyard or neighbour)", "#00b894")
 INK, INK2, RULE = "#191919", "#666666", "#bdbdbd"
 
 
@@ -86,11 +87,13 @@ def obstacles(base: Path, building: dict) -> tuple[np.ndarray, np.ndarray, np.nd
     """Footprints (State Plane ft), roof elevations (ft), and whether each is the hall itself."""
     ground = building["footprint"]["ground_elevation"]
     roof = building["footprint"]["height_roof"]
-    ftf = roof / float(building["pluto"]["numfloors"])
+    georef = json.loads((base / "georef.json").read_text())
+    ftf = roof / float(georef.get("storeys") or building["pluto"]["numfloors"])  # same storeys as the room heights
     geoms, tops, own = [], [], []
-    for f in json.loads((base / "neighbors.geojson").read_text())["features"]:
+    also = set(HALLS.get(base.name, {}).get("also_bins", []))  # other footprint pieces of this hall
+    for f in adjust_neighbors(base.name, json.loads((base / "neighbors.geojson").read_text())["features"]):
         p = f["properties"]
-        if p.get("height_roof"):
+        if p.get("height_roof") and p.get("bin") not in also:
             geoms.append(lonlat_to_ft(shape(f["geometry"])))
             tops.append((p.get("ground_elevation") or ground) + p["height_roof"])
             own.append(False)
@@ -244,8 +247,13 @@ def main() -> int:
 
 
 def draw_check(path, rooms, base, building, equinox):
-    floors = {f["properties"]["floor"]: lonlat_to_ft(shape(f["geometry"]))
-              for f in json.loads((base / "floors.geojson").read_text())["features"]}
+    floor_feats = json.loads((base / "floors.geojson").read_text())["features"]
+    floors = {f["properties"]["floor"]: lonlat_to_ft(shape(f["geometry"])) for f in floor_feats}
+    names = {}  # the plans' own floor names, where they are not the storey number (East Campus)
+    for f in floor_feats:
+        n, label = f["properties"]["floor"], str(f["properties"].get("floor_label", ""))
+        if label and not (label.isdigit() and int(label) == n):
+            names[n] = f"{label} (storey {n:g})"
     footprint = shape(building["outline_ft_epsg2263"])
     footprint = max(getattr(footprint, "geoms", [footprint]), key=lambda g: g.area)
     ns = sorted(floors)
@@ -272,7 +280,7 @@ def draw_check(path, rooms, base, building, equinox):
         ax.set_ylim(miny - 8, maxy + 8)
         ax.set_aspect("equal")
         ax.axis("off")
-        ax.set_title(f"Floor {n}", fontsize=10, color=INK, loc="left")
+        ax.set_title(f"Floor {names.get(n, n)}", fontsize=10, color=INK, loc="left")
         ax.annotate("N", xy=(maxx + 2, maxy + 4), xytext=(maxx + 2, maxy - 10), fontsize=7, color=INK2,
                     ha="center", arrowprops=dict(arrowstyle="->", color=INK2, lw=0.8))
     fig.legend(handles=[Patch(color=SCORE_COLORS[s], label=lab) for s, lab in
@@ -285,11 +293,15 @@ def draw_check(path, rooms, base, building, equinox):
     for lo, lab in ((1.5, "EN 17037 min 1.5 h"), (3.0, "medium 3 h"), (4.0, "high 4 h")):
         ax.axhline(lo, color=RULE, lw=0.8, ls=(0, (4, 3)), zorder=1)
         ax.text(right - 0.05, lo + 0.06, lab, fontsize=7, color=INK2, va="bottom", ha="right")
-    for key, label, color in SIDES:
+    faces = [f["properties"]["main_window_faces_street"] for f in rooms if f["properties"]["window_count"]]
+    streets = sorted({s for s in faces if s}, key=lambda s: -faces.count(s))[:len(SIDE_COLORS)]
+    sides = [(s, s.title(), c) for s, c in zip(streets, SIDE_COLORS)] + [(None, *NO_STREET)]
+    for key, label, color in sides:
         xs, ys = [], []
         for n in ns:
             v = [f["properties"]["sun_hours_march_equinox_est"] for f in rooms
-                 if f["properties"]["floor"] == n and f["properties"]["main_window_faces_street"] == key]
+                 if f["properties"]["floor"] == n and f["properties"]["window_count"]
+                 and f["properties"]["main_window_faces_street"] == key]
             if v:
                 xs.append(n)
                 ys.append(float(np.median(v)))
@@ -298,8 +310,8 @@ def draw_check(path, rooms, base, building, equinox):
                     markeredgecolor="white", markeredgewidth=1)
             ax.text(xs[-1] + 0.25, ys[-1], label, fontsize=8, color=INK, va="center")
     ax.set_xlim(ns[0] - 0.5, right)
-    ax.set_xticks(ns)
-    ax.set_xlabel("Floor", fontsize=9, color=INK2)
+    ax.set_xticks([n for n in ns if float(n).is_integer()])
+    ax.set_xlabel("Storey" if names else "Floor", fontsize=9, color=INK2)
     ax.set_ylabel(f"Median hours of direct sun\non {equinox} (clear sky)", fontsize=9, color=INK2)
     ax.tick_params(colors=INK2, labelsize=8)
     for side in ("top", "right"):
@@ -309,7 +321,8 @@ def draw_check(path, rooms, base, building, equinox):
     ax.grid(axis="y", color="#eeeeee", lw=0.6)
     ax.legend(fontsize=8, frameon=False, loc="upper left", title="Main window faces", title_fontsize=8)
     ax.set_title("Sun by floor, grouped by what the room's main window faces", fontsize=10, color=INK, loc="left")
-    fig.suptitle(f"{building['hall'].title()} Hall: estimated direct sun per room", x=0.02, ha="left",
+    name = HALLS.get(building["hall"], {}).get("name") or f"{building['hall'].title()} Hall"
+    fig.suptitle(f"{name}: estimated direct sun per room", x=0.02, ha="left",
                  fontsize=13, color=INK, y=1.0)
     fig.text(0.02, 0.01, "Estimate from Columbia floor plans placed on NYC building footprints and heights. "
              "Clear sky; trees, window reveals and weather not modelled.", fontsize=7, color=INK2)

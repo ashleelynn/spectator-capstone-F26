@@ -36,7 +36,9 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract_rooms import load_image, load_pdf  # noqa: E402
+from extract_rooms import load_image, load_line_image, load_pdf, split_swings  # noqa: E402
+from georeference_rooms import level_of  # noqa: E402
+from halls import HALLS  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 DOOR_PROBE_FT = 1.2   # an edge point is open if no wall lies within this distance outside it
@@ -170,7 +172,7 @@ def room_model(room, plan, raster, north_page, sun, wins):
         edges.append(rec)
 
     return {
-        "room": room["room"], "type": room["type"], "floor": int(plan["floor"]),
+        "room": room["room"], "type": room["type"], "floor": level_of(plan), "floor_label": plan["floor"],
         "label_sf": room.get("label_sf"), "measured_sf": room.get("measured_sf"),
         "status": room.get("status"),
         "polygon_ft": [to_ft(p) for p in poly_u],
@@ -193,6 +195,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, help="output file (default web/public/data/<hall>/rooms.json)")
     args = ap.parse_args()
 
+    cfg = HALLS.get(args.hall, {})
     base = REPO / "data" / "geo" / args.hall
     out = args.out or REPO / "web" / "public" / "data" / args.hall / "rooms.json"
     rooms_sun = json.loads((base / "rooms_sun.geojson").read_text())
@@ -212,10 +215,17 @@ def main() -> int:
     for path in sorted((base / "plans").glob("floor_*.json")):
         plan = json.loads(path.read_text())
         src = REPO / plan["source_file"]
-        raster = load_pdf(src) if src.suffix.lower() == ".pdf" else load_image(src)
+        if src.suffix.lower() == ".pdf":
+            raster = load_pdf(src)
+        elif cfg.get("style") == "lines":  # walls and door swings are separated by shape, as in extract_rooms
+            raster = load_line_image(src, cfg, plan["floor"], plan.get("sheet"))
+            walls, swings = split_swings(raster["thick"], plan["pt_per_ft"] * raster["raster"])
+            raster.update(thick=walls, thin=swings | raster["thin"])
+        else:
+            raster = load_image(src)
         theta = georef["floors"][plan["floor"]]["theta_rad"]
         north_page = (np.sin(theta), -np.cos(theta))  # map north as a page direction (x right, y down)
-        n = int(plan["floor"])
+        n = level_of(plan)
         for room in plan["rooms"]:
             if "polygon_pt" not in room:
                 continue
@@ -233,6 +243,7 @@ def main() -> int:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({
         "hall": args.hall,
+        "hall_name": cfg.get("name"),
         "exported_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "lonlat": building["centroid_lonlat"],
         "time_zone": rooms_sun["time_zone"],

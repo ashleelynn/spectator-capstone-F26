@@ -1,0 +1,127 @@
+{
+ "hall": "eastcampus",
+ "bin": "1059498",
+ "fetched_at": "2026-12-08T05:04:46+00:00",
+ "footprint": {
+  "name": "Heyman Ctr",
+  "bin": "1059498",
+  "doitt_id": "173692",
+  "shape_area": 4023.1953125,
+  "base_bbl": "1019610057",
+  "objectid": "963321",
+  "construction_year": "1980",
+  "feature_code": "2100",
+  "geom_source": "Photogrammetric",
+  "ground_elevation": 136.0,
+  "height_roof": 222.97,
+  "last_edited_date": "2017-08-22T18:24:22.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1019610057",
+  "shape_length": 277.46827575594034
+ },
+ "centroid_lonlat": [
+  -73.95901361571097,
+  40.80720172482136
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      995494.5222057183,
+      233291.00670650575
+     ],
+     [
+      995595.7398655126,
+      233474.14023757307
+     ],
+     [
+      995593.837638094,
+      233475.19141652336
+     ],
+     [
+      995605.5072356254,
+      233496.30555219197
+     ],
+     [
+      995609.6069658844,
+      233494.03948015533
+     ],
+     [
+      995640.1869636821,
+      233477.1379369103
+     ],
+     [
+      995664.2384300808,
+      233463.84498260662
+     ],
+     [
+      995664.0422361414,
+      233463.48999620887
+     ],
+     [
+      995657.2814219437,
+      233451.25740655485
+     ],
+     [
+      995665.2613945284,
+      233446.84698170627
+     ],
+     [
+      995691.6872002104,
+      233432.24136551772
+     ],
+     [
+      995695.5700672462,
+      233430.0953723273
+     ],
+     [
+      995684.4149042974,
+      233409.9123375603
+     ],
+     [
+      995589.6401461835,
+      233238.4352815659
+     ],
+     [
+      995576.8537515457,
+      233245.50252582095
+     ],
+     [
+      995537.9555271377,
+      233267.00117359983
+     ],
+     [
+      995499.9759363715,
+      233287.99260432867
+     ],
+     [
+      995494.5222057183,
+      233291.00670650575
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1019610057",
+ "pluto": {
+  "address": "74 MORNINGSIDE DRIVE",
+  "ownername": "TRUSTEES OF COLUMBIA UNIVERSITY",
+  "numfloors": "23.0000000",
+  "numbldgs": "1",
+  "yearbuilt": "1980",
+  "yearalter1": "0",
+  "yearalter2": "0",
+  "bldgclass": "D7",
+  "landuse": "4",
+  "lotarea": "25228",
+  "bldgarea": "365100",
+  "resarea": "354230"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}

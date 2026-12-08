@@ -1,0 +1,91 @@
+{
+ "hall": "hogan",
+ "bin": "1057049",
+ "fetched_at": "2026-12-08T05:03:48+00:00",
+ "footprint": {
+  "name": "Hogan",
+  "bin": "1057049",
+  "doitt_id": "840397",
+  "shape_area": 1461.88671875,
+  "base_bbl": "1018850061",
+  "objectid": "742940",
+  "construction_year": "1925",
+  "feature_code": "2100",
+  "geom_source": "Photogrammetric",
+  "ground_elevation": 124.0,
+  "height_roof": 97.85,
+  "last_edited_date": "2017-08-22T17:44:47.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018850061",
+  "shape_length": 178.47212708827269
+ },
+ "centroid_lonlat": [
+  -73.96458516851986,
+  40.806356260978625
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      994118.0791571,
+      233077.24458376088
+     ],
+     [
+      994069.405690934,
+      232989.7742673401
+     ],
+     [
+      993984.0141114964,
+      233037.290911608
+     ],
+     [
+      993996.2644166587,
+      233059.3062920793
+     ],
+     [
+      994016.9661512327,
+      233047.7869564144
+     ],
+     [
+      994032.8863973106,
+      233076.39714180908
+     ],
+     [
+      994012.1849907406,
+      233087.91647727662
+     ],
+     [
+      994032.6872493507,
+      233124.76122767018
+     ],
+     [
+      994118.0791571,
+      233077.24458376088
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018850061",
+ "pluto": {
+  "address": "2910 BROADWAY",
+  "ownername": "COLUMBIA UNIV CITY NY TR",
+  "numfloors": "7.5000000",
+  "numbldgs": "1",
+  "yearbuilt": "1925",
+  "yearalter1": "0",
+  "yearalter2": "2010",
+  "bldgclass": "H8",
+  "landuse": "8",
+  "lotarea": "12615",
+  "bldgarea": "52624",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "plan_north": "right",
+ "grid_bearing": 29.0,
+ "storeys": 6.0,
+ "floor_to_floor_ft_est": 11.13,
+ "floors": {
+  "01": {
+   "theta_rad": 1.0654696278138562,
+   "scale": 0.9488099180080395,
+   "t_ft": [
+    994158.141808955,
+    234446.83583072643
+   ],
+   "cost": 1.678,
+   "rotation_vs_north_arrow_deg": 0.05,
+   "scale_vs_square_footage": 0.9488,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.7
+  },
+  "02": {
+   "theta_rad": 1.0678380332300157,
+   "scale": 0.9114831691858964,
+   "t_ft": [
+    994157.5383887693,
+    234446.8453393199
+   ],
+   "cost": 1.82,
+   "rotation_vs_north_arrow_deg": 0.18,
+   "scale_vs_square_footage": 0.9115,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.66
+  },
+  "03": {
+   "theta_rad": 1.0772070150308992,
+   "scale": 0.9111514031976876,
+   "t_ft": [
+    994158.9114400451,
+    234446.00777128607
+   ],
+   "cost": 0.955,
+   "rotation_vs_north_arrow_deg": 0.72,
+   "scale_vs_square_footage": 0.9112,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.4
+  },
+  "04": {
+   "theta_rad": 1.0668670591248182,
+   "scale": 0.8979189218706172,
+   "t_ft": [
+    994157.4847617822,
+    234446.6655380538
+   ],
+   "cost": 0.878,
+   "rotation_vs_north_arrow_deg": 0.13,
+   "scale_vs_square_footage": 0.8979,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.26
+  },
+  "05": {
+   "theta_rad": 1.0698210087643707,
+   "scale": 0.9169481608825221,
+   "t_ft": [
+    994156.0511453059,
+    234446.37869700723
+   ],
+   "cost": 0.761,
+   "rotation_vs_north_arrow_deg": 0.3,
+   "scale_vs_square_footage": 0.9169,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.31
+  },
+  "06": {
+   "theta_rad": 1.07143384600593,
+   "scale": 0.9396101404895928,
+   "t_ft": [
+    994159.2249004736,
+    234445.0629478221
+   ],
+   "cost": 0.969,
+   "rotation_vs_north_arrow_deg": 0.39,
+   "scale_vs_square_footage": 0.9396,
+   "share_of_outline_on_footprint_edges": 1.0,
+   "median_distance_to_footprint_edge_ft": 0.37
+  }
+ }
+}

@@ -1,0 +1,3344 @@
+{
+ "type": "FeatureCollection",
+ "source": "https://data.cityofnewyork.us/resource/inkn-q76z.json",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.970048715919,
+       40.802273268891
+      ],
+      [
+       -73.969560967405,
+       40.802946138233
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "16",
+    "rw_type": "1",
+    "physicalid": "3260"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.964753117764,
+       40.806674994562
+      ],
+      [
+       -73.964849126609,
+       40.806714582488
+      ],
+      [
+       -73.964940135633,
+       40.806752566439
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 114 ST",
+    "full_street_name": "W  114 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "90735"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968584901886,
+       40.80164372824
+      ],
+      [
+       -73.968112163004,
+       40.802355334553
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W END AVE",
+    "full_street_name": "W  END AVE",
+    "streetwidth": "36",
+    "rw_type": "1",
+    "physicalid": "2772"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962476227396,
+       40.804893639364
+      ],
+      [
+       -73.963090389027,
+       40.805152662528
+      ],
+      [
+       -73.96334077499,
+       40.805258261062
+      ],
+      [
+       -73.964686325752,
+       40.805825722645
+      ],
+      [
+       -73.965204703386,
+       40.806044332501
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 113 ST",
+    "full_street_name": "W  113 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "191165"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968584901886,
+       40.80164372824
+      ],
+      [
+       -73.969397136867,
+       40.801993049033
+      ],
+      [
+       -73.969502150379,
+       40.802038212238
+      ],
+      [
+       -73.969903631429,
+       40.802210874851
+      ],
+      [
+       -73.970048715919,
+       40.802273268891
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 106 ST",
+    "full_street_name": "W  106 ST",
+    "streetwidth": "46",
+    "rw_type": "1",
+    "physicalid": "181491"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967762191827,
+       40.801315938114
+      ],
+      [
+       -73.967689410122,
+       40.802166886277
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2980"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96772406268,
+       40.805461092047
+      ],
+      [
+       -73.967726362855,
+       40.805682051784
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "6",
+    "physicalid": "202159"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968049787034,
+       40.804691958726
+      ],
+      [
+       -73.967988720204,
+       40.804740550769
+      ],
+      [
+       -73.967942864375,
+       40.804800187059
+      ],
+      [
+       -73.967916737136,
+       40.804866339672
+      ],
+      [
+       -73.967911621049,
+       40.804933415997
+      ],
+      [
+       -73.967859446112,
+       40.805194591307
+      ],
+      [
+       -73.967829738297,
+       40.805287514356
+      ],
+      [
+       -73.967784222849,
+       40.805377101584
+      ],
+      [
+       -73.96772406268,
+       40.805461092047
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "16",
+    "rw_type": "1",
+    "physicalid": "3264"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966598797692,
+       40.804131936194
+      ],
+      [
+       -73.966354530656,
+       40.804461687428
+      ],
+      [
+       -73.966110450122,
+       40.804792342147
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2976"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965216407037,
+       40.801119409124
+      ],
+      [
+       -73.966570748658,
+       40.801693150861
+      ],
+      [
+       -73.966632772225,
+       40.8017194255
+      ],
+      [
+       -73.966922180775,
+       40.801842018641
+      ],
+      [
+       -73.967147960465,
+       40.801937623284
+      ],
+      [
+       -73.967689410122,
+       40.802166886277
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 107 ST",
+    "full_street_name": "W  107 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "183450"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.964760595816,
+       40.801749871741
+      ],
+      [
+       -73.966731625783,
+       40.802579933611
+      ],
+      [
+       -73.967223575808,
+       40.802787100347
+      ],
+      [
+       -73.967498523472,
+       40.802902882714
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 108 ST",
+    "full_street_name": "W  108 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181259"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965204703386,
+       40.806044332501
+      ],
+      [
+       -73.965309810393,
+       40.806088659555
+      ],
+      [
+       -73.965404171698,
+       40.806128022043
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 113 ST",
+    "full_street_name": "W  113 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "72754"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965711879187,
+       40.800445328448
+      ],
+      [
+       -73.966803176545,
+       40.800907234657
+      ],
+      [
+       -73.966937841983,
+       40.800964153406
+      ],
+      [
+       -73.967034596535,
+       40.801005048468
+      ],
+      [
+       -73.967204045951,
+       40.801076668945
+      ],
+      [
+       -73.967762191827,
+       40.801315938114
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 106 ST",
+    "full_street_name": "W  106 ST",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "172241"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967986619524,
+       40.801405626447
+      ],
+      [
+       -73.968584901886,
+       40.80164372824
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 106 ST",
+    "full_street_name": "W  106 ST",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "23251"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967762191827,
+       40.801315938114
+      ],
+      [
+       -73.967876947265,
+       40.801361628206
+      ],
+      [
+       -73.967986619524,
+       40.801405626447
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 106 ST",
+    "full_street_name": "W  106 ST",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "23250"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.963389180143,
+       40.80363725185
+      ],
+      [
+       -73.963185447217,
+       40.803910441004
+      ],
+      [
+       -73.962923156917,
+       40.804266338053
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "119870"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965711879187,
+       40.800445328448
+      ],
+      [
+       -73.965437342322,
+       40.800820268471
+      ],
+      [
+       -73.965405899515,
+       40.800862962635
+      ],
+      [
+       -73.965216407037,
+       40.801119409124
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "172226"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967139232499,
+       40.806851746534
+      ],
+      [
+       -73.967349544936,
+       40.806970276234
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 113 ST",
+    "full_street_name": "W  113 ST",
+    "streetwidth": "42",
+    "rw_type": "1",
+    "physicalid": "72756"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962009037431,
+       40.805517712717
+      ],
+      [
+       -73.962455122724,
+       40.805705501299
+      ],
+      [
+       -73.964225466876,
+       40.806452392397
+      ],
+      [
+       -73.964305346043,
+       40.806486091633
+      ],
+      [
+       -73.964753117764,
+       40.806674994562
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 114 ST",
+    "full_street_name": "W  114 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "171930"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968083266872,
+       40.800560965111
+      ],
+      [
+       -73.968027451674,
+       40.801043468821
+      ],
+      [
+       -73.968019203052,
+       40.801116629998
+      ],
+      [
+       -73.967986619524,
+       40.801405626447
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "176494"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968647990575,
+       40.804214579545
+      ],
+      [
+       -73.968517641181,
+       40.804346701465
+      ],
+      [
+       -73.968517605669,
+       40.804346737138
+      ],
+      [
+       -73.968517570377,
+       40.804346773314
+      ],
+      [
+       -73.968373702383,
+       40.804470993756
+      ],
+      [
+       -73.968373560784,
+       40.804471119528
+      ],
+      [
+       -73.968373406182,
+       40.804471236921
+      ],
+      [
+       -73.968217122823,
+       40.804586529547
+      ],
+      [
+       -73.968049787034,
+       40.804691958726
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "26",
+    "rw_type": "1",
+    "physicalid": "3263"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967902007419,
+       40.802259436455
+      ],
+      [
+       -73.968112163004,
+       40.802355334553
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 107 ST",
+    "full_street_name": "W  107 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "21806"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968033054195,
+       40.805737491755
+      ],
+      [
+       -73.9680902555,
+       40.805759781187
+      ],
+      [
+       -73.968145797938,
+       40.805776262552
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "CATHEDRAL PKWY",
+    "full_street_name": "CATHEDRAL PKWY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23245"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967986619524,
+       40.801405626447
+      ],
+      [
+       -73.967902007419,
+       40.802259436455
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "3076"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965652866836,
+       40.805413847513
+      ],
+      [
+       -73.965428779999,
+       40.805729090231
+      ],
+      [
+       -73.965204703386,
+       40.806044332501
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2974"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967374557159,
+       40.806135215032
+      ],
+      [
+       -73.967414985591,
+       40.8061529283
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "6",
+    "physicalid": "202647"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967734387097,
+       40.806292868433
+      ],
+      [
+       -73.967666939384,
+       40.806417351391
+      ],
+      [
+       -73.967568052535,
+       40.806589616078
+      ],
+      [
+       -73.967444885346,
+       40.806804179338
+      ],
+      [
+       -73.967349544936,
+       40.806970276234
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "202162"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96792821517,
+       40.805935135617
+      ],
+      [
+       -73.967734387097,
+       40.806292868433
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "202160"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.9678645241,
+       40.800468909402
+      ],
+      [
+       -73.96780120316,
+       40.800980980897
+      ],
+      [
+       -73.967792135019,
+       40.801058840231
+      ],
+      [
+       -73.967762191827,
+       40.801315938114
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "176479"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967240253377,
+       40.803615940054
+      ],
+      [
+       -73.967046258693,
+       40.803883084951
+      ],
+      [
+       -73.966804566568,
+       40.804215819661
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "183460"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967374557159,
+       40.806135215032
+      ],
+      [
+       -73.967139232499,
+       40.806851746534
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "16",
+    "rw_type": "1",
+    "physicalid": "3266"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96386255523,
+       40.802980296748
+      ],
+      [
+       -73.964344069972,
+       40.803182819823
+      ],
+      [
+       -73.965427698527,
+       40.80363857675
+      ],
+      [
+       -73.965566279953,
+       40.803696860227
+      ],
+      [
+       -73.966036308237,
+       40.803894757636
+      ],
+      [
+       -73.966176244894,
+       40.803953763813
+      ],
+      [
+       -73.966598797692,
+       40.804131936194
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "CATHEDRAL PKWY",
+    "full_street_name": "CATHEDRAL PKWY",
+    "streetwidth": "50",
+    "rw_type": "1",
+    "physicalid": "164224"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969056842778,
+       40.800969070152
+      ],
+      [
+       -73.968834159167,
+       40.801277667837
+      ],
+      [
+       -73.968742761061,
+       40.801411895493
+      ],
+      [
+       -73.968584901886,
+       40.80164372824
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W END AVE",
+    "full_street_name": "W  END AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "172249"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966804566568,
+       40.804215819661
+      ],
+      [
+       -73.966562929996,
+       40.804548141584
+      ],
+      [
+       -73.966321291236,
+       40.804880454775
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2864"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.964302297031,
+       40.80238090868
+      ],
+      [
+       -73.964754104071,
+       40.802571718247
+      ],
+      [
+       -73.967045500701,
+       40.80353891361
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 109 ST",
+    "full_street_name": "W  109 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "164225"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968083266872,
+       40.800560965111
+      ],
+      [
+       -73.968890187514,
+       40.800899184019
+      ],
+      [
+       -73.969056842778,
+       40.800969070152
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 105 ST",
+    "full_street_name": "W  105 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "183449"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967902007419,
+       40.802259436455
+      ],
+      [
+       -73.967790635727,
+       40.802803443737
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "3075"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968033054195,
+       40.805737491755
+      ],
+      [
+       -73.96792821517,
+       40.805935135617
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "3246"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969114588774,
+       40.80356309391
+      ],
+      [
+       -73.969276380559,
+       40.803634701384
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 108 ST",
+    "full_street_name": "W  108 ST",
+    "streetwidth": "44",
+    "rw_type": "1",
+    "physicalid": "82421"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969388620588,
+       40.803678711689
+      ],
+      [
+       -73.968608368014,
+       40.804879209011
+      ],
+      [
+       -73.968395994436,
+       40.80528020808
+      ],
+      [
+       -73.968145797938,
+       40.805776262552
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "3125"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96772406268,
+       40.805461092047
+      ],
+      [
+       -73.967610714018,
+       40.805620925763
+      ],
+      [
+       -73.967514071128,
+       40.805787607624
+      ],
+      [
+       -73.967435142439,
+       40.80595954463
+      ],
+      [
+       -73.967435118593,
+       40.805959616994
+      ],
+      [
+       -73.967374557159,
+       40.806135215032
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "16",
+    "rw_type": "1",
+    "physicalid": "3265"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966321291236,
+       40.804880454775
+      ],
+      [
+       -73.966297014302,
+       40.804912601041
+      ],
+      [
+       -73.966083333606,
+       40.805195543128
+      ],
+      [
+       -73.965854454408,
+       40.805498608571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "190599"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.963389180143,
+       40.80363725185
+      ],
+      [
+       -73.963927924194,
+       40.803865845575
+      ],
+      [
+       -73.964174806759,
+       40.803970652517
+      ],
+      [
+       -73.964414173966,
+       40.804072267774
+      ],
+      [
+       -73.964970716323,
+       40.804308526358
+      ],
+      [
+       -73.965228359616,
+       40.80441789768
+      ],
+      [
+       -73.965588983797,
+       40.804570983131
+      ],
+      [
+       -73.965645340038,
+       40.804594905889
+      ],
+      [
+       -73.966110450122,
+       40.804792342147
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 111 ST",
+    "full_street_name": "W  111 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "183892"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962476227396,
+       40.804893639364
+      ],
+      [
+       -73.962009037431,
+       40.805517712717
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3833"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968049787034,
+       40.804691958726
+      ],
+      [
+       -73.96811417978,
+       40.804750508865
+      ],
+      [
+       -73.968161940448,
+       40.804820914458
+      ],
+      [
+       -73.968188046506,
+       40.804898643433
+      ],
+      [
+       -73.96819055661,
+       40.804977825034
+      ],
+      [
+       -73.968170978356,
+       40.805052668851
+      ],
+      [
+       -73.967930020436,
+       40.805483814949
+      ],
+      [
+       -73.967906775283,
+       40.805520350651
+      ],
+      [
+       -73.967898196208,
+       40.80556687742
+      ],
+      [
+       -73.96791260679,
+       40.805617579274
+      ],
+      [
+       -73.967951871213,
+       40.805662263848
+      ],
+      [
+       -73.968007983122,
+       40.805691815884
+      ],
+      [
+       -73.968052609507,
+       40.805700626323
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "CATHEDRAL PKWY",
+    "full_street_name": "CATHEDRAL PKWY",
+    "streetwidth": "25",
+    "rw_type": "1",
+    "physicalid": "23244"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969560967405,
+       40.802946138233
+      ],
+      [
+       -73.969340433397,
+       40.803260071022
+      ],
+      [
+       -73.969114588774,
+       40.80356309391
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "16",
+    "rw_type": "1",
+    "physicalid": "176463"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968112163004,
+       40.802355334553
+      ],
+      [
+       -73.968391459444,
+       40.802469230845
+      ],
+      [
+       -73.969015622549,
+       40.802723757396
+      ],
+      [
+       -73.969092406615,
+       40.802755068459
+      ],
+      [
+       -73.969440317878,
+       40.80289694013
+      ],
+      [
+       -73.969560967405,
+       40.802946138233
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 107 ST",
+    "full_street_name": "W  107 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181281"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962923156917,
+       40.804266338053
+      ],
+      [
+       -73.963794210149,
+       40.804632022431
+      ],
+      [
+       -73.96401707804,
+       40.804725584592
+      ],
+      [
+       -73.964510748911,
+       40.804932829876
+      ],
+      [
+       -73.964832476222,
+       40.805068331349
+      ],
+      [
+       -73.965652866836,
+       40.805413847513
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 112 ST",
+    "full_street_name": "W  112 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "191173"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96768345448,
+       40.802979698085
+      ],
+      [
+       -73.968019512011,
+       40.803116767446
+      ],
+      [
+       -73.968973518971,
+       40.803505873958
+      ],
+      [
+       -73.969114588774,
+       40.80356309391
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 108 ST",
+    "full_street_name": "W  108 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181485"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969114588774,
+       40.80356309391
+      ],
+      [
+       -73.968647990575,
+       40.804214579545
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "26",
+    "rw_type": "1",
+    "physicalid": "3262"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966321291236,
+       40.804880454775
+      ],
+      [
+       -73.966786594908,
+       40.805073057105
+      ],
+      [
+       -73.967256757206,
+       40.805267667384
+      ],
+      [
+       -73.96772406268,
+       40.805461092047
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 111 ST",
+    "full_street_name": "W  111 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "183497"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967866994926,
+       40.805819886689
+      ],
+      [
+       -73.967924398506,
+       40.805834673161
+      ],
+      [
+       -73.96792821517,
+       40.805935135617
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "6",
+    "physicalid": "202828"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967734387097,
+       40.806292868433
+      ],
+      [
+       -73.967800999737,
+       40.806318578814
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "6",
+    "physicalid": "202310"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969276380559,
+       40.803634701384
+      ],
+      [
+       -73.969326570285,
+       40.803655336546
+      ],
+      [
+       -73.969388620588,
+       40.803678711689
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 108 ST",
+    "full_street_name": "W  108 ST",
+    "streetwidth": "44",
+    "rw_type": "1",
+    "physicalid": "82422"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96386255523,
+       40.802980296748
+      ],
+      [
+       -73.963680762542,
+       40.803230256818
+      ],
+      [
+       -73.963389180143,
+       40.80363725185
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "119871"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967692862542,
+       40.80627467585
+      ],
+      [
+       -73.967734387097,
+       40.806292868433
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "6",
+    "physicalid": "202651"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967498523472,
+       40.802902882714
+      ],
+      [
+       -73.967045500701,
+       40.80353891361
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2978"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967240253377,
+       40.803615940054
+      ],
+      [
+       -73.968241661024,
+       40.804042451382
+      ],
+      [
+       -73.968319132497,
+       40.804075270027
+      ],
+      [
+       -73.968647990575,
+       40.804214579545
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 109 ST",
+    "full_street_name": "W  109 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181479"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.970217242919,
+       40.802344110048
+      ],
+      [
+       -73.969276380559,
+       40.803634701384
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "3248"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.968112163004,
+       40.802355334553
+      ],
+      [
+       -73.967790635727,
+       40.802803443737
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "3074"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967689410122,
+       40.802166886277
+      ],
+      [
+       -73.967590044786,
+       40.802644946408
+      ],
+      [
+       -73.967498523472,
+       40.802902882714
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2979"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.964302297031,
+       40.80238090868
+      ],
+      [
+       -73.96386255523,
+       40.802980296748
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "35",
+    "rw_type": "1",
+    "physicalid": "3829"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.962923156917,
+       40.804266338053
+      ],
+      [
+       -73.962476227396,
+       40.804893639364
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3832"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966598797692,
+       40.804131936194
+      ],
+      [
+       -73.966702362203,
+       40.804176735472
+      ],
+      [
+       -73.966804566568,
+       40.804215819661
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "CATHEDRAL PKWY",
+    "full_street_name": "CATHEDRAL PKWY",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "23242"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965398363519,
+       40.806129025951
+      ],
+      [
+       -73.964940135633,
+       40.806752566439
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2867"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966110450122,
+       40.804792342147
+      ],
+      [
+       -73.966217144514,
+       40.80483652461
+      ],
+      [
+       -73.966321291236,
+       40.804880454775
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 111 ST",
+    "full_street_name": "W  111 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "89804"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965216407037,
+       40.801119409124
+      ],
+      [
+       -73.964760595816,
+       40.801749871741
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3827"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.96768345448,
+       40.802979698085
+      ],
+      [
+       -73.967240253377,
+       40.803615940054
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2862"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965854454408,
+       40.805498608571
+      ],
+      [
+       -73.965629313785,
+       40.805813319974
+      ],
+      [
+       -73.965404171698,
+       40.806128022043
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2866"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965398363519,
+       40.806129025951
+      ],
+      [
+       -73.965828688194,
+       40.806305099479
+      ],
+      [
+       -73.966343744535,
+       40.806519939935
+      ],
+      [
+       -73.966473500288,
+       40.806574063093
+      ],
+      [
+       -73.967139232499,
+       40.806851746534
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 113 ST",
+    "full_street_name": "W  113 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "181284"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965652866836,
+       40.805413847513
+      ],
+      [
+       -73.965765283416,
+       40.805461265321
+      ],
+      [
+       -73.965854454408,
+       40.805498608571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 112 ST",
+    "full_street_name": "W  112 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "24806"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965854454408,
+       40.805498608571
+      ],
+      [
+       -73.967374557159,
+       40.806135215032
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 112 ST",
+    "full_street_name": "W  112 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "24808"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967498523472,
+       40.802902882714
+      ],
+      [
+       -73.96757626804,
+       40.802935511969
+      ],
+      [
+       -73.96768345448,
+       40.802979698085
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 108 ST",
+    "full_street_name": "W  108 ST",
+    "streetwidth": "34",
+    "rw_type": "1",
+    "physicalid": "82419"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967478337516,
+       40.80618068493
+      ],
+      [
+       -73.967477122844,
+       40.806184522503
+      ],
+      [
+       -73.967476359493,
+       40.806188426653
+      ],
+      [
+       -73.967476053444,
+       40.806192366797
+      ],
+      [
+       -73.967476207093,
+       40.806196312069
+      ],
+      [
+       -73.967476819238,
+       40.806200231564
+      ],
+      [
+       -73.967477885082,
+       40.806204094578
+      ],
+      [
+       -73.967479396276,
+       40.806207870851
+      ],
+      [
+       -73.967481340983,
+       40.8062115308
+      ],
+      [
+       -73.967483703968,
+       40.806215045755
+      ],
+      [
+       -73.967486466722,
+       40.806218388183
+      ],
+      [
+       -73.9674896076,
+       40.806221531898
+      ],
+      [
+       -73.967493102001,
+       40.806224452276
+      ],
+      [
+       -73.967496922549,
+       40.80622712644
+      ],
+      [
+       -73.967501039316,
+       40.806229533441
+      ],
+      [
+       -73.967505420054,
+       40.806231654423
+      ]
+     ],
+     [
+      [
+       -73.967505420054,
+       40.806231654423
+      ],
+      [
+       -73.967510030442,
+       40.806233472744
+      ],
+      [
+       -73.967514834365,
+       40.806234974189
+      ],
+      [
+       -73.967519794191,
+       40.806236146995
+      ],
+      [
+       -73.967524871066,
+       40.806236981977
+      ],
+      [
+       -73.967530025222,
+       40.806237472592
+      ],
+      [
+       -73.967535216282,
+       40.806237614998
+      ],
+      [
+       -73.967540403583,
+       40.80623740808
+      ],
+      [
+       -73.967545546489,
+       40.806236853457
+      ],
+      [
+       -73.967550604714,
+       40.806235955475
+      ],
+      [
+       -73.967555538633,
+       40.806234721168
+      ],
+      [
+       -73.967560309596,
+       40.806233160206
+      ],
+      [
+       -73.967564880231,
+       40.806231284815
+      ],
+      [
+       -73.967569214733,
+       40.806229109687
+      ],
+      [
+       -73.967573279147,
+       40.806226651861
+      ],
+      [
+       -73.967577041634,
+       40.80622393059
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "7",
+    "physicalid": "202165"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.963185447217,
+       40.803910441004
+      ],
+      [
+       -73.962003088508,
+       40.8032744643
+      ],
+      [
+       -73.96152700156,
+       40.803077320186
+      ],
+      [
+       -73.961465022098,
+       40.803058028772
+      ],
+      [
+       -73.961414316229,
+       40.803034459332
+      ],
+      [
+       -73.961360796854,
+       40.803004465188
+      ],
+      [
+       -73.961321370836,
+       40.802965911042
+      ],
+      [
+       -73.961310302043,
+       40.802921344556
+      ],
+      [
+       -73.961313495625,
+       40.802880395863
+      ],
+      [
+       -73.961326195009,
+       40.80284667671
+      ],
+      [
+       -73.961343644152,
+       40.802821390503
+      ],
+      [
+       -73.961364261845,
+       40.802799718029
+      ],
+      [
+       -73.961384876768,
+       40.80278165906
+      ],
+      [
+       -73.961397570289,
+       40.802757575086
+      ],
+      [
+       -73.96140393193,
+       40.802720240625
+      ],
+      [
+       -73.961407133089,
+       40.802667248237
+      ],
+      [
+       -73.961408788716,
+       40.802545604163
+      ]
+     ],
+     [
+      [
+       -73.961408788716,
+       40.802545604163
+      ],
+      [
+       -73.96140835285,
+       40.802541054404
+      ],
+      [
+       -73.961408425581,
+       40.802536492939
+      ],
+      [
+       -73.961409006387,
+       40.802531952537
+      ],
+      [
+       -73.961410091094,
+       40.802527465819
+      ],
+      [
+       -73.96141167191,
+       40.802523065015
+      ],
+      [
+       -73.961413737479,
+       40.802518781744
+      ],
+      [
+       -73.961416272961,
+       40.802514646776
+      ],
+      [
+       -73.961419260141,
+       40.802510689817
+      ],
+      [
+       -73.961422677558,
+       40.802506939295
+      ],
+      [
+       -73.961426500661,
+       40.802503422154
+      ],
+      [
+       -73.961430701986,
+       40.802500163662
+      ],
+      [
+       -73.961435251348,
+       40.802497187228
+      ],
+      [
+       -73.961440116064,
+       40.802494514235
+      ],
+      [
+       -73.961445261187,
+       40.802492163887
+      ]
+     ],
+     [
+      [
+       -73.961445261187,
+       40.802492163887
+      ],
+      [
+       -73.961450649767,
+       40.80249015309
+      ],
+      [
+       -73.961456243074,
+       40.802488496269
+      ],
+      [
+       -73.961462000927,
+       40.802487205328
+      ],
+      [
+       -73.961467881959,
+       40.802486289541
+      ],
+      [
+       -73.961473843921,
+       40.802485755487
+      ],
+      [
+       -73.961479843982,
+       40.802485607002
+      ],
+      [
+       -73.961485839035,
+       40.802485845154
+      ],
+      [
+       -73.961491786012,
+       40.802486468231
+      ],
+      [
+       -73.961497642189,
+       40.802487471758
+      ],
+      [
+       -73.961503365494,
+       40.802488848524
+      ],
+      [
+       -73.961508914811,
+       40.802490588639
+      ],
+      [
+       -73.961514250272,
+       40.802492679601
+      ],
+      [
+       -73.961519333546,
+       40.802495106389
+      ],
+      [
+       -73.961524128115,
+       40.802497851569
+      ]
+     ],
+     [
+      [
+       -73.961524128115,
+       40.802497851569
+      ],
+      [
+       -73.96307742451,
+       40.803153168768
+      ]
+     ],
+     [
+      [
+       -73.96307742451,
+       40.803153168768
+      ],
+      [
+       -73.963100257973,
+       40.803162493367
+      ],
+      [
+       -73.963124025672,
+       40.803170355254
+      ],
+      [
+       -73.963148565676,
+       40.803176700865
+      ],
+      [
+       -73.963173710789,
+       40.803181486968
+      ],
+      [
+       -73.963199289694,
+       40.803184680954
+      ]
+     ],
+     [
+      [
+       -73.963199289694,
+       40.803184680954
+      ],
+      [
+       -73.963225128317,
+       40.803186261003
+      ],
+      [
+       -73.963251050412,
+       40.803186216386
+      ],
+      [
+       -73.963276879364,
+       40.803184547406
+      ],
+      [
+       -73.963302439195,
+       40.803181265433
+      ],
+      [
+       -73.963327555759,
+       40.803176392828
+      ]
+     ],
+     [
+      [
+       -73.963327555759,
+       40.803176392828
+      ],
+      [
+       -73.963353232441,
+       40.803169566124
+      ],
+      [
+       -73.963379560412,
+       40.803164365515
+      ],
+      [
+       -73.963406361659,
+       40.803160826164
+      ],
+      [
+       -73.963433454964,
+       40.803158972004
+      ],
+      [
+       -73.963460657139,
+       40.803158815572
+      ],
+      [
+       -73.963487784257,
+       40.803160357924
+      ],
+      [
+       -73.9635146529,
+       40.803163588633
+      ]
+     ],
+     [
+      [
+       -73.9635146529,
+       40.803163588633
+      ],
+      [
+       -73.963541081716,
+       40.803168485686
+      ],
+      [
+       -73.963566891701,
+       40.803175016173
+      ],
+      [
+       -73.963591908338,
+       40.803183135939
+      ],
+      [
+       -73.963615962476,
+       40.803192790081
+      ],
+      [
+       -73.963638891471,
+       40.803203913319
+      ],
+      [
+       -73.963660540287,
+       40.803216430444
+      ],
+      [
+       -73.963680762542,
+       40.803230256818
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "DRIVEWAY",
+    "full_street_name": "DRIVEWAY",
+    "streetwidth": "14",
+    "rw_type": "8",
+    "physicalid": "119874"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967689410122,
+       40.802166886277
+      ],
+      [
+       -73.967801728064,
+       40.802213905902
+      ],
+      [
+       -73.967902007419,
+       40.802259436455
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 107 ST",
+    "full_street_name": "W  107 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "21805"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967045500701,
+       40.80353891361
+      ],
+      [
+       -73.967142621412,
+       40.803576420479
+      ],
+      [
+       -73.967240253377,
+       40.803615940054
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 109 ST",
+    "full_street_name": "W  109 ST",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "82172"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967414985591,
+       40.8061529283
+      ],
+      [
+       -73.967478337516,
+       40.80618068493
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "7",
+    "physicalid": "202316"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967478337516,
+       40.80618068493
+      ],
+      [
+       -73.967482157655,
+       40.806178122899
+      ],
+      [
+       -73.967486253119,
+       40.806175819486
+      ],
+      [
+       -73.967490593675,
+       40.806173791694
+      ],
+      [
+       -73.967495147284,
+       40.806172054493
+      ],
+      [
+       -73.967499880331,
+       40.806170620706
+      ],
+      [
+       -73.967504757879,
+       40.806169500917
+      ],
+      [
+       -73.967509743922,
+       40.806168703392
+      ],
+      [
+       -73.967514801655,
+       40.806168234017
+      ],
+      [
+       -73.967519893743,
+       40.806168096258
+      ],
+      [
+       -73.967524982598,
+       40.806168291132
+      ],
+      [
+       -73.967530030656,
+       40.8061688172
+      ],
+      [
+       -73.967535000652,
+       40.806169670579
+      ],
+      [
+       -73.967539855899,
+       40.806170844969
+      ],
+      [
+       -73.967544560558,
+       40.806172331702
+      ],
+      [
+       -73.9675490799,
+       40.806174119802
+      ]
+     ],
+     [
+      [
+       -73.9675490799,
+       40.806174119802
+      ],
+      [
+       -73.967553380594,
+       40.806176196052
+      ],
+      [
+       -73.967557430865,
+       40.806178545147
+      ],
+      [
+       -73.967561200816,
+       40.806181149745
+      ],
+      [
+       -73.967564662617,
+       40.806183990621
+      ],
+      [
+       -73.967567790714,
+       40.806187046803
+      ],
+      [
+       -73.967570562017,
+       40.806190295732
+      ],
+      [
+       -73.967572956068,
+       40.806193713425
+      ],
+      [
+       -73.967574955196,
+       40.806197274653
+      ],
+      [
+       -73.967576544642,
+       40.806200953127
+      ],
+      [
+       -73.967577712674,
+       40.806204721696
+      ],
+      [
+       -73.96757845067,
+       40.806208552539
+      ],
+      [
+       -73.967578753183,
+       40.806212417378
+      ],
+      [
+       -73.967578617978,
+       40.806216287684
+      ],
+      [
+       -73.967578046055,
+       40.806220134888
+      ],
+      [
+       -73.967577041634,
+       40.80622393059
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "7",
+    "physicalid": "202164"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967577041634,
+       40.80622393059
+      ],
+      [
+       -73.967692862542,
+       40.80627467585
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "7",
+    "physicalid": "202166"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967726362855,
+       40.805682051784
+      ],
+      [
+       -73.967732884159,
+       40.805699319334
+      ],
+      [
+       -73.96774129902,
+       40.805716107375
+      ],
+      [
+       -73.967751547464,
+       40.805732296254
+      ],
+      [
+       -73.967763556446,
+       40.805747770589
+      ],
+      [
+       -73.967777240375,
+       40.805762420089
+      ]
+     ],
+     [
+      [
+       -73.967777240375,
+       40.805762420089
+      ],
+      [
+       -73.967792501905,
+       40.805776140357
+      ],
+      [
+       -73.967809232083,
+       40.805788833577
+      ],
+      [
+       -73.967827311669,
+       40.805800409283
+      ],
+      [
+       -73.967846611803,
+       40.80581078497
+      ],
+      [
+       -73.967866994926,
+       40.805819886689
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "PEDESTRIAN PATH",
+    "full_street_name": "PEDESTRIAN PATH",
+    "streetwidth": null,
+    "rw_type": "7",
+    "physicalid": "202830"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.970048715919,
+       40.802273268891
+      ],
+      [
+       -73.970080649269,
+       40.802286692403
+      ],
+      [
+       -73.970176575918,
+       40.802327015857
+      ],
+      [
+       -73.970217242919,
+       40.802344110048
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 106 ST",
+    "full_street_name": "W  106 ST",
+    "streetwidth": null,
+    "rw_type": "7",
+    "physicalid": "202514"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966804566568,
+       40.804215819661
+      ],
+      [
+       -73.968049787034,
+       40.804691958726
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "CATHEDRAL PKWY",
+    "full_street_name": "CATHEDRAL PKWY",
+    "streetwidth": "50",
+    "rw_type": "1",
+    "physicalid": "23243"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.966110450122,
+       40.804792342147
+      ],
+      [
+       -73.966088951843,
+       40.804821541924
+      ],
+      [
+       -73.965876573778,
+       40.805110002113
+      ],
+      [
+       -73.965652866836,
+       40.805413847513
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "190598"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967045500701,
+       40.80353891361
+      ],
+      [
+       -73.96685247298,
+       40.803795180574
+      ],
+      [
+       -73.966598797692,
+       40.804131936194
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "183457"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.965204703386,
+       40.806044332501
+      ],
+      [
+       -73.964753117764,
+       40.806674994562
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2973"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.9678645241,
+       40.800468909402
+      ],
+      [
+       -73.967973735721,
+       40.800515108139
+      ],
+      [
+       -73.968083266872,
+       40.800560965111
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "W 105 ST",
+    "full_street_name": "W  105 ST",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "23433"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.964760595816,
+       40.801749871741
+      ],
+      [
+       -73.964302297031,
+       40.80238090868
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "AMSTERDAM AVE",
+    "full_street_name": "AMSTERDAM AVE",
+    "streetwidth": "60",
+    "rw_type": "1",
+    "physicalid": "3828"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.967790635727,
+       40.802803443737
+      ],
+      [
+       -73.96768345448,
+       40.802979698085
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "BROADWAY",
+    "full_street_name": "BROADWAY",
+    "streetwidth": "40",
+    "rw_type": "1",
+    "physicalid": "2861"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -73.969276380559,
+       40.803634701384
+      ],
+      [
+       -73.968496361177,
+       40.804840528991
+      ],
+      [
+       -73.968052609507,
+       40.805700626323
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "stname_label": "RIVERSIDE DR",
+    "full_street_name": "RIVERSIDE DR",
+    "streetwidth": "30",
+    "rw_type": "1",
+    "physicalid": "3247"
+   }
+  }
+ ]
+}

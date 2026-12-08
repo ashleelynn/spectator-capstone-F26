@@ -1,0 +1,91 @@
+{
+ "hall": "wallach",
+ "bin": "1082160",
+ "fetched_at": "2026-12-08T05:02:49+00:00",
+ "footprint": {
+  "name": "Wallach",
+  "bin": "1082160",
+  "doitt_id": "552723",
+  "shape_area": 1401.640625,
+  "base_bbl": "1018860001",
+  "objectid": "118688",
+  "construction_year": "1912",
+  "feature_code": "2100",
+  "geom_source": "Photogrammetric",
+  "ground_elevation": 128.0,
+  "height_roof": 105.16,
+  "last_edited_date": "2017-08-22T18:59:49.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018860001",
+  "shape_length": 162.05263099986672
+ },
+ "centroid_lonlat": [
+  -73.9619552831846,
+  40.80605761071066
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      994843.1782454111,
+      232993.44619999477
+     ],
+     [
+      994814.4614351478,
+      232941.7346779964
+     ],
+     [
+      994780.7393849689,
+      232881.0090648
+     ],
+     [
+      994775.7718744507,
+      232872.06419882932
+     ],
+     [
+      994764.1695329781,
+      232878.5071004167
+     ],
+     [
+      994721.3982839623,
+      232902.25935291292
+     ],
+     [
+      994760.9661239177,
+      232973.51119403422
+     ],
+     [
+      994788.8046547837,
+      233023.64102558212
+     ],
+     [
+      994843.1782454111,
+      232993.44619999477
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018860001",
+ "pluto": {
+  "address": "1100 AMSTERDAM AVENUE",
+  "ownername": "TRUSTEES OF COLUMBIA UNV",
+  "numfloors": "14.0000000",
+  "numbldgs": "9",
+  "yearbuilt": "1912",
+  "yearalter1": "1997",
+  "yearalter2": "0",
+  "bldgclass": "W6",
+  "landuse": "8",
+  "lotarea": "398094",
+  "bldgarea": "1670868",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}

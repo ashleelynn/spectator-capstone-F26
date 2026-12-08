@@ -1,0 +1,123 @@
+{
+ "hall": "ruggles",
+ "bin": "1057033",
+ "fetched_at": "2026-12-08T05:03:53+00:00",
+ "footprint": {
+  "name": "Ruggles",
+  "bin": "1057033",
+  "doitt_id": "807205",
+  "shape_area": 818.859375,
+  "base_bbl": "1018850037",
+  "objectid": "543471",
+  "construction_year": "1930",
+  "feature_code": "2100",
+  "geom_source": "Photogrammetric",
+  "ground_elevation": 124.0,
+  "height_roof": 89.84,
+  "last_edited_date": "2017-08-22T18:12:12.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018850037",
+  "shape_length": 164.34227040087373
+ },
+ "centroid_lonlat": [
+  -73.96272671768952,
+  40.805592686151506
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      994622.0106711318,
+      232796.8294217418
+     ],
+     [
+      994609.0622043011,
+      232773.55977841193
+     ],
+     [
+      994590.1593508647,
+      232784.07845964696
+     ],
+     [
+      994576.2627231929,
+      232759.1050790108
+     ],
+     [
+      994595.1655764864,
+      232748.58639761416
+     ],
+     [
+      994581.3447362018,
+      232723.7491719332
+     ],
+     [
+      994515.8336983579,
+      232760.20317238054
+     ],
+     [
+      994529.6542106114,
+      232785.0403984853
+     ],
+     [
+      994550.4159847492,
+      232773.48759826244
+     ],
+     [
+      994552.524248559,
+      232777.27630530563
+     ],
+     [
+      994549.9202505267,
+      232778.72512151295
+     ],
+     [
+      994561.708614511,
+      232799.91012312658
+     ],
+     [
+      994549.3556180494,
+      232806.78379820753
+     ],
+     [
+      994543.5508384283,
+      232810.01377891956
+     ],
+     [
+      994556.4993051275,
+      232833.28342224137
+     ],
+     [
+      994575.9943490473,
+      232822.435345245
+     ],
+     [
+      994622.0106711318,
+      232796.8294217418
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018850037",
+ "pluto": {
+  "address": "508 WEST 114 STREET",
+  "ownername": "TRUST COLUMBIA UNIVER",
+  "numfloors": "8.0000000",
+  "numbldgs": "1",
+  "yearbuilt": "1930",
+  "yearalter1": "0",
+  "yearalter2": "0",
+  "bldgclass": "W6",
+  "landuse": "8",
+  "lotarea": "7575",
+  "bldgarea": "48108",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "hall": "carman",
+ "bin": "1082692",
+ "fetched_at": "2026-12-08T05:02:25+00:00",
+ "footprint": {
+  "name": "Carman",
+  "bin": "1082692",
+  "doitt_id": "92109",
+  "shape_area": 1952.265625,
+  "base_bbl": "1018860001",
+  "objectid": "448123",
+  "construction_year": "1912",
+  "feature_code": "2100",
+  "geom_source": "Photogrammetric",
+  "ground_elevation": 123.0,
+  "height_roof": 142.69,
+  "last_edited_date": "2017-08-22T18:15:47.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018860001",
+  "shape_length": 217.31025730252014
+ },
+ "centroid_lonlat": [
+  -73.96418161210967,
+  40.806635436647156
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      994257.6310687842,
+      233141.28088968925
+     ],
+     [
+      994254.4279907573,
+      233135.4931702077
+     ],
+     [
+      994263.3000222244,
+      233130.58340250835
+     ],
+     [
+      994270.1697604308,
+      233126.78190035274
+     ],
+     [
+      994259.9256849326,
+      233108.27012255436
+     ],
+     [
+      994245.730173322,
+      233082.6185934308
+     ],
+     [
+      994233.1042117497,
+      233089.60578537226
+     ],
+     [
+      994184.0514778786,
+      233116.7514039963
+     ],
+     [
+      994114.9374282687,
+      233154.9990364863
+     ],
+     [
+      994112.0069872712,
+      233149.70377055506
+     ],
+     [
+      994061.9499902073,
+      233177.4051626561
+     ],
+     [
+      994092.5230961333,
+      233232.65145503712
+     ],
+     [
+      994167.1833957284,
+      233191.33460260456
+     ],
+     [
+      994228.7495587337,
+      233157.26379948476
+     ],
+     [
+      994257.6310687842,
+      233141.28088968925
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018860001",
+ "pluto": {
+  "address": "1100 AMSTERDAM AVENUE",
+  "ownername": "TRUSTEES OF COLUMBIA UNV",
+  "numfloors": "14.0000000",
+  "numbldgs": "9",
+  "yearbuilt": "1912",
+  "yearalter1": "1997",
+  "yearalter2": "0",
+  "bldgclass": "W6",
+  "landuse": "8",
+  "lotarea": "398094",
+  "bldgarea": "1670868",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}

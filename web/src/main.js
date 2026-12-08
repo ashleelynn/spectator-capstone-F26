@@ -2,6 +2,7 @@ import { RoomScene } from './scene.js';
 import * as L from './layout.js';
 import { fmtFtIn, toIn } from './geometry.js';
 import { compass, dayTimeline, fmtClock, localToUtcMs, roomSun, sunPosition } from './sun.js';
+import { initAgent } from './agent.js';
 
 const HALL = 'broadway';
 const HALL_NAME = 'Broadway Hall';
@@ -51,6 +52,34 @@ const scene = new RoomScene($('viewport'), {
   onEmptyClick: () => select(null),
   onCompass: (deg) => { $('needle').setAttribute('transform', `rotate(${deg})`); },
 });
+
+// What Agent Shaft gets to see: the room id (the server looks up the facts itself) and the
+// student's current layout and assumptions. Furniture sizes are typical, not Columbia's.
+const r2 = (v) => Math.round(v * 100) / 100;
+function agentContext() {
+  const { ctx, items, status } = state;
+  const floor = L.openFloor(ctx, items);
+  return {
+    hall: HALL, hallName: HALL_NAME, room: state.roomId, roomData: state.data.rooms[state.roomId],
+    assume: state.assume,
+    layout: {
+      furniture: items.map((it) => {
+        const [fw, fd] = L.footprint(it);
+        const st = status.get(it.id);
+        return {
+          name: it.name, size: `${fmtFtIn(it.w)} × ${fmtFtIn(it.d)}`, height: fmtFtIn(it.h),
+          ...(it.type === 'bed' ? { space_under_bed: fmtFtIn(L.bedUnderside(it)) } : {}),
+          corner_x_ft: r2(it.x0), corner_z_ft: r2(it.z0), footprint_ft: [r2(fw), r2(fd)],
+          fits: st?.ok ?? true, notes: st ? [...st.errors, ...st.warnings] : [],
+        };
+      }),
+      checks: [...$('checks').querySelectorAll('.check span:last-child')].map((n) => n.textContent),
+      open_floor_sf: Math.round(floor.free), total_floor_sf: Math.round(floor.total),
+      sun_view_shown: `${state.date} ${fmtClock(state.minutes)}`,
+    },
+  };
+}
+const agent = initAgent({ getContext: agentContext });
 
 // ------------------------------------------------------------------ persistence
 function persist() {
@@ -107,6 +136,7 @@ function loadRoom(id) {
   renderRight();
   renderSunbar();
   update();
+  agent.setRoom(id);
 }
 
 const windows = () => state.ctx.windows;
