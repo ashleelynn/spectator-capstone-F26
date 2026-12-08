@@ -141,7 +141,8 @@ const v1 = (u) => (trim(u).endsWith('/v1') ? trim(u) : `${trim(u)}/v1`);
 
 // Picks the provider from whichever key is in web/.env.local. OpenRouter wins if both are set.
 // *_BASE_URL overrides exist for testing against a local stand-in server.
-function provider(env) {
+function provider(raw) {
+  const env = Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, String(v ?? '').trim()]));
   if (env.OPENROUTER_API_KEY) {
     return {
       name: 'OpenRouter', style: 'chat', key: env.OPENROUTER_API_KEY, keyVar: 'OPENROUTER_API_KEY', modelVar: 'OPENROUTER_MODEL',
