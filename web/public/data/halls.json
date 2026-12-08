@@ -1,0 +1,100 @@
+{
+ "halls": [
+  {
+   "hall": "broadway",
+   "name": "Broadway Hall",
+   "rooms": 336,
+   "floors": 11
+  },
+  {
+   "hall": "carman",
+   "name": "Carman Hall",
+   "rooms": 299,
+   "floors": 13
+  },
+  {
+   "hall": "claremont",
+   "name": "47 Claremont",
+   "rooms": 96,
+   "floors": 6
+  },
+  {
+   "hall": "eastcampus",
+   "name": "East Campus",
+   "rooms": 658,
+   "floors": 23
+  },
+  {
+   "hall": "furnald",
+   "name": "Furnald Hall",
+   "rooms": 206,
+   "floors": 9
+  },
+  {
+   "hall": "harmony",
+   "name": "Harmony Hall",
+   "rooms": 88,
+   "floors": 9
+  },
+  {
+   "hall": "hogan",
+   "name": "Hogan Hall",
+   "rooms": 116,
+   "floors": 6
+  },
+  {
+   "hall": "johnjay",
+   "name": "John Jay Hall",
+   "rooms": 447,
+   "floors": 11
+  },
+  {
+   "hall": "mcbain",
+   "name": "McBain Hall",
+   "rooms": 224,
+   "floors": 8
+  },
+  {
+   "hall": "river",
+   "name": "River Hall",
+   "rooms": 127,
+   "floors": 6
+  },
+  {
+   "hall": "ruggles",
+   "name": "Ruggles Hall",
+   "rooms": 134,
+   "floors": 8
+  },
+  {
+   "hall": "schapiro",
+   "name": "Schapiro Hall",
+   "rooms": 325,
+   "floors": 15
+  },
+  {
+   "hall": "wallach",
+   "name": "Wallach Hall",
+   "rooms": 176,
+   "floors": 9
+  },
+  {
+   "hall": "watt",
+   "name": "Watt Hall",
+   "rooms": 122,
+   "floors": 6
+  },
+  {
+   "hall": "wien",
+   "name": "Wien Hall",
+   "rooms": 309,
+   "floors": 11
+  },
+  {
+   "hall": "woodbridge",
+   "name": "Woodbridge Hall",
+   "rooms": 132,
+   "floors": 6
+  }
+ ]
+}
