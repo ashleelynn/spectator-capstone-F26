@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Room Explorer · prototype</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <strong>Room Explorer</strong>
+        <span class="muted">Student prototype · not an official Columbia Housing tool</span>
+      </div>
+      <div class="picker">
+        <label>Hall <select id="hallSel" disabled><option>Broadway</option></select></label>
+        <label>Floor <select id="floorSel"></select></label>
+        <label>Room <select id="roomSel"></select></label>
+      </div>
+      <div class="seg" id="viewSeg" role="tablist" aria-label="View">
+        <button role="tab" data-view="3d" aria-selected="true">3D</button>
+        <button role="tab" data-view="plan" aria-selected="false">Plan</button>
+        <button role="tab" data-view="eye" aria-selected="false">Eye level</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel" id="left" aria-label="Furniture">
+        <div class="panel-head">
+          <h2>Will my stuff fit?</h2>
+          <p class="muted">Typical furniture sizes. Change them to match yours.</p>
+        </div>
+        <div id="checks" class="checks" aria-live="polite"></div>
+        <ul id="itemList" class="items"></ul>
+        <div id="editor"></div>
+        <div class="add">
+          <select id="addSel" aria-label="Furniture to add"></select>
+          <button id="addBtn" class="btn">Add</button>
+        </div>
+        <div class="row">
+          <button id="autoBtn" class="btn">Auto-arrange</button>
+          <button id="resetBtn" class="btn ghost">Reset room</button>
+        </div>
+        <div class="row small">
+          <span>Grid</span>
+          <div class="seg seg-sm" id="gridSeg">
+            <button data-grid="0.25">3″</button><button data-grid="0.5">6″</button><button data-grid="1">1′</button>
+          </div>
+        </div>
+        <div class="row small">
+          <label><input type="checkbox" id="walkChk" checked /> Show walkway</label>
+          <label><input type="checkbox" id="dimChk" checked /> Wall lengths</label>
+        </div>
+      </aside>
+
+      <section class="stage">
+        <div id="viewport"></div>
+        <div class="compass" title="True north">
+          <svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true">
+            <circle r="18" fill="#fff" stroke="#d9d6cf" />
+            <g id="needle"><path d="M0 -14 L5 2 L0 -1 L-5 2 Z" fill="#191919" /><text y="13" text-anchor="middle" font-size="8" fill="#666">N</text></g>
+          </svg>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div class="sunbar" id="sunbar">
+          <div class="sunbar-top">
+            <div class="seg seg-sm" id="dateSeg"></div>
+            <input type="date" id="dateIn" aria-label="Date" />
+            <div class="readout" id="sunReadout" aria-live="polite"></div>
+          </div>
+          <div class="sunbar-track">
+            <button id="playBtn" class="icon" aria-label="Play the day">▶</button>
+            <div class="track">
+              <div class="litbar" id="litbar"></div>
+              <input type="range" id="timeIn" min="300" max="1260" step="5" aria-label="Time of day" />
+              <div class="ticks"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" id="right" aria-label="About this room"></aside>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

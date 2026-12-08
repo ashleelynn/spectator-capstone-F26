@@ -1,0 +1,14 @@
+# Scraped source files (Columbia's floor plan images). The manifest in data/ is tracked.
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# Web prototype
+web/node_modules/
+web/dist/

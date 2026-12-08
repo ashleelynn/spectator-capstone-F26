@@ -1,0 +1,110 @@
+{
+ "hall": "broadway",
+ "bin": "1057018",
+ "fetched_at": "2026-12-08T00:04:12+00:00",
+ "footprint": {
+  "bin": "1057018",
+  "doitt_id": "869292",
+  "shape_area": 2414.1875,
+  "base_bbl": "1018850001",
+  "objectid": "460555",
+  "construction_year": "2000",
+  "feature_code": "2100",
+  "geom_source": "Other (Manual)",
+  "ground_elevation": 124.0,
+  "height_roof": 154.0,
+  "last_edited_date": "2017-08-22T19:25:44.000Z",
+  "last_status_type": "Constructed",
+  "mappluto_bbl": "1018857501",
+  "shape_length": 260.17559151218995
+ },
+ "centroid_lonlat": [
+  -73.96467145527858,
+  40.80613351778429
+ ],
+ "outline_ft_epsg2263": {
+  "type": "MultiPolygon",
+  "coordinates": [
+   [
+    [
+     [
+      994141.0705858527,
+      233064.45097207764
+     ],
+     [
+      994127.693642018,
+      233040.41098884295
+     ],
+     [
+      994124.7054588371,
+      233035.04157593066
+     ],
+     [
+      994114.134940206,
+      233016.0448908764
+     ],
+     [
+      994092.3971198347,
+      232976.98065589168
+     ],
+     [
+      994060.5861552588,
+      232919.81277922346
+     ],
+     [
+      994056.2954806773,
+      232912.10216297169
+     ],
+     [
+      994044.4145974369,
+      232890.75147925876
+     ],
+     [
+      994023.7916026955,
+      232902.22717985575
+     ],
+     [
+      993936.031260817,
+      232951.06173470896
+     ],
+     [
+      993984.0141114964,
+      233037.290911608
+     ],
+     [
+      994069.405690934,
+      232989.7742673401
+     ],
+     [
+      994118.0791571,
+      233077.24458376088
+     ],
+     [
+      994141.0705858527,
+      233064.45097207764
+     ]
+    ]
+   ]
+  ]
+ },
+ "pluto_bbl": "1018857501",
+ "pluto": {
+  "address": "2900 BROADWAY",
+  "ownername": "UNAVAILABLE OWNER",
+  "numfloors": "14.0000000",
+  "numbldgs": "1",
+  "yearbuilt": "2000",
+  "yearalter1": "0",
+  "yearalter2": "0",
+  "bldgclass": "RC",
+  "landuse": "5",
+  "lotarea": "15155",
+  "bldgarea": "135458",
+  "resarea": "0"
+ },
+ "sources": {
+  "footprints": "https://data.cityofnewyork.us/resource/5zhs-2jue.json",
+  "pluto": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "centerlines": "https://data.cityofnewyork.us/resource/inkn-q76z.json"
+ }
+}
