@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="380" height="230" viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Drawing">
+<path id="Vector" d="M360 35H20V195H360V35Z" fill="white"/>
+<path id="Vector_2" d="M275 35H190V105H275V35Z" fill="#A7C9E2"/>
+<path id="Vector_3" d="M360 105H20V125H360V105Z" fill="#EBE8E2"/>
+<path id="Vector_4" d="M20 105H360M20 125H360M105 35V105M190 35V105M275 35V105M105 125V195M190 125V195M275 125V195" stroke-width="2.5" stroke="#404040"/>
+<path id="Vector_5" d="M20 35H360V195H20V35Z" stroke-width="4" stroke="#404040"/>
+<path id="Vector_6" d="M40 35H85M125 35H170M210 35H255M295 35H340M40 195H85M125 195H170M210 195H255M295 195H340" stroke-width="7" stroke="#F5B301"/>
+<path id="Vector_7" d="M232.5 20V30" stroke-width="1.5" stroke="#404040"/>
+</g>
+</svg>

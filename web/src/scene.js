@@ -13,7 +13,6 @@ import { CATALOG, bedUnderside, rectOf } from './layout.js';
 const CUT_H = 1.25;          // dollhouse cut height for walls between camera and room
 const DOOR_H = 80 / 12;      // standard 6′8″ door
 const EYE_H = 5.25;          // standing eye height
-const PAD_TOP = 56, PAD_BOTTOM = 130; // px covered by the hint and the sun bar
 const EXT_T = 1.0, INT_T = 0.45; // drawn wall thickness (visual only)
 // Sunlight colour by sun height: deep amber near the horizon, golden higher up.
 const SUN_STOPS = [[0, '#ff8424'], [6, '#ff9e33'], [15, '#ffb443'], [30, '#ffc65a'], [55, '#ffd472']];
@@ -118,6 +117,7 @@ export class RoomScene {
     this.status = new Map();
     this.pieces = [];
     this.showDims = true;
+    this.pad = { top: 56, bottom: 130 }; // px covered by the controls at the top and the sun timeline (setPadding)
 
     const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true }));
     r.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -203,10 +203,18 @@ export class RoomScene {
     this.fitOrtho();
   }
 
-  // Keep the room in the part of the view not covered by the hint (top) and sun bar (bottom).
+  // The page measures its overlays, which scale with the window, and passes their size here.
+  setPadding(top, bottom) {
+    if (Math.abs(top - this.pad.top) < 1 && Math.abs(bottom - this.pad.bottom) < 1) return;
+    this.pad = { top, bottom };
+    this.applyOffset();
+    this.fitOrtho();
+  }
+
+  // Keep the room in the part of the view not covered by the controls (top) and sun timeline (bottom).
   applyOffset() {
     const w = this.el.clientWidth, h = this.el.clientHeight;
-    const dy = this.view === 'eye' ? 0 : (PAD_BOTTOM - PAD_TOP) / 2;
+    const dy = this.view === 'eye' ? 0 : (this.pad.bottom - this.pad.top) / 2;
     for (const cam of [this.persp, this.ortho]) {
       if (dy) cam.setViewOffset(w, h, 0, dy, w, h); else cam.clearViewOffset();
       cam.updateProjectionMatrix();
@@ -217,7 +225,7 @@ export class RoomScene {
     if (!this.ctx) return;
     const w = this.el.clientWidth, h = this.el.clientHeight;
     const { box } = this.ctx;
-    const usable = Math.max(200, h - PAD_TOP - PAD_BOTTOM);
+    const usable = Math.max(200, h - this.pad.top - this.pad.bottom);
     const aspect = w / h;
     const halfH = Math.max(((box.maxZ - box.minZ + 3) / 2) * (h / usable), (box.maxX - box.minX + 3) / 2 / aspect);
     this.ortho.left = -halfH * aspect; this.ortho.right = halfH * aspect;
@@ -640,7 +648,7 @@ export class RoomScene {
         down.look = { yaw: this.eye.yaw, pitch: this.eye.pitch };
         return;
       }
-      const id = this.hitItem(ev);
+      const id = this.cb.onSelect && this.hitItem(ev); // furniture moves only when the page asks for it
       if (id) {
         this.orbit.enabled = this.planCtl.enabled = false; // runs before OrbitControls (capture)
         const it = this.items.find((i) => i.id === id);
@@ -664,7 +672,7 @@ export class RoomScene {
         return;
       }
       if (ev.target !== this.renderer.domElement) return;
-      if (this.view === 'eye') return;
+      if (this.view === 'eye' || !this.cb.onSelect) return;
       const over = this.hitItem(ev);
       this.renderer.domElement.style.cursor = over ? 'grab' : this.selectedId ? 'crosshair' : 'default';
       if (this.selectedId && !over) {
@@ -687,10 +695,10 @@ export class RoomScene {
         return;
       }
       const g = this.hitGround(ev, true);
-      if (g) this.cb.onFloorClick(g);
-      else this.cb.onEmptyClick();
+      if (g) this.cb.onFloorClick?.(g);
+      else this.cb.onEmptyClick?.();
     });
-    this.renderer.domElement.addEventListener('pointerleave', () => this.cb.onHover(null));
+    this.renderer.domElement.addEventListener('pointerleave', () => this.cb.onHover?.(null));
   }
 
   // ---------------------------------------------------------------- frame

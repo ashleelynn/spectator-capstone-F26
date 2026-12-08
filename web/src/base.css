@@ -1,0 +1,219 @@
+/* Shared design system for every page, from the capstone Figma file:
+   "Room page · components" (68:241) and "Sunlight method page · components" (113:193).
+   The mockups are 1920 px wide, so 1rem is 10 px of the mockup and the whole page scales with the
+   window. Below 1100 px the pages switch to one column at a fixed scale. */
+
+:root {
+  --ink: #404040;
+  --ink-2: #707070;
+  --ink-3: #949494;
+  --accent: #73a6e0;
+  --accent-hover: #5f96d4;
+  --link: #3b81b4;
+  --chip-border: #a7c9e2;
+  --page: #f2f2f2;
+  --surface: #ffffff;
+  --rule: #ebe8e2;
+  --rule-2: #e3e0d9;
+  --tag-border: #c4c4c4;
+  --sun: #f5b301;
+  --sun-tile: #fff4d6;
+  --sun-border: #ffd43b;
+  --sun-ink: #7a5600;
+  --sun-ink-2: #5c4100;
+  --bad: #9a4a4a;
+  --viewer-bg: #e4e8ec;
+  --sans: Raleway, "Helvetica Neue", Arial, sans-serif;
+  --serif: Lora, Georgia, serif;
+  --brand: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { font-size: calc(100vw / 192); }
+@media (max-width: 1099px) { html { font-size: 6.4px; } }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font-family: var(--sans); font-size: 2.25rem; line-height: normal;
+  -webkit-font-smoothing: antialiased;
+}
+button, select, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; }
+a { color: inherit; }
+img { display: block; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 0.3rem solid var(--link); outline-offset: 0.3rem; }
+
+/* ------------------------------------------------------------------ header
+   "Header · Room page" (86:257): 1844.69 × 71.02 at 39, 39 on the 1920 frame. */
+.site-header { position: relative; height: 7.1023rem; margin: 3.9rem 3.9rem 0; }
+.shaft-logo { position: absolute; left: 0; top: 0; width: 40.1rem; height: 7.1023rem; text-decoration: none; color: var(--ink); }
+.shaft-bar { position: absolute; background: var(--chip-border); }
+.shaft-bar.b1 { left: 0.793rem; top: 0.735rem; width: 5.719rem; height: 5.982rem; }
+.shaft-bar.b2 { left: 0.609rem; top: 0; width: 6.069rem; height: 0.735rem; }
+.shaft-bar.b3 { left: 3.782rem; top: 2.306rem; width: 6.475rem; height: 4.411rem; }
+.shaft-bar.b4 { left: 3.542rem; top: 1.571rem; width: 6.918rem; height: 0.735rem; }
+.shaft-eyes { position: absolute; left: 0; top: 1.638rem; width: 3.91rem; height: 2.172rem; }
+.shaft-the, .shaft-name { position: absolute; font-family: var(--brand); white-space: nowrap; line-height: normal; }
+.shaft-the { left: 12.027rem; top: 1.502rem; font-weight: 600; font-size: 4.6242rem; }
+.shaft-name { left: 19.72rem; top: 0.389rem; font-weight: 900; font-size: 5.8411rem; }
+
+.site-nav {
+  position: absolute; left: 46.099rem; top: 1.45rem; height: 4.6rem;
+  display: flex; align-items: center; gap: 3.8rem; white-space: nowrap;
+}
+.nav-link { position: relative; font-family: var(--brand); font-weight: 700; font-size: 2.6rem; color: var(--ink); text-decoration: none; }
+.nav-link[aria-current="page"] .nav-underline { position: absolute; left: 0; top: calc(100% + 1.1rem); width: 11.9rem; height: 0.2rem; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 1.05rem; padding: 0.75rem 1.8rem 0.75rem 0.75rem;
+  background: #ffdb86; border-radius: 2.25rem; box-shadow: 0 0.3rem 1.05rem rgb(0 0 0 / 0.18);
+  font-weight: 600; font-size: 2.6rem; color: var(--ink); text-decoration: none;
+}
+.nav-pill:hover { background: #ffd36b; }
+.nav-pill[aria-current="page"] { box-shadow: 0 0.3rem 1.05rem rgb(0 0 0 / 0.18), inset 0 0 0 0.2rem rgb(64 64 64 / 0.12); }
+.nav-new {
+  background: var(--ink); color: #fff; border-radius: 1.5rem; padding: 0.375rem 1.05rem;
+  font-weight: 700; font-size: 1.6rem; letter-spacing: 0.096rem;
+}
+.spectator-logo { position: absolute; right: 0; top: 1rem; width: 22.062rem; height: 5rem; }
+.spectator-crown { position: absolute; left: 0; top: 0; width: 5.343rem; height: 5rem; overflow: hidden; }
+.spectator-crown img { position: absolute; left: 0; top: -0.37%; width: 432.26%; height: 100.73%; max-width: none; }
+.spectator-word {
+  position: absolute; left: 5.244rem; top: -0.244rem; width: 18.4146rem; height: 6.3415rem; background: var(--ink);
+  -webkit-mask: url("/img/spectator-wordmark-mask.png") no-repeat 0.4458rem 0.5887rem / 16.3793rem 4.6552rem;
+  mask: url("/img/spectator-wordmark-mask.png") no-repeat 0.4458rem 0.5887rem / 16.3793rem 4.6552rem;
+}
+
+@media (max-width: 1099px) {
+  .site-header { height: auto; margin: 2.4rem 2.4rem 0; display: grid; grid-template-columns: 1fr auto; row-gap: 2rem; }
+  .shaft-logo, .spectator-logo { position: relative; }
+  .site-nav { position: static; grid-column: 1 / -1; height: auto; overflow-x: auto; padding: 0.6rem 0.2rem 1.6rem; }
+}
+
+/* ------------------------------------------------------------------ type */
+.crumbs { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 2.25rem; color: var(--ink-3); }
+.crumbs a { color: var(--accent); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current] { color: var(--ink-2); }
+.page-title { font-family: var(--serif); font-weight: 400; font-size: 7.5rem; color: var(--ink); }
+.page-sub { font-size: 3.3rem; color: var(--ink-2); white-space: pre-wrap; }
+
+/* ------------------------------------------------------------------ Button (68:247)
+   Pill button, #73A6E0, radius 22.5, Raleway Medium 30. One primary per section. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1rem; flex: none;
+  padding: 1.625rem 4rem; border: 0; border-radius: 2.25rem; cursor: pointer; text-decoration: none;
+  background: var(--accent); color: #fff; font-family: var(--sans); font-weight: 500; font-size: 3rem; line-height: normal; white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); color: var(--accent); border: 0.2rem solid var(--accent); padding: 1.425rem 3.8rem; }
+.btn-secondary:hover { background: #eef5fc; }
+.btn-secondary[aria-pressed="true"] { background: #eef5fc; color: var(--link); border-color: var(--link); }
+/* Smaller pill for the tool rows in "Will my stuff fit?", where a 30 px button won't fit four across. */
+.btn-sm { font-size: 2rem; padding: 1rem 2.4rem; }
+.btn-sm.btn-secondary { padding: 0.85rem 2.25rem; border-width: 0.15rem; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.text-link { background: none; border: 0; padding: 0; cursor: pointer; font-weight: 500; font-size: 2rem; color: var(--link); text-decoration: none; }
+.text-link:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------ Viewer tag (68:257) */
+.tag {
+  display: inline-flex; align-items: center; padding: 0.4rem 1.2rem; border-radius: 2rem;
+  background: rgb(255 255 255 / 0.94); border: 1px solid var(--tag-border);
+  font-weight: 500; font-size: max(1.6rem, 11px); color: var(--ink); white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ Agent question chip (76:277) */
+.chip {
+  display: inline-flex; padding: 1rem 1.8rem; border-radius: 2.25rem; cursor: pointer; text-align: left;
+  background: var(--surface); border: 0.15rem solid var(--chip-border);
+  font-weight: 500; font-size: 1.8rem; color: var(--link);
+}
+.chip:hover { border-color: var(--accent); background: #f5f9fd; }
+.chip:disabled { opacity: 0.5; cursor: default; }
+
+/* ------------------------------------------------------------------ Survey option (104:239) */
+.option { position: relative; display: inline-flex; }
+.option input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.option span {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.8rem; padding: 1.2rem 2rem;
+  border-radius: 2.25rem; border: 0.15rem solid var(--chip-border); background: var(--surface);
+  font-weight: 500; font-size: 2rem; color: var(--link); white-space: nowrap;
+}
+.option span::before {
+  content: ""; display: none; width: 1.8rem; height: 1.8rem; flex: none;
+  background: url("/img/icon-check-option.svg") center / 100% 100% no-repeat;
+}
+.option:hover span { border-color: var(--accent); }
+.option input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.option input:checked + span::before { display: block; }
+.option input:focus-visible + span { outline: 0.3rem solid var(--link); outline-offset: 0.3rem; }
+
+/* ------------------------------------------------------------------ cards */
+.card { background: var(--surface); border-radius: 1.5rem; padding: 3.6rem; display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+.card > * { max-width: 100%; }
+.card-title { font-weight: 600; font-size: 3.6rem; color: var(--ink); }
+.card-lead { font-weight: 600; font-size: 2.4rem; color: var(--ink); }
+.card-text { font-size: 2.25rem; color: var(--ink-2); }
+.card-note { font-size: max(1.8rem, 11px); color: var(--ink-2); }
+.panel-grey { background: var(--page); border-radius: 1.2rem; }
+
+/* ------------------------------------------------------------------ Dorm picker (added to the room page) */
+.dorm-bar {
+  margin: 4rem 8.4rem 0; padding: 1.6rem 2.4rem; background: var(--surface); border-radius: 1.5rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem 2.4rem;
+}
+.dorm-bar-label { font-weight: 600; font-size: 2.25rem; color: var(--ink); }
+.dorm-bar .field { display: flex; align-items: center; gap: 1.2rem; font-size: 2rem; color: var(--ink-2); }
+.dorm-bar-meta { margin-left: auto; font-size: max(1.8rem, 11px); color: var(--ink-2); }
+
+.picker { position: relative; }
+.picker-btn, .pill-select {
+  display: inline-flex; align-items: center; gap: 1.2rem; min-height: 5.4rem; cursor: pointer;
+  padding: 1rem 5.2rem 1rem 2rem; border-radius: 2.25rem; border: 0.15rem solid var(--chip-border); background: var(--surface);
+  font-weight: 500; font-size: 2.25rem; color: var(--ink); text-align: left;
+  background-image: linear-gradient(45deg, transparent 50%, var(--link) 50%), linear-gradient(135deg, var(--link) 50%, transparent 50%);
+  background-position: calc(100% - 2.6rem) 50%, calc(100% - 1.95rem) 50%;
+  background-size: 0.65rem 0.65rem, 0.65rem 0.65rem; background-repeat: no-repeat;
+}
+.picker-btn { min-width: 44rem; }
+.picker-btn:hover, .pill-select:hover { border-color: var(--accent); }
+.picker-btn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 0.3rem rgb(115 166 224 / 0.25); }
+.picker-btn .picker-meta { margin-left: auto; font-weight: 400; font-size: 1.8rem; color: var(--ink-2); white-space: nowrap; }
+.picker-btn .placeholder { color: var(--ink-3); font-weight: 400; }
+.pill-select { appearance: none; -webkit-appearance: none; }
+.pill-select:disabled, .picker-btn:disabled { opacity: 0.6; cursor: progress; }
+
+.picker-panel {
+  position: absolute; z-index: 30; top: calc(100% + 0.8rem); left: 0; width: max(100%, 52rem);
+  background: var(--surface); border: 1px solid var(--rule-2); border-radius: 1.5rem; padding: 0.8rem;
+  box-shadow: 0 1.2rem 3.6rem rgb(0 0 0 / 0.16);
+}
+.picker-panel[hidden] { display: none; }
+.picker-search {
+  width: 100%; border: 0; border-radius: 2.25rem; background: var(--page); padding: 1.2rem 2rem;
+  font-size: 2rem; color: var(--ink); margin-bottom: 0.8rem;
+}
+.picker-search::placeholder { color: var(--ink-3); }
+.picker-search:focus { outline: 0.2rem solid var(--chip-border); }
+.picker-list { list-style: none; margin: 0; padding: 0; max-height: min(52rem, 60vh); overflow-y: auto; }
+.picker-option {
+  display: flex; align-items: center; gap: 1.6rem; padding: 1.2rem 1.6rem; border-radius: 1rem; cursor: pointer;
+}
+.picker-option .name { font-weight: 500; font-size: 2.25rem; color: var(--ink); }
+.picker-option .meta { margin-left: auto; font-size: max(1.8rem, 11px); color: var(--ink-2); white-space: nowrap; }
+.picker-option.active { background: var(--page); }
+.picker-option[aria-selected="true"] .name { color: var(--link); }
+.picker-empty { padding: 1.6rem; font-size: 2rem; color: var(--ink-2); }
+
+@media (max-width: 1099px) {
+  .dorm-bar { margin: 2.4rem 2.4rem 0; }
+  .picker, .picker-btn { width: 100%; min-width: 0; }
+  .dorm-bar .field { flex: 1 1 18rem; }
+  .dorm-bar .field .pill-select { flex: 1; }
+  .dorm-bar-meta { margin-left: 0; }
+}

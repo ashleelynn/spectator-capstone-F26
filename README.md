@@ -1,8 +1,8 @@
 # Room Explorer
 
-**See a Columbia residence hall room before you move in: its real shape, whether your stuff fits, and when the sun comes in.**
+**See a Columbia residence hall room before you move in: its real shape, its size, and when the sun comes in.**
 
-Room Explorer turns Columbia Housing's official floor plans into 3D rooms you can furnish and walk around in, with sunlight worked out from the real sun path and the heights of the buildings around each window.
+Room Explorer turns Columbia Housing's official floor plans into 3D rooms you can walk around in, with sunlight worked out from the real sun path and the heights of the buildings around each window.
 
 > Student prototype. Not an official Columbia Housing tool.
 
@@ -10,8 +10,7 @@ Room Explorer turns Columbia Housing's official floor plans into 3D rooms you ca
 
 ## What you can do
 
-- **Pick any room** in 16 halls by hall, floor and number. Walls, windows, the door and closets come from the official plan.
-- **Check that your furniture fits.** Each resident gets a bed, desk and chair at typical sizes. Change the sizes, add items, drag them on a 3″, 6″ or 1′ grid, or press Auto-arrange. The app checks that there's an 18″ walkway from the door to every piece.
+- **Pick any room** in 16 halls: choose the hall from the searchable **Choose a dorm** list, then the floor and room. Walls, windows, the door and closets come from the official plan.
 - **Watch the sun move.** Choose a date and time, or press play, to see where direct sun lands in the room.
 - **See where each number comes from.** Every fact has a tag: **Plan** (printed on Columbia's plan), **Drawn** (measured from the drawing), **Estimate** (calculated from public data) or **Assumed** (yours to change).
 - **Ask Agent Shaft** about anything the page doesn't show. The chat only uses this room's data and says "I don't know" for the rest.
@@ -21,9 +20,9 @@ Room Explorer turns Columbia Housing's official floor plans into 3D rooms you ca
 | 3D | Plan | Eye level |
 | :---: | :---: | :---: |
 | ![3D view of room 1322](docs/images/view-3d.png) | ![Top-down plan view of room 1322 with closets, door swing and wall lengths](docs/images/view-plan.png) | ![Eye-level view of room 1322 looking toward the window](docs/images/view-eye.png) |
-| Orbit around the room and drag furniture. | Top-down, like the official plan, with wall lengths. | Stand in the room. Click the floor to step there. |
+| Orbit around the room. Each resident's bed, desk and chair are shown at typical sizes. | Top-down, like the official plan, with wall lengths. | Stand in the room. Click the floor to step there. |
 
-The green area is the open walkway. The yellow quarter circles are door swings.
+The yellow quarter circles are door swings.
 
 ## Sunlight through the day
 
@@ -88,7 +87,7 @@ Room data has been built for 16 undergraduate halls, 3,797 rooms in all, and the
 Broadway's plans are vector PDFs. The other 15 halls have low-resolution line drawings, so their rooms are rougher:
 
 - **Windows.** A window is read where the plan draws an opening in the outside wall, and is as wide as that opening. Where a plan shows no windows for a room (944 rooms, including all of Watt, 47 Claremont and Carman, whose plans draw the outside wall as one unbroken line), one window is assumed in the middle of the room's longest outside wall. The app draws it, tags it **Assumed**, and bases the sun estimate on it. 102 rooms have no window at all in the data. Fireplaces, radiators and other boxes drawn against a wall are not recorded.
-- **Doors.** No entry door was found on the plan for about 1,100 rooms. The app says so and skips the walkway check there.
+- **Doors.** No entry door was found on the plan for about 1,100 rooms. The room details say so.
 - **Outlines.** About 690 rooms are flagged because their traced area differs from the printed area by more than 10%, or because the outline ran into a neighbouring room. The app shows the flag above the room's facts.
 - **Room types.** 80 numbered rooms have no type in the data. About 45 of them have none on the plan, or one that is not a kind of bedroom (storage, hotel rooms, a study room), or are greyed out. The reader could not make out the rest: labels printed sideways (McBain floor 1), type and area printed over each other, or the type printed beside the number (Wallach).
 
@@ -120,6 +119,16 @@ npm --prefix web run dev
 ```
 
 Then open http://localhost:5173. It starts on Broadway Hall room 1322. The address names the hall and the room, for example `#johnjay/503` or `#eastcampus/H206A`, so a link opens the same room again.
+
+The prototype has three pages:
+
+| Page | Address | What it is |
+| :--- | :--- | :--- |
+| Room | `/#broadway/1322` | The room explorer: the 3D viewer stays pinned while you scroll through Size, Sunlight, Reviews and Does this look right? |
+| Hall | `/hall.html` | The 600 W 113th (Nuss) hall page from the Figma mockup. Nuss isn't modeled, so its 3D floor plan buttons open the room explorer. |
+| Sunlight method | `/sunlight.html#broadway/1322` | How we estimate sunlight: what the score means and the four steps behind it. |
+
+Star ratings, the shortlist and "Help us improve" reports are saved in your browser only. Nothing is sent to a server.
 
 ### Agent Shaft (optional)
 
@@ -181,7 +190,10 @@ data/
                               room and window GeoJSON, sun results, check images
 scripts/                      the data pipeline (Python)
 web/
-  src/                        the three.js app: scene, layout checks, sun, chat
+  index.html, hall.html,      the room, hall and sunlight method pages
+  sunlight.html
+  src/                        the three.js app: scene, layout checks, sun, chat,
+                              dorm picker, survey, and each page's script and styles
   server/agent.js             the /api/agent route for Agent Shaft
   public/data/halls.json      the halls the app offers
   public/data/<hall>/         rooms.json for each hall

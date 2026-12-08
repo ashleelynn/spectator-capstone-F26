@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="380" height="230" viewBox="0 0 380 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Drawing">
+<path id="Vector" d="M110 20H20V190H110V20Z" fill="#A7C9E2" stroke-width="2" stroke="#73A6E0"/>
+<path id="Vector_2" d="M20 48H110M20 76H110M20 104H110M20 132H110M20 160H110" stroke="#73A6E0" stroke-opacity="0.45"/>
+<path id="Vector_3" d="M360 40H270V190H360V40Z" fill="#D6D3CC"/>
+<path id="Vector_4" d="M0 190H380" stroke-width="2" stroke="#C4C4C4"/>
+<path id="Vector_5" d="M113 56H107C106.448 56 106 56.4477 106 57V73C106 73.5523 106.448 74 107 74H113C113.552 74 114 73.5523 114 73V57C114 56.4477 113.552 56 113 56Z" fill="#F5B301"/>
+<path id="Vector_6" d="M114 65H116.549M270 65H267.451M120.627 65H125.725M129.804 65H134.902M138.98 65H144.078M148.157 65H153.255M157.333 65H162.431M166.51 65H171.608M175.686 65H180.784M184.863 65H189.961M194.039 65H199.137M203.216 65H208.314M212.392 65H217.49M221.569 65H226.667M230.745 65H235.843M239.922 65H245.02M249.098 65H254.196M258.274 65H263.373" stroke-width="1.5" stroke="#949494"/>
+<path id="Vector_7" d="M114 65L270 40" stroke-width="2" stroke="#404040"/>
+<path id="Vector_8" d="M184 65C183.995 61.282 183.694 57.5702 183.1 53.9" stroke-width="3.5" stroke-linecap="round" stroke="#F5B301"/>
+<path id="Vector_9" d="M114 202H270M114 197V207M270 197V207" stroke-width="1.5" stroke="#949494"/>
+</g>
+</svg>

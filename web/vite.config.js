@@ -18,4 +18,14 @@ function agentShaft() {
 
 export default defineConfig({
   plugins: [agentShaft()],
+  build: {
+    rollupOptions: {
+      // the room explorer, the hall page that links into it, and the sunlight method page
+      input: {
+        main: path.join(root, 'index.html'),
+        hall: path.join(root, 'hall.html'),
+        sunlight: path.join(root, 'sunlight.html'),
+      },
+    },
+  },
 });

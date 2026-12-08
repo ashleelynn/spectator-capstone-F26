@@ -3,106 +3,243 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Room Explorer · prototype</title>
+    <title>Room Explorer · the Shaft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;900&family=Lora&family=Raleway:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/src/base.css" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
-    <header class="top">
-      <div class="brand">
-        <strong>Room Explorer</strong>
-        <span class="muted">Student prototype · not an official Columbia Housing tool</span>
-      </div>
-      <div class="picker">
-        <label>Hall <select id="hallSel" disabled><option>Broadway Hall</option></select></label>
-        <label>Floor <select id="floorSel"></select></label>
-        <label>Room <select id="roomSel"></select></label>
-      </div>
-      <div class="seg" id="viewSeg" role="tablist" aria-label="View">
-        <button role="tab" data-view="3d" aria-selected="true">3D</button>
-        <button role="tab" data-view="plan" aria-selected="false">Plan</button>
-        <button role="tab" data-view="eye" aria-selected="false">Eye level</button>
-      </div>
+  <body class="room-page">
+    <header class="site-header">
+      <a class="shaft-logo" href="/hall.html" aria-label="the Shaft">
+        <span class="shaft-bar b1"></span><span class="shaft-bar b2"></span><span class="shaft-bar b3"></span><span class="shaft-bar b4"></span>
+        <img class="shaft-eyes" src="/img/shaft-logo-eyes.svg" width="39.1003" height="21.7225" alt="" />
+        <span class="shaft-the" aria-hidden="true">the</span><span class="shaft-name" aria-hidden="true">SHAFT</span>
+      </a>
+      <nav class="site-nav" aria-label="The Shaft">
+        <a class="nav-link" href="/hall.html">EXPLORE</a>
+        <a class="nav-pill" href="/" aria-current="page"><span class="nav-new">NEW</span>3D Floor Plans</a>
+        <span class="nav-link" title="Not part of this prototype">HOUSING ODDS</span>
+        <span class="nav-link" title="Not part of this prototype">HOUSING 101</span>
+        <span class="nav-link" title="Not part of this prototype">SPECTRUM</span>
+      </nav>
+      <a class="spectator-logo" href="https://www.columbiaspectator.com/" aria-label="Columbia Spectator">
+        <span class="spectator-crown"><img src="/img/spectator-logo-sprite.png" width="1000" height="218" alt="" /></span>
+        <span class="spectator-word"></span>
+      </a>
     </header>
 
-    <main class="layout">
-      <aside class="panel" id="left" aria-label="Furniture">
-        <div class="panel-head">
-          <h2>Will my stuff fit?</h2>
-          <p class="muted">Typical furniture sizes. Change them to match yours.</p>
-        </div>
-        <div id="checks" class="checks" aria-live="polite"></div>
-        <ul id="itemList" class="items"></ul>
-        <div id="editor"></div>
-        <div class="add">
-          <select id="addSel" aria-label="Furniture to add"></select>
-          <button id="addBtn" class="btn">Add</button>
-        </div>
-        <div class="row">
-          <button id="autoBtn" class="btn">Auto-arrange</button>
-          <button id="resetBtn" class="btn ghost">Reset room</button>
-        </div>
-        <div class="row small">
-          <span>Grid</span>
-          <div class="seg seg-sm" id="gridSeg">
-            <button data-grid="0.25">3″</button><button data-grid="0.5">6″</button><button data-grid="1">1′</button>
-          </div>
-        </div>
-        <div class="row small">
-          <label><input type="checkbox" id="walkChk" checked /> Show walkway</label>
-          <label><input type="checkbox" id="dimChk" checked /> Wall lengths</label>
-        </div>
-      </aside>
+    <!-- Added to the Figma room page: choose which dorm (then floor and room) to see in 3D. -->
+    <div class="dorm-bar" role="search" aria-label="Choose a room">
+      <span class="dorm-bar-label" id="dormLabel">Choose a dorm</span>
+      <div class="picker" id="dormPicker"></div>
+      <label class="field">Floor <select class="pill-select" id="floorSel" disabled></select></label>
+      <label class="field">Room <select class="pill-select" id="roomSel" disabled></select></label>
+      <span class="dorm-bar-meta" id="dormMeta"></span>
+    </div>
 
-      <section class="stage">
-        <div class="view">
-          <div id="viewport"></div>
-          <div class="compass" title="True north">
-            <svg viewBox="-20 -20 40 40" width="44" height="44" aria-hidden="true">
-              <circle r="18" fill="#fff" stroke="#d9d6cf" />
-              <g id="needle"><path d="M0 -14 L5 2 L0 -1 L-5 2 Z" fill="#191919" /><text y="13" text-anchor="middle" font-size="8" fill="#666">N</text></g>
-            </svg>
-          </div>
-          <div class="hint" id="hint"></div>
-          <div class="sunbar" id="sunbar">
-            <div class="sunbar-top">
-              <div class="seg seg-sm" id="dateSeg"></div>
-              <input type="date" id="dateIn" aria-label="Date" />
-              <div class="readout" id="sunReadout" aria-live="polite"></div>
+    <main class="room">
+      <nav class="crumbs" aria-label="Breadcrumb" id="crumbs">
+        <a href="/hall.html">Explore</a><span aria-hidden="true">›</span><span>&nbsp;</span>
+      </nav>
+
+      <div class="title-row">
+        <div class="title">
+          <h1 class="page-title" id="roomTitle">Room</h1>
+          <p class="page-sub" id="roomSub">&nbsp;</p>
+        </div>
+        <div class="title-actions">
+          <a class="btn btn-secondary" href="/hall.html#floor-plans">Back to floor plans</a>
+          <button class="btn btn-secondary" id="shortlistBtn" type="button" aria-pressed="false">Add to shortlist</button>
+          <button class="btn" id="askBtn" type="button">Ask Agent Shaft</button>
+        </div>
+      </div>
+
+      <div class="room-grid">
+        <div class="room-left">
+          <section class="viewer" id="viewer" aria-label="Room viewer">
+            <div id="viewport"></div>
+            <div class="view-toggle" id="viewSeg" role="group" aria-label="View">
+              <button type="button" data-view="3d" aria-pressed="true">3D</button>
+              <button type="button" data-view="plan" aria-pressed="false">Plan</button>
+              <button type="button" data-view="eye" aria-pressed="false">Eye level</button>
             </div>
-            <div class="sunbar-track">
-              <button id="playBtn" class="icon" aria-label="Play the day">▶</button>
-              <div class="track">
-                <div class="litbar" id="litbar"></div>
-                <input type="range" id="timeIn" min="300" max="1260" step="5" aria-label="Time of day" />
-                <div class="ticks"><span>5 AM</span><span>9 AM</span><span>1 PM</span><span>5 PM</span><span>9 PM</span></div>
+            <div class="hint" id="hint"></div>
+            <button class="viewer-btn fullscreen" id="fullBtn" type="button" aria-label="Full screen">
+              <img src="/img/icon-maximize.svg" width="24" height="24" alt="" />
+            </button>
+            <div class="compass" title="True north" aria-hidden="true">
+              <img class="compass-ring" src="/img/compass-ring.svg" width="51.8" height="51.8" alt="" />
+              <div class="compass-rose" id="needle"><img src="/img/compass-needle.svg" width="12.6" height="19.6" alt="" /></div>
+              <span class="compass-n">N</span>
+            </div>
+            <div class="sun-timeline" id="sunbar">
+              <div class="sun-top">
+                <div class="date-chips" id="dateSeg" role="group" aria-label="Date"></div>
+                <input type="date" id="dateIn" class="date-input" aria-label="Pick a date" />
+                <span class="spacer"></span>
+                <div class="readout" id="sunReadout" aria-live="polite"></div>
+              </div>
+              <div class="sun-track-row">
+                <button class="play" id="playBtn" type="button" aria-pressed="false">
+                  <img src="/img/sun-play.svg" width="72" height="72" alt="" />
+                  <span id="playLabel">Play sunlight</span>
+                </button>
+                <div class="track" id="track">
+                  <div class="track-day"></div>
+                  <div class="track-sun" id="litbar"></div>
+                  <div class="track-now" id="nowMark"></div>
+                  <div class="track-ticks" id="ticks"></div>
+                  <input type="range" id="timeIn" min="300" max="1260" step="5" aria-label="Time of day" />
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <section class="agent" id="agent" aria-label="Ask Agent Shaft">
-          <header class="agent-head">
-            <span class="agent-avatar" aria-hidden="true">S</span>
-            <div class="agent-title">
-              <h2>Ask Agent Shaft</h2>
-              <p class="muted" id="agentSub">Questions about this room that the page doesn’t answer</p>
-            </div>
-            <span class="agent-status" id="agentStatus" hidden></span>
-            <button class="btn ghost agent-toggle" id="agentToggle" aria-expanded="true" aria-controls="agentBody">Hide</button>
-          </header>
-          <div class="agent-body" id="agentBody">
+          <section class="agent card-flat" id="agent" aria-labelledby="agentTitle">
+            <header class="agent-head">
+              <span class="agent-avatar" aria-hidden="true">S</span>
+              <div class="agent-title">
+                <h2 id="agentTitle">Ask Agent Shaft</h2>
+                <p id="agentSub">Questions about this room that this page doesn’t answer</p>
+              </div>
+              <span class="tag agent-status" id="agentStatus" hidden></span>
+            </header>
             <div class="agent-log" id="agentLog" aria-live="polite"></div>
             <form class="agent-compose" id="agentForm" autocomplete="off">
-              <input id="agentInput" type="text" maxlength="1500" placeholder="Ask about this room" aria-label="Ask about this room" />
-              <button class="btn primary" id="agentSend" type="submit">Send</button>
+              <div class="agent-input-row">
+                <input id="agentInput" type="text" maxlength="1500" placeholder="Ask about this room" aria-label="Ask about this room" />
+                <button class="agent-send" id="agentSend" type="submit" aria-label="Send">
+                  <img src="/img/icon-send.svg" width="52" height="52" alt="" />
+                </button>
+              </div>
+              <p class="agent-note">Agent Shaft can be wrong. Check important details with Columbia Housing.</p>
             </form>
-            <p class="agent-note">Agent Shaft can be wrong. Check important details with Columbia Housing.</p>
-          </div>
-        </section>
-      </section>
+          </section>
+        </div>
 
-      <aside class="panel" id="right" aria-label="About this room"></aside>
+        <div class="room-right" id="sections">
+          <!-- 01 · How big is it? -->
+          <section class="card room-card" id="sec-size" data-view="plan" aria-labelledby="sizeTitle">
+            <h2 class="sr-only" id="sizeTitle">How big is it?</h2>
+            <div class="big-numbers" id="bigNumbers"></div>
+            <details class="more" id="moreDetails">
+              <summary>Room details and assumptions</summary>
+              <div class="more-body" id="roomFacts"></div>
+            </details>
+          </section>
+
+          <!-- 02 · How much sun does it get? -->
+          <section class="card room-card" id="sec-sun" data-view="3d" aria-labelledby="sunTitle">
+            <h2 class="card-title" id="sunTitle">Sun Score</h2>
+            <div class="sun-tile" id="sunTile"></div>
+            <dl class="sun-hours" id="sunHours"></dl>
+            <p class="chart-title">Direct sun on an average day, by month (estimate)</p>
+            <div class="month-chart" id="monthChart"></div>
+            <p class="card-text sun-story" id="sunStory"></p>
+            <div class="residents panel-grey">
+              <p class="residents-title">Residents say</p>
+              <p class="residents-text">No ratings for this room yet. Lived here? Tell the next student how bright it really is.</p>
+              <button class="btn btn-secondary" id="rateDaylightBtn" type="button">Rate the daylight</button>
+            </div>
+            <a class="text-link" id="methodLink" href="/sunlight.html">How we estimate sunlight →</a>
+          </section>
+
+          <!-- 03 · What do residents say? -->
+          <section class="card room-card" id="sec-reviews" aria-labelledby="reviewsTitle">
+            <h2 class="card-title" id="reviewsTitle">What do residents say?</h2>
+            <p class="card-lead" id="reviewsLead">Be the first to review this hall</p>
+            <p class="card-text" id="reviewsText">&nbsp;</p>
+            <div class="ratings" id="ratings"></div>
+            <button class="btn" id="reviewBtn" type="button">Write a review</button>
+            <p class="card-note" id="reviewNote">Each review shows the year you lived here and the date you posted. Scores show how many reviews they’re based on.</p>
+          </section>
+
+          <!-- 04 · Does this look right? -->
+          <section class="card room-card" id="sec-improve" aria-labelledby="improveTitle">
+            <h2 class="card-title" id="improveTitle">Does this look right?</h2>
+            <p class="card-lead">This room is an estimate</p>
+            <p class="card-text">We built it from Columbia's floor plan. Plans leave things out, like a fireplace or a radiator. Lived here? Tell us what we got wrong.</p>
+            <button class="btn" id="improveBtn" type="button">Help us improve</button>
+            <p class="card-note">Takes about a minute. The more residents tell us, the better every room gets.</p>
+          </section>
+        </div>
+      </div>
     </main>
+
+    <!-- "Help us improve · survey" (105:233) -->
+    <dialog class="survey" id="survey" aria-labelledby="surveyTitle">
+      <form class="survey-form" id="surveyForm" method="dialog" novalidate>
+        <div class="survey-head">
+          <div>
+            <h2 class="survey-title" id="surveyTitle">Help us improve</h2>
+            <p class="survey-room" id="surveyRoom"></p>
+          </div>
+          <button class="survey-close" type="button" data-close aria-label="Close">
+            <img src="/img/icon-close.svg" width="20" height="20" alt="" />
+          </button>
+        </div>
+        <div class="why panel-grey">
+          <p class="card-lead">An estimate built on estimates</p>
+          <p class="card-text">We trace each room from Columbia's floor plan, then estimate what fits and how much sun it gets. Plans leave things out, like a fireplace or a radiator, and our tracing can be off.</p>
+          <div class="chain">
+            <span class="tag">Columbia's floor plan</span>
+            <img src="/img/icon-arrow-chain.svg" width="20" height="20" alt="then" />
+            <span class="tag">Our tracing</span>
+            <img src="/img/icon-arrow-chain.svg" width="20" height="20" alt="then" />
+            <span class="tag">Fit and sunlight estimates</span>
+          </div>
+          <p class="why-close">The more residents tell us, the better every room gets.</p>
+        </div>
+        <fieldset class="q">
+          <legend class="q-label">How do you know this room?</legend>
+          <div class="options" id="knowOpts"></div>
+        </fieldset>
+        <fieldset class="q">
+          <legend class="q-label">What did we get wrong?<span class="q-help">Choose all that apply.</span></legend>
+          <div class="options" id="wrongOpts"></div>
+        </fieldset>
+        <div class="q">
+          <label class="q-label" for="surveyText">What is different in the real room?<span class="q-help">Say which wall and about how big. Measurements help most.</span></label>
+          <textarea id="surveyText" rows="4" maxlength="2000" placeholder="For example: there is a fireplace on the wall to the left of the windows. We put our two desks in front of it."></textarea>
+        </div>
+        <div class="q">
+          <p class="q-label" id="photoLabel">Add a photo (optional)</p>
+          <label class="photo-drop" id="photoDrop">
+            <input type="file" id="photoIn" accept="image/jpeg,image/png" aria-labelledby="photoLabel" />
+            <img src="/img/icon-camera.svg" width="32" height="32" alt="" />
+            <span class="photo-text"><b>Choose a photo</b><span>JPG or PNG, up to 10 MB. Please leave people out of the shot.</span></span>
+          </label>
+          <div class="photo-file" id="photoFile" hidden>
+            <span class="thumb"><img id="photoThumb" src="/img/icon-image.svg" width="28" height="28" alt="" /></span>
+            <span class="photo-text"><b id="photoName"></b><span id="photoSize"></span></span>
+            <button class="text-link" type="button" id="photoRemove">Remove</button>
+          </div>
+          <p class="q-error" id="photoError" hidden></p>
+        </div>
+        <hr class="rule" />
+        <div class="survey-foot">
+          <p class="card-note">No name needed. We use reports only to correct the room data.</p>
+          <p class="q-error" id="surveyError" hidden>Answer at least one question, then send.</p>
+          <div class="survey-actions">
+            <button class="btn btn-secondary" type="button" data-close>Cancel</button>
+            <button class="btn" type="submit">Send report</button>
+          </div>
+        </div>
+      </form>
+      <div class="survey-sent" id="surveySent" hidden>
+        <span class="sent-check"><img src="/img/icon-check-sent.svg" width="36" height="36" alt="" /></span>
+        <h2 class="survey-title" tabindex="-1" id="sentTitle">Thank you</h2>
+        <p class="card-text" id="sentText"></p>
+        <p class="card-text">These 3D floor plans are estimates built on estimates, so every report helps. The more residents tell us, the better every room gets.</p>
+        <div class="survey-actions start">
+          <button class="btn" type="button" data-close>Done</button>
+          <button class="btn btn-secondary" type="button" id="anotherBtn">Report another room</button>
+        </div>
+      </div>
+    </dialog>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
