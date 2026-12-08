@@ -495,7 +495,7 @@ function updateSun() {
   const n = ctx.room.north_dir;
   const e = [-n[1], n[0]];
   const ca = Math.cos((az * Math.PI) / 180), sa = Math.sin((az * Math.PI) / 180), ce = Math.cos((el * Math.PI) / 180);
-  scene.setSun({ x: ce * (ca * n[0] + sa * e[0]), y: Math.sin((el * Math.PI) / 180), z: ce * (ca * n[1] + sa * e[1]) }, rs.lit);
+  scene.setSun({ x: ce * (ca * n[0] + sa * e[0]), y: Math.sin((el * Math.PI) / 180), z: ce * (ca * n[1] + sa * e[1]) }, rs.lit, rs.per.map((x) => x.lit));
 
   const total = state.timeline.filter((t) => t.lit).length * 5 / 60;
   let why;
