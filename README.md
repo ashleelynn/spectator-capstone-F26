@@ -82,7 +82,7 @@ flowchart LR
 
 ## Halls covered
 
-Room data has been built for 16 undergraduate halls, 3,797 rooms in all, and the web app shows every one of them: pick the hall from the Hall menu. The data is in [`web/public/data/`](web/public/data).
+Room data has been built for 16 undergraduate halls, 3,797 rooms in all, and the web app shows every one of them: pick the hall from the **Choose a dorm** list. The data is in [`web/public/data/`](web/public/data).
 
 Broadway's plans are vector PDFs. The other 15 halls have low-resolution line drawings, so their rooms are rougher:
 
