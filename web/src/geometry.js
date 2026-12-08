@@ -2,12 +2,14 @@
 
 export const EPS = 1e-6;
 
-export function pointInPolygon([x, z], poly) {
+// Called millions of times when furniture is auto-arranged in a large room, so it reads the
+// coordinates by index: array destructuring here is several times slower in some browsers.
+export function pointInPolygon(p, poly) {
+  const x = p[0], z = p[1];
   let inside = false;
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, zi] = poly[i];
-    const [xj, zj] = poly[j];
-    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inside = !inside;
+    const a = poly[i], b = poly[j];
+    if ((a[1] > z) !== (b[1] > z) && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) inside = !inside;
   }
   return inside;
 }

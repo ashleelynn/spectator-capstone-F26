@@ -3,6 +3,7 @@ import {
   add, bbox, centroid, distPointRect, dot, len, mul, norm, pointInPolygon, pointInRect,
   rectInPolygon, rectsOverlap, signedArea, sub,
 } from './geometry.js';
+import { occupants } from './labels.js';
 
 // Typical sizes, not Columbia's furniture list. w = side to side, d = front to back.
 export const CATALOG = {
@@ -11,9 +12,6 @@ export const CATALOG = {
   desk: { name: 'Desk', short: 'Desk', w: 42 / 12, d: 24 / 12, h: 30 / 12, color: '#b48a5a' },
   chair: { name: 'Desk chair', short: 'Chair', w: 19 / 12, d: 20 / 12, h: 33 / 12, color: '#50555e' },
 };
-
-const PEOPLE = { SNGL: 1, SGL: 1, SINGLE: 1, DBL: 2, DOUBLE: 2, TRPL: 3, TRIPLE: 3, QUAD: 4 };
-export const occupants = (type) => PEOPLE[type] || 1;
 
 const MATTRESS = 8 / 12;
 const SLAB = 3 / 12;
@@ -34,9 +32,10 @@ export function deskSet(items) {
   return [desk, chair];
 }
 
-export function defaultItems(roomType) {
+// A bed and a desk with its chair for each resident the room's type suggests.
+export function defaultItems(room) {
   const items = [];
-  for (let p = 0; p < occupants(roomType); p++) {
+  for (let p = 0; p < occupants(room.type, room.label_sf || room.measured_sf); p++) {
     items.push(makeItem('bed', items));
     items.push(...deskSet(items));
   }
@@ -104,7 +103,7 @@ export function roomContext(room) {
         for (let d = 0.1; d < 2.5; d += 0.2) pts.push(add(o.p, add(mul(sub(o.q, o.p), s / o.width), mul(o.inward, d))));
       }
     }
-    return { kind: o.kind, pts };
+    return { kind: o.kind, pts, box: bbox(pts) };
   });
 
   const flush = { minX: [], maxX: [], minZ: [], maxZ: [] };
@@ -117,6 +116,28 @@ export function roomContext(room) {
   const entry = openings.find((o) => o.kind === 'door') || null;
   return { room, poly, box, edges, convex, openings, windows, keepClear, flush, area, entry,
     center: centroid(poly), size: Math.max(box.maxX - box.minX, box.maxZ - box.minZ) };
+}
+
+// Which quarter-foot cells of the room's bounding box lie inside its outline. Worked out once
+// per room: the walkway and open-floor checks run on every move, and a lounge-sized room has
+// over 100,000 cells.
+const rasters = new WeakMap();
+function raster(ctx, cell) {
+  let byCell = rasters.get(ctx);
+  if (!byCell) rasters.set(ctx, (byCell = new Map()));
+  if (!byCell.has(cell)) {
+    const { box, poly } = ctx;
+    const cols = Math.ceil((box.maxX - box.minX) / cell);
+    const rows = Math.ceil((box.maxZ - box.minZ) / cell);
+    const inside = new Uint8Array(cols * rows);
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        if (pointInPolygon([box.minX + (c + 0.5) * cell, box.minZ + (r + 0.5) * cell], poly)) inside[r * cols + c] = 1;
+      }
+    }
+    byCell.set(cell, { cols, rows, inside });
+  }
+  return byCell.get(cell);
 }
 
 // ------------------------------------------------------------------ snapping
@@ -161,7 +182,8 @@ export function checkItem(it, items, ctx, at = null) {
     if (rectsOverlap(r, rectOf(o)) && !allowedOverlap(it, o)) errors.push(`Overlaps ${o.name}`);
   }
   ctx.keepClear.forEach((k) => {
-    if (k.pts.some((p) => pointInRect(p, r))) {
+    // the zone's bounding box first: a merged outline can have a dozen doors, each with hundreds of points
+    if (k.pts.length && rectsOverlap(r, k.box, 0) && k.pts.some((p) => pointInRect(p, r))) {
       const msg = k.kind === 'closet' ? 'Blocks a closet door' : 'Blocks the room door';
       if (!errors.includes(msg)) errors.push(msg);
     }
@@ -185,22 +207,20 @@ export function windowWarnings(it, ctx, sill) {
 // Grid search from the room door: which furniture can you walk up to on a path at
 // least pathFt wide? Chairs don't block: you push them in.
 export function walkway(ctx, items, pathFt = 1.5, cell = 0.25) {
-  const { box, poly } = ctx;
-  const cols = Math.ceil((box.maxX - box.minX) / cell);
-  const rows = Math.ceil((box.maxZ - box.minZ) / cell);
+  const { box } = ctx;
+  const { cols, rows, inside } = raster(ctx, cell);
   const N = cols * rows;
   const blocked = new Uint8Array(N);
-  const solid = items.filter((i) => i.type !== 'chair').map((i) => ({ r: rectOf(i), it: i }));
-  for (let rI = 0; rI < rows; rI++) {
-    for (let c = 0; c < cols; c++) {
-      const p = [box.minX + (c + 0.5) * cell, box.minZ + (rI + 0.5) * cell];
-      let b = !pointInPolygon(p, poly);
-      if (!b) {
-        for (const s of solid) {
-          if (pointInRect(p, s.r) && !(s.it.type === 'bed' && bedUnderside(s.it) >= 6)) { b = true; break; }
-        }
+  for (let i = 0; i < N; i++) blocked[i] = inside[i] ? 0 : 1;
+  for (const it of items) { // furniture blocks the cells whose centres it covers
+    if (it.type === 'chair' || (it.type === 'bed' && bedUnderside(it) >= 6)) continue;
+    const r = rectOf(it);
+    const c0 = Math.max(0, Math.floor((r.minX - box.minX) / cell - 0.5)), c1 = Math.min(cols - 1, Math.ceil((r.maxX - box.minX) / cell - 0.5));
+    const r0 = Math.max(0, Math.floor((r.minZ - box.minZ) / cell - 0.5)), r1 = Math.min(rows - 1, Math.ceil((r.maxZ - box.minZ) / cell - 0.5));
+    for (let rI = r0; rI <= r1; rI++) {
+      for (let c = c0; c <= c1; c++) {
+        if (pointInRect([box.minX + (c + 0.5) * cell, box.minZ + (rI + 0.5) * cell], r)) blocked[rI * cols + c] = 1;
       }
-      blocked[rI * cols + c] = b ? 1 : 0;
     }
   }
   // chamfer distance (in cells) to the nearest blocked cell
@@ -312,13 +332,18 @@ function score(it, r, rot, ctx, placed) {
 
 const centerOf = (it) => { const r = rectOf(it); return [(r.minX + r.maxX) / 2, (r.minZ + r.maxZ) / 2]; };
 
+const MAX_SPOTS = 4000; // grid positions tried per rotation when placing a piece automatically
+
 function candidates(it, ctx, grid) {
   const out = [];
+  // In a very large room every grid square is too many places to score; try every 2nd, 3rd ... square.
+  const { box } = ctx;
+  const step = grid * Math.max(1, Math.ceil(Math.sqrt(((box.maxX - box.minX) * (box.maxZ - box.minZ)) / (grid * grid * MAX_SPOTS))));
   for (let rot = 0; rot < 4; rot++) {
     const [fw, fd] = rot % 2 ? [it.d, it.w] : [it.w, it.d];
     const xs = new Set(), zs = new Set();
-    for (let x = Math.ceil(ctx.box.minX / grid) * grid; x + fw <= ctx.box.maxX + 1e-6; x += grid) xs.add(+x.toFixed(3));
-    for (let z = Math.ceil(ctx.box.minZ / grid) * grid; z + fd <= ctx.box.maxZ + 1e-6; z += grid) zs.add(+z.toFixed(3));
+    for (let x = Math.ceil(box.minX / grid) * grid; x + fw <= box.maxX + 1e-6; x += step) xs.add(+x.toFixed(3));
+    for (let z = Math.ceil(box.minZ / grid) * grid; z + fd <= box.maxZ + 1e-6; z += step) zs.add(+z.toFixed(3));
     ctx.flush.minX.forEach((v) => xs.add(v)); ctx.flush.maxX.forEach((v) => xs.add(v - fw));
     ctx.flush.minZ.forEach((v) => zs.add(v)); ctx.flush.maxZ.forEach((v) => zs.add(v - fd));
     for (const x of xs) for (const z of zs) out.push({ rot, x0: x, z0: z });
@@ -350,7 +375,8 @@ export function autoArrange(items, ctx, grid = 0.5) {
   const placed = [];
   const unplaced = [];
   const fits = (cand, list) => checkItem(cand, list, ctx).ok;
-  const allReach = (list) => { const w = walkway(ctx, list); return list.every((i) => w.itemReach.get(i.id)); };
+  // no door on the plan: nothing can be reached from it, so the best-scoring spot is taken as it was before
+  const allReach = (list) => { if (!ctx.entry) return true; const w = walkway(ctx, list); return list.every((i) => w.itemReach.get(i.id)); };
 
   for (const it of todo) {
     let chosen = null;
@@ -398,6 +424,7 @@ export function placeOne(it, items, ctx, grid = 0.5) {
     scored.push({ cand, s: score(it, rectOf(cand), c.rot, ctx, items) });
   }
   scored.sort((a, b) => b.s - a.s);
+  if (!ctx.entry && scored.length) return { item: scored[0].cand, fits: true }; // no door on the plan: no walkway to keep clear
   const before = walkway(ctx, items).itemReach;
   for (const { cand } of scored.slice(0, 40)) {
     const list = [...items, cand];
@@ -412,14 +439,16 @@ export function placeOne(it, items, ctx, grid = 0.5) {
 
 // Open floor: room area not covered by furniture.
 export function openFloor(ctx, items, cell = 0.25) {
-  const { box, poly } = ctx;
+  const { box } = ctx;
+  const { cols, rows, inside } = raster(ctx, cell);
   const solid = items.map((i) => rectOf(i));
   let free = 0, total = 0;
-  for (let x = box.minX + cell / 2; x < box.maxX; x += cell) {
-    for (let z = box.minZ + cell / 2; z < box.maxZ; z += cell) {
-      if (!pointInPolygon([x, z], poly)) continue;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (!inside[r * cols + c]) continue;
       total++;
-      if (!solid.some((r) => pointInRect([x, z], r))) free++;
+      const p = [box.minX + (c + 0.5) * cell, box.minZ + (r + 0.5) * cell];
+      if (!solid.some((s) => pointInRect(p, s))) free++;
     }
   }
   return { free: free * cell * cell, total: total * cell * cell };

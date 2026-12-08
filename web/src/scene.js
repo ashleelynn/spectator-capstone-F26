@@ -250,7 +250,7 @@ export class RoomScene {
       const e0 = convex[i] ? (prev.exterior ? EXT_T : INT_T) : 0;
       const e1 = convex[(i + 1) % edges.length] ? (next.exterior ? EXT_T : INT_T) : 0;
       const cuts = [];
-      for (const w of e.windows) cuts.push({ s0: w.from_ft, s1: w.to_ft, kind: 'window' });
+      for (const w of e.windows) cuts.push({ s0: w.from_ft, s1: w.to_ft, kind: 'window', assumed: w.assumed });
       for (const d of e.doors) cuts.push({ s0: d.from_ft, s1: d.to_ft, kind: 'door' });
       cuts.sort((a, b) => a.s0 - b.s0);
       const breaks = [-e0, ...cuts.flatMap((c) => [c.s0, c.s1]), e.L + e1];
@@ -277,6 +277,13 @@ export class RoomScene {
           this.roomGroup.add(cast);
         }
         if (cut?.kind === 'window') this.addWindow(e, s0, s1, t, assume);
+        if (cut?.assumed) { // not on the plan: say so where the plan view shows it
+          const p = add(add(e.a, mul(e.u, (s0 + s1) / 2)), mul(e.n, t + 0.9));
+          const lab = label('Window (assumed)', 'tag tag-room');
+          lab.position.set(p[0], 0.05, p[1]);
+          lab.userData.plan = true;
+          this.roomGroup.add(lab);
+        }
       }
       if (this.showDims && e.L >= 1.5) {
         const mid = add(add(e.a, mul(e.u, e.L / 2)), mul(e.n, -0.85));
@@ -581,8 +588,9 @@ export class RoomScene {
       const w = windows[0];
       const away = w ? mul(w.n, -1) : [0.6, 0.8];
       const side = [-away[1], away[0]];
-      const p = add([cx, cz], add(mul(away, size * 1.25), mul(side, size * 0.5)));
-      this.persp.position.set(p[0], size * 1.5, p[1]);
+      const span = Math.max(size, 9); // an outline a few feet across is still seen from outside its walls
+      const p = add([cx, cz], add(mul(away, span * 1.25), mul(side, span * 0.5)));
+      this.persp.position.set(p[0], span * 1.5, p[1]);
       this.orbit.target.set(cx, 1.5, cz);
       this.orbit.update();
     } else {

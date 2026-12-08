@@ -1,8 +1,8 @@
 # Room Explorer prototype (three.js)
 
-One Broadway Hall room at a time: walls, windows, door and closets from the official
-floor plan, a bed and a desk with its chair per resident that you can move on a grid,
-and sunlight from the real sun path.
+One room at a time, from any of 16 Columbia residence halls: walls, windows, door and
+closets from the official floor plan, a bed and a desk with its chair per resident that
+you can move on a grid, and sunlight from the real sun path.
 
 ## Run
 
@@ -11,7 +11,8 @@ npm --prefix web install
 npm --prefix web run dev
 ```
 
-Open http://localhost:5173/#1322 (any room number works after the `#`).
+Open http://localhost:5173 and pick a hall, floor and room. The address keeps the hall and
+room, for example `#johnjay/503`. A bare room number such as `#1322` opens that Broadway room.
 
 ## Agent Shaft (OpenRouter)
 
@@ -43,7 +44,8 @@ it to say "I don't know" for anything else, such as Wi-Fi, noise or reviews. Cod
 ```
 
 Writes `web/public/data/broadway/rooms.json` from `data/geo/broadway/` (plans,
-sunlight results, map fit). Run `scripts/sunlight.py` first if those changed.
+sunlight results, map fit). Run `scripts/sunlight.py` first if those changed. Each run also
+rewrites `web/public/data/halls.json`, the list behind the Hall menu, from the halls exported so far.
 
 ## Files
 
@@ -52,6 +54,7 @@ sunlight results, map fit). Run `scripts/sunlight.py` first if those changed.
 - `src/layout.js` furniture sizes, fit rules, walkway check, auto-arrange
 - `src/sun.js` sun position (NOAA equations) and the window sun test
 - `src/geometry.js` 2D helpers
+- `src/labels.js` what the plans' room types and floor labels mean
 - `src/agent.js` Agent Shaft chat panel
 - `server/agent.js` `/api/agent` route that calls the model (server only)
 

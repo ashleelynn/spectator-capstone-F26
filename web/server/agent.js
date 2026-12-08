@@ -3,9 +3,8 @@
 
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { floorTitle, residents, typeName } from '../src/labels.js';
 
-const TYPE_NAME = { SNGL: 'Single', SGL: 'Single', DBL: 'Double', TRPL: 'Triple', QUAD: 'Quad' };
-const PEOPLE = { SNGL: 1, SGL: 1, DBL: 2, TRPL: 3, QUAD: 4 };
 const MAX_BODY = 64 * 1024;
 const MAX_TURNS = 12;
 const MAX_CHARS = 1500;
@@ -67,8 +66,12 @@ function roomFacts(data, room, hallName, assume) {
   const w = Math.max(...xs) - Math.min(...xs);
   const d = Math.max(...zs) - Math.min(...zs);
   const lines = [];
-  lines.push(`Hall: ${hallName}. Room ${room.room}, floor ${room.floor}.`);
-  lines.push(`Type: ${TYPE_NAME[room.type] || room.type || 'unknown'} (${PEOPLE[room.type] || 'unknown number of'} resident${PEOPLE[room.type] === 1 ? '' : 's'}).`);
+  const floor = floorTitle(room.floor_label ?? room.floor);
+  lines.push(`Hall: ${hallName}. Room ${room.room}, ${floor[0].toLowerCase()}${floor.slice(1)}.`);
+  const people = residents(room.type);
+  lines.push(room.type
+    ? `Type: ${typeName(room.type)} (${people ? `${people} resident${people === 1 ? '' : 's'}` : 'number of residents not known'}).`
+    : 'Type: not shown on the plan.');
   if (room.label_sf) lines.push(`Floor area: ${room.label_sf} sq ft (printed on Columbia's floor plan).`);
   if (room.measured_sf) lines.push(`Traced outline area: ${Math.round(room.measured_sf)} sq ft.`);
   lines.push(`Overall footprint: about ${fmtFtIn(w)} wide by ${fmtFtIn(d)} deep; the outline is not a perfect rectangle.`);
@@ -80,7 +83,8 @@ function roomFacts(data, room, hallName, assume) {
     const at = (o) => `${o.from_ft}–${o.to_ft} ft from the wall's first corner`;
     const parts = [`wall ${i + 1} ${pt(e.a)} to ${pt(e.b)}: ${fmtFtIn(e.length_ft)}${e.exterior ? ', outside wall' : ''}`];
     for (const win of e.windows) {
-      parts.push(`window ${fmtFtIn(win.to_ft - win.from_ft)} wide at ${at(win)}, facing ${win.facing}${win.faces_street ? ` onto ${win.faces_street}` : ''}`);
+      parts.push(`window ${fmtFtIn(win.to_ft - win.from_ft)} wide at ${at(win)}, facing ${win.facing}${win.faces_street ? ` onto ${win.faces_street}` : ''}${
+        win.assumed ? ' (assumed: the plan shows no window for this room, so its place, width and direction are a guess)' : ''}`);
       const ob = win.horizon_obstacle;
       if (ob && ob.distance_ft) {
         parts.push(`nearest building in view is about ${Math.round(ob.distance_ft)} ft away and its roof is ${ob.roof_above_window_ft} ft above the window (estimate)`);
